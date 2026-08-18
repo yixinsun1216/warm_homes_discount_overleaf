@@ -1,0 +1,30 @@
+
+\begingroup
+\centering
+\begin{tabular}{lcccccccc}
+   \tabularnewline \midrule \midrule
+                               & \multicolumn{4}{c}{Monthly estimates} & \multicolumn{4}{c}{Annual estimates}\\
+   Dependent Variable          & Import kWh & Net import kWh & Bill (£) & Procurement cost (£) & Import kWh & Net import kWh & Bill (£) & Procurement cost (£)\\
+   Model:                      & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8)\\
+   \midrule
+   \emph{Variables}\\
+               Post-installation & -85.74$^{***}$ & -199.88$^{***}$ & -41.54$^{***}$ & -27.13$^{***}$ & -1,043.38$^{***}$ & -2,376.42$^{***}$ & -489.40$^{***}$ & -323.24$^{***}$\\
+                                 & (5.38) & (7.71) & (1.54) & (1.23) & (64.46) & (90.23) & (18.23) & (14.76)\\
+         Post-installation x TOU & -10.05 & -73.28$^{***}$ & -10.71$^{***}$ & -3.47 & 18.73 & -556.58$^{***}$ & -78.36$^{**}$ & -16.86\\
+                                 & (10.44) & (14.75) & (2.88) & (3.01) & (135.34) & (187.35) & (37.02) & (39.08)\\
+     Post-installation x Managed & 37.45$^{***}$ & -87.30$^{***}$ & -33.24$^{***}$ & -7.83$^{***}$ & 589.08$^{***}$ & -723.60$^{***}$ & -348.04$^{***}$ & -60.42\\
+                                 & (12.56) & (19.68) & (4.42) & (2.91) & (165.23) & (243.51) & (53.09) & (38.33)\\
+   \midrule
+   \emph{Fixed-effects}\\
+   Household                   & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes\\
+   Calendar month              & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes\\
+   \midrule
+   \emph{Fit statistics}\\
+   Baseline mean               & 348.61 & 348.61 & 92.19 & 79.82 & 4,311.59 & 4,311.59 & 1,134.39 & 997.40\\
+   Observations                & 18,276 & 18,276 & 18,276 & 18,276 & 18,276 & 18,276 & 18,276 & 18,276\\
+   \midrule \midrule
+   \multicolumn{9}{l}{\emph{Clustered (Household) standard-errors in parentheses}}\\
+   \multicolumn{9}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+\end{tabular}
+\par\endgroup
+
