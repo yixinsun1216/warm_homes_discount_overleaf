@@ -364,7 +364,7 @@ We additionally report robustness checks in \Cref{tab:iv_robustness}. Columns (1
 \label{ssec:results_monthly}
 Treatment effects differ substantially by season. \Cref{fig:monthly_bill_effects} reports estimates from a specification interacting installation status with month-of-year indicators, allowing the treatment effect to vary flexibly across the calendar year. The effects are negative throughout and largest in summer, peaking at approximately -£94 in July. \Cref{fig:monthly_bill_compare} translates these estimates into levels by adding the month-specific treatment effects from \Cref{fig:monthly_bill_effects} to the observed mean monthly bills of the comparison group, giving an implied time path of bills for an installed customer. This shows that installed households' implied bills fall close to zero in summer months, before recovering toward the non-installed group's level in winter as solar output diminishes. We observe a similar seasonal pattern in import and net consumption, as shown in \Cref{fig:monthly_import} and \Cref{fig:monthly_net}.
 
-\begin{figure}[htbp]
+\begin{figure}[!h]
   \centering
 \caption{Impact on bills by month of the year}
     \label{fig:monthly_bill}
@@ -554,7 +554,7 @@ Figure~\ref{fig:did_intraday} presents the results. Panel~(a) shows that solar-o
 Panel~(b) shows the mirror image on the export side: solar-only customers export substantially more during midday hours, while solar-plus-battery customers retain this generation in their battery for later use. The net effect is that batteries convert a ``generate-and-export'' profile into a ``generate-store-and-discharge'' profile that both reduces the household's bill (by avoiding peak import prices and reducing reliance on lower-valued export rates) and benefits the grid (by reducing demand during the system peak).
  
 Notably, this load-shifting pattern persists even in winter months (as documented in the month-by-month intraday profiles in Figure~\ref{fig:monthly_hour_import_export}), when solar generation is minimal. During these months, customers appear to charge their batteries from the grid during cheap overnight periods and discharge during the day, suggesting that the battery's value extends beyond solar time-shifting to include pure grid-arbitrage benefits.
-\begin{figure}[htbp]
+\begin{figure}[!h]
   \centering
 \caption{Impact on electricity import by time of day}
 \label{fig:did_intraday}
@@ -767,7 +767,7 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
     \label{tab:iv_robustness}
 \end{table}
 
-\begin{table}[!htbp]
+\begin{table}[!!h]
     \centering
     \caption{Month-of-year effects on electricity outcomes}
     \label{tab:monthly-outcomes-rw}
@@ -821,7 +821,7 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
 \end{table}
 
 
-\begin{table}[!htbp]
+\begin{table}[!!h]
     \centering
     \caption{Impact of installation on half-hourly imports and exports}
     \label{tab:intraday-import-export-iv}
@@ -915,7 +915,7 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
 
 \section{Figures}
 
-\begin{figure}[htbp]
+\begin{figure}[!h]
   \centering
   \caption{Typical frequency of traditional-meter readings}
   \label{fig:traditional_meter_frequency}
@@ -923,7 +923,7 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
   \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} This figure shows the distribution of the median number of days between consecutive valid meter readings for 18,547 account--MPAN pairs with meter type N. The sample includes distinct readings recorded from 2016 onward. Each account--MPAN pair is assigned to a bin according to its median reading interval; the vertical axis reports the share of pairs in each bin.}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[!h]
   \centering
 \caption{Impact on electricity import by month of the year}
 \label{fig:monthly_import}
@@ -942,7 +942,7 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
   \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on import consumption , from a specification interacting installation status with month-of-year indicators. Confidence intervals are shown at the 95\% level. Panel (b) plots implied monthly import consumption for installed customers alongside observed mean monthly net consumption for the baseline group. The "With installation" series is constructed by adding the month-specific treatment effects from panel (a) to the baseline group mean in each month. The shaded grey region in panel (b) denotes the installation period (December 2024 – March 2025). Shaded ribbons denote 95\% confidence intervals.}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[!h]
   \centering
 \caption{Impact on net consumption by month of the year}
 \label{fig:monthly_net}
@@ -963,7 +963,7 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
 
 
 
-\begin{figure}[htbp]
+\begin{figure}[!h]
   \centering
 \caption{Impact on procurement cost by month of the year}
 \label{fig:monthly-procurement-cost}
@@ -992,7 +992,7 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
 \end{figure}
 
 
-\begin{figure}[htbp]
+\begin{figure}[!h]
   \centering
 \caption{When do customers adopt a solar import tariff}
   \begin{subfigure}[b]{0.48\textwidth}
@@ -1053,7 +1053,7 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
 % \end{figure}
 
 
-\begin{figure}[htbp]
+\begin{figure}[!h]
   \centering
 \caption{Solar versus solar-plus-battery: unweighted TWFE event study}
 \label{fig:twfe_unweighted}
@@ -1078,7 +1078,7 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
 \end{figure}
 
 
-\begin{figure}[htbp]
+\begin{figure}[!h]
   \centering
 \caption{Solar versus solar-plus-battery: weighted TWFE event study}
 \label{fig:twfe_weighted}
@@ -1100,6 +1100,28 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
     \caption{Procurement cost}
   \end{subfigure}
   \noindent\parbox{\linewidth}{\footnotesize \textit{Notes:} This figure reports inverse-propensity-score-weighted (IPW) two-way fixed-effects (TWFE) event-study estimates of the effect of installation on monthly electricity outcomes, separately for solar-only and solar-plus-battery customers. Panel (a) shows monthly imported electricity (kWh), panel (b) monthly net grid imports (imports minus exports, kWh), panel (c) monthly electricity bills (£), and panel (d) monthly procurement cost (£). The sample and specification are identical to \Cref{fig:twfe_unweighted}, but solar-only observations are reweighted to match solar-plus-battery customers using propensity scores estimated from the number of solar panels installed, property value, and baseline estimated annual consumption. Missing property values and baseline estimated annual consumption are replaced with their medians in the pooled installed matching sample before propensity-score estimation. For each outcome, the vertical-axis scale is identical to the corresponding unweighted panel in \Cref{fig:twfe_unweighted}.}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}{0.88\textwidth}
+        \centering
+        \caption{Average MVPF of the complete subsidy}
+        \includegraphics[width=\linewidth]{figures/mvpf_average_subsidy_10pp.pdf}
+        \label{fig:mvpf_average_by_subsidy}
+    \end{subfigure}
+
+    \vspace{0.35cm}
+
+    \begin{subfigure}{0.88\textwidth}
+        \centering
+        \caption{Marginal MVPF of the next subsidy pound}
+        \includegraphics[width=\linewidth]{figures/mvpf_marginal_subsidy_10pp.pdf}
+        \label{fig:mvpf_marginal_by_subsidy}
+    \end{subfigure}
+    \caption{Average and marginal MVPFs across solar-and-battery subsidy rates}
+    \label{fig:mvpf_by_subsidy}
+    \noindent\parbox{0.88\textwidth}{\scriptsize \textit{Notes:} Panel (a) evaluates the complete move from no subsidy to each stated subsidy rate. Panel (b) evaluates one additional subsidy pound at each existing rate; the horizontal dashed line marks an MVPF of one and the vertical dotted lines mark the welfare-maximizing subsidy rates. The 100\% marginal point is undefined because an additional subsidy pound at a zero household price would require a negative-price participation model. LBD is the illustrative learning-by-doing extension described in the main text.}
 \end{figure}
 
 
@@ -1209,7 +1231,7 @@ Each respondent was asked how much of a £10,000 cash prize they would be willin
 
 For example, a respondent who set a £6,000 limit and drew a £4,000 price would receive the installation and £6,000 in cash if selected as the winner. If the random price were £8,000, the same respondent would receive the full £10,000 cash prize and no installation.
 
-After the survey closed, we selected one winner to receive the £10,000 and checked whether they won or not. In this case, their allocation was below the randomly selected price and they received the full £10,000. 
+After the survey closed, we drew one respondent at random. In this case, the winner's stated limit was below the randomly generated price, so they received the full £10,000 in cash and no installation.
 
 \subsection{Why truthful reporting is optimal}
 
@@ -1230,13 +1252,13 @@ Receiving the installation is therefore preferable exactly when $v_i\geq P_i$. R
 
 The recorded allocation is our raw willingness-to-pay measure. Values at £10,000 are top-coded: respondents with willingness to pay above the maximum could not state a higher amount. This upper censoring is especially relevant when estimating the local demand elasticity near the £11,303.29 all-in system price.
 
-In total, 1,660 respondents either played the combined game or were assigned to that arm and already had both technologies. Respondents who already had both solar and a battery, or were in the process of installing both, did not play a redundant combined-technology game; for these existing adopters, we impute willingness to pay using the £10,920.67 cost proxy for the lottery package, comprising £10,400 of solar-and-battery components and £520.67 of installer labour. Sixteen respondents have neither an observed combined-game valuation nor an ownership-based imputation, leaving 1,644 observations in the welfare demand curve. Solar-only, battery-only, and cash-only prize entries do not enter that curve.
+In total, we collected WTP estimates from 1,660 respondents. Respondents who already had both solar and a battery, or were in the process of installing both, did not participate in the WTP elicitation; for these existing adopters, we impute willingness to pay using the £10,920.67 cost proxy for the lottery package, comprising £10,400 of solar-and-battery components and £520.67 of installer labor. This is based on actual installation data from our retail partner for a 10 panel system with a home battery. 
 
 \Cref{fig:wtp_empirical_demand} plots the empirical demand curve used to calculate adoption and consumer surplus at each household price. The large decline at £5,000 reflects a mass point in stated valuations, while the upper end of the curve is constrained by the £10,000 survey ceiling.
 
-\begin{figure}[htbp]
+\begin{figure}[!h]
     \centering
-    \includegraphics[width=0.92\textwidth]{figures/mvpf_solar_battery_empirical_demand.pdf}
+    \includegraphics[width=0.7\textwidth]{figures/mvpf_solar_battery_empirical_demand.pdf}
     \caption{Empirical demand for a solar-and-battery installation}
     \label{fig:wtp_empirical_demand}
     \noindent\parbox{0.92\textwidth}{\scriptsize \textit{Notes:} Demand is the share of the 1,644 respondents with nonmissing observed or imputed WTP whose valuation is at least the household price. Both axes are logarithmic. Dashed lines show separate diagnostic log--log fits below and above the £5,000 mass point; these fits are not imposed as a single structural demand curve.}
@@ -1245,40 +1267,13 @@ In total, 1,660 respondents either played the combined game or were assigned to 
 
 For the marginal MVPF and LBD calculations, we estimate a local log--log slope of demand at each price using a Gaussian local-linear regression with log-price bandwidth 0.25. \Cref{fig:wtp_local_elasticity} displays the resulting elasticity schedule. Because the system cost exceeds the survey's £10,000 maximum bid, we hold the £10,000 boundary elasticity constant between that ceiling and the £11,303.29 unsubsidized price rather than extrapolating the curvature of the fitted schedule.
 
-\begin{figure}[htbp]
+\begin{figure}[!h]
     \centering
-    \includegraphics[width=0.82\textwidth]{figures/mvpf_solar_battery_local_elasticity.pdf}
+    \includegraphics[width=0.7\textwidth]{figures/mvpf_solar_battery_local_elasticity.pdf}
     \caption{Local demand elasticity used in the marginal MVPF}
     \label{fig:wtp_local_elasticity}
     \noindent\parbox{0.82\textwidth}{\scriptsize \textit{Notes:} The line is the Gaussian kernel-weighted local-linear slope of log empirical demand with respect to log household price. The log-price bandwidth is 0.25. The shaded region lies above the survey's £10,000 bid ceiling; throughout this region, the calculation holds elasticity at its £10,000 boundary value.}
 \end{figure}
-\FloatBarrier
-
-\begin{figure}[p]
-    \centering
-    \begin{subfigure}{0.88\textwidth}
-        \centering
-        \caption{Average MVPF of the complete subsidy}
-        \includegraphics[width=\linewidth]{figures/mvpf_average_subsidy_10pp.pdf}
-        \label{fig:mvpf_average_by_subsidy}
-    \end{subfigure}
-
-    \vspace{0.35cm}
-
-    \begin{subfigure}{0.88\textwidth}
-        \centering
-        \caption{Marginal MVPF of the next subsidy pound}
-        \includegraphics[width=\linewidth]{figures/mvpf_marginal_subsidy_10pp.pdf}
-        \label{fig:mvpf_marginal_by_subsidy}
-    \end{subfigure}
-    \caption{Average and marginal MVPFs across solar-and-battery subsidy rates}
-    \label{fig:mvpf_by_subsidy}
-    \noindent\parbox{0.88\textwidth}{\scriptsize \textit{Notes:} Panel (a) evaluates the complete move from no subsidy to each stated subsidy rate. Panel (b) evaluates one additional subsidy pound at each existing rate; the horizontal dashed line marks an MVPF of one and the vertical dotted lines mark the welfare-maximizing subsidy rates. The 100\% marginal point is undefined because an additional subsidy pound at a zero household price would require a negative-price participation model. LBD is the illustrative learning-by-doing extension described in the main text.}
-\end{figure}
-\FloatBarrier
-
-The mechanism makes each submitted limit consequential, but it does not eliminate every source of measurement uncertainty. Participation in the game was voluntary, respondents may have differed in how salient they considered a one-winner lottery, the £100 grid introduces rounding, and the £10,000 ceiling censors the upper tail. We therefore interpret the resulting distribution as incentive-compatible stated willingness to pay among participating respondents, rather than as a complete census of market demand.
-
 
 % \section{Waitlist design}
 % \label{ssec:waitlist}
