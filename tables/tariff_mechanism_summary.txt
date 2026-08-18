@@ -1,5 +1,5 @@
 Sample: 704 encouraged customers with a recorded installation, known hardware, and observed import tariffs and bills in both the pre- and post-installation periods. Non-solar import months are split by whether an export tariff is observed.
-Import kWh: the post-installation association for non-solar import months with no export tariff is -85.742. Additional post-installation associations are TOU = -10.052; Managed control = 37.449.
+Import kWh: the post-installation association for non-solar import months with no export tariff is -85.742. Additional post-installation associations are TOU = -10.053; Managed control = 37.449.
 Net import kWh: the post-installation association for non-solar import months with no export tariff is -199.884. Additional post-installation associations are TOU = -73.280; Managed control = -87.297.
 Bill: the post-installation association for non-solar import months with no export tariff is -41.545. Additional post-installation associations are TOU = -10.710; Managed control = -33.243.
 These are descriptive associations, not causal estimates, because current import/export tariff configuration is a post-treatment choice and therefore combines tariff schedules with selection into switching.
