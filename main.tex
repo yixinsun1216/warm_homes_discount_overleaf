@@ -199,9 +199,8 @@ Third, installation reshaped the intraday electricity profile in ways that benef
  
 Fourth, exploiting additional variation from the two-year staggered rollout, we decomposed the impact of solar panels alone from solar-plus-battery. Across the two program years, \textcolor{red}{XX} customers with recorded hardware received both technologies while  \textcolor{red}{YY}  received solar panels only. In the IPW-weighted difference-in-differences specification, annual effects are formed by summing twelve jointly estimated month-of-year coefficients. Solar-plus-battery reduced annual imports by 1,050 kWh compared with 778 kWh for solar alone, and reduced annual bills by £562 versus £421---implying that battery storage delivers an additional £142 per year in savings. Additionally, intraday analysis shows that households with batteries charge overnight and discharge during the evening peak, reducing peak demand far more than solar-only customers. Batteries thus shift demand away from the hours when electricity is most expensive and grid stress is highest.
 
-Fifth, we examine the cost-effectiveness and welfare effects of subsidizing solar-and-battery adoption. The installation has a resource cost of £1,476 per tonne of CO$_2$ equivalent abated. At a 10\% subsidy, government and social costs are £344 and £166 per tonne, respectively. These measures diverge because government cost includes transfers to inframarginal adopters without crediting their private value, while social cost nets out consumer surplus and avoided air pollution \citep{hahn_welfare_2026}.
+Fifth, we examine the cost-effectiveness and welfare effects of subsidizing solar-and-battery adoption. The actual WHD policy---a free installation, equivalent to a 100\% subsidy---has an average MVPF of 0.630, rising to 0.814 in an illustrative learning-by-doing (LBD) extension. A 20\% subsidy benchmark, motivated by the current zero rate of VAT on residential solar and battery installations, has an average MVPF of 1.061, or 1.508 with LBD. The marginal MVPF equals one at subsidy rates of 7.2\% without LBD and 45.4\% with LBD. These estimates do not apply distributional weights to the programme's low-income and vulnerable recipients.
 
-Using the MVPF framework and the empirical demand curve from our incentive-compatible survey, we estimate an average MVPF of 1.29 for a 10\% subsidy and 0.63 for a fully subsidized installation. The first subsidy pound has an MVPF of 1.075, and the marginal MVPF falls to one at a subsidy rate of 7.2\%. An illustrative learning-by-doing extension increases the first-pound MVPF to 1.787 and the welfare-maximizing subsidy to 45.4\%, although we treat these dynamic benefits as a sensitivity because the learning parameters are not specific to this programme.
 
 %Mention credit data results here and any other misc. results we have.
 
@@ -539,9 +538,9 @@ Figure~\ref{fig:did_bills} plots the impact on monthly bills. The pre-installati
       \noindent\parbox{\linewidth}{\footnotesize \textit{Notes:} This figure reports IPW-weighted TWFE event-study estimates of the effect of installation on monthly bills, separately for solar-only and solar-plus-battery customers. The sample is restricted to customers who received an installation, with not-yet-treated customers serving as the comparison group. All specifications include household and calendar-month fixed effects. Shaded ribbons denote 95\% confidence intervals based on standard errors clustered at the household level.}
 \end{figure}
 
-Annual bill reductions were £420.87 for solar alone and £562.41 for solar-plus-battery, implying an incremental battery effect equal to 12.7\% of the baseline mean (\Cref{tab:did_solar}, Panel B). Relative to solar alone, solar-plus-battery reduced annual electricity imports by an additional 272.39 kWh, net imports by an additional 177.41 kWh, and procurement cost by £49.13. These overall effects reflect two countervailing forces. Batteries introduce efficiency losses, which could dampen overall savings. But without a battery, households may be unable to use or export excess generation, especially if they are not on an export tariff, meaning that some solar output is effectively wasted.\footnote{Approximately 18\% of post-installation household-months have no observed export tariff.}\footnote{As a robustness check, we also use the Callaway and Sant'Anna estimator, which accommodates staggered treatment timing and treatment-effect heterogeneity by comparing each installation cohort with not-yet-treated households \citep{callaway_difference--differences_2021}. This produces slightly larger estimated savings, although the estimates remain within the confidence intervals of our main DiD results, as reported in Panel C of \Cref{tab:did_solar}.}
+Annual bill reductions were £420.87 for solar alone and £562.41 for solar-plus-battery, implying an incremental battery effect equal to 12.7\% of the baseline mean (\Cref{tab:did_solar}). Relative to solar alone, solar-plus-battery reduced annual electricity imports by an additional 272.39 kWh, net imports by an additional 177.41 kWh, and procurement cost by £49.13. These overall effects reflect two countervailing forces. Batteries introduce efficiency losses, which could dampen overall savings. But without a battery, households may be unable to use or export excess generation, especially if they are not on an export tariff, meaning that some solar output is effectively wasted.\footnote{Approximately 18\% of post-installation household-months have no observed export tariff.}
 
-Note that these effects are smaller than the overall treatment effects in \Cref{tab:iv_main}. We continue to treat the LATE estimates as our main results and use the difference-in-differences design only to recover the relative contributions of solar and solar-plus-battery. The gap reflects a difference in counterfactual: the LATE identifies the effect on households induced to install by the encouragement, whereas the DiD conditions on the full sample of installed households. The two designs therefore need not recover the same parameter. We accordingly prefer the LATE estimates for the level of the treatment effect and use the DiD only for the hardware comparison.\footnote{One possible explanation for the gap is the difference in treatment horizons: the main IV specification excludes the cohort-specific installation-rollout periods, whereas the initial DiD specification included the rollout periods. Adjustments of the DiD sample did not move the estimate toward the LATE results, indicating that the treatment horizon does not explain the gap.}
+Note that these effects are smaller than the overall treatment effects in \Cref{tab:iv_main}. We continue to treat the LATE estimates as our main results and use the difference-in-differences design only to recover the relative contributions of solar and solar-plus-battery. The gap likely reflects a difference in counterfactual: the LATE identifies the effect on households induced to install by the encouragement, whereas the DiD conditions on the full sample of installed households. The two designs therefore need not recover the same parameter. We accordingly prefer the LATE estimates for the level of the treatment effect and use the DiD only for the hardware comparison.\footnote{One possible explanation for the gap is the difference in treatment horizons: the main IV specification excludes the cohort-specific installation-rollout periods, whereas the initial DiD specification included the rollout periods. Adjustments of the DiD sample did not move the estimate toward the LATE results, indicating that the treatment horizon does not explain the gap.}
 
 \subsection{Intraday load shifting} 
 The event study captures the aggregate impact of batteries on monthly consumption and bills, but leaves open two questions. First, how do batteries affect the electricity grid; do they simply reduce total demand, or do they also shift demand away from peak periods when system costs are highest? Second, through what mechanism do batteries generate additional household savings: by increasing self-consumption of solar generation, by enabling arbitrage across time-of-use pricing periods, or both? To address these questions, we exploit half-hourly smart meter data to examine how batteries reshape within-day consumption and export profiles.
@@ -571,7 +570,6 @@ Notably, this load-shifting pattern persists even in winter months (as documente
 
 
 
-
 \section{Welfare analysis}
 \label{sec:welfare}
 
@@ -592,12 +590,12 @@ For a per-installation subsidy $s$, let $C$ denote the £11,303.29 system price,
 This integrates under the empirical demand curve elicited through the survey, shown in \Cref{fig:wtp_empirical_demand}.\footnote{The estimated £680.96 annual bill saving is not added separately to the MVPF numerator: respondents' willingness to pay should already incorporate expected bill savings, comfort, and any value from increasing electricity consumption after installation. Adding these private benefits again would double count them.}
 
 \paragraph{Environmental and economic benefits.}
-We value the emissions consequences of the main IV estimate over a 15-year operating horizon from 2024 to 2038 and discount future values at 3.5\%. We combine the estimated annual reduction in net grid consumption with year-specific DESNZ long-run marginal emissions factors and central UK Government carbon values \citep{department_for_energy_security_and_net_zero_green_2023,hm_treasury_green_2026}. The resulting present value of climate benefits is £1,160.64 per induced installation. Avoided local air-pollution damage contributes a further £28.90.\footnote{We multiply the main-IV reduction in annual net grid consumption, 3,061.93 kWh, by the year-specific national-average electricity air-quality activity costs in Table~15 of the DESNZ data tables \citep{department_for_energy_security_and_net_zero_green_2023}. Those values monetize the non-greenhouse-gas damages associated with electricity use; we convert them from 2022 pence per kWh to 2023 pounds using the UK GDP deflator and discount the 2024--2038 stream to 2024 at the Green Book rate of 3.5\% \citep{hm_treasury_green_2026}. The £28.90 estimate therefore assumes that each kWh reduction avoids the national-average activity cost reported by DESNZ. It does not model the location, hour, generating technology, or pollutant-specific NO$_x$ and particulate-matter emissions displaced by an individual installation.} The lifetime emissions reduction is 4.377 tonnes of CO$_2$ equivalent per installation. Carbon benefits enter the MVPF and social net present value, but not the numerator of a cost-per-tonne measure because abated tonnes are already its denominator.
+We value the emissions consequences of the main IV estimate over a 15-year operating horizon from 2024 to 2038 and discount future values at 3.5\%. We combine the estimated annual reduction in net grid consumption with year-specific DESNZ long-run marginal emissions factors and central UK Government carbon values \citep{department_for_energy_security_and_net_zero_green_2023,hm_treasury_green_2026}. The resulting present value of climate benefits is £1,160.64 per induced installation. Avoided local air-pollution damage contributes a further £28.90.\footnote{We multiply the main-IV reduction in annual net grid consumption, 3,061.93 kWh, by the year-specific national-average electricity air-quality activity costs in Table~15 of the DESNZ data tables \citep{department_for_energy_security_and_net_zero_green_2023}. Those values monetize the non-greenhouse-gas damages associated with electricity use; we convert them from 2022 pence per kWh to 2023 pounds using the UK GDP deflator and discount the 2024--2038 stream to 2024 at the Green Book rate of 3.5\% \citep{hm_treasury_2026}. The £28.90 estimate therefore assumes that each kWh reduction avoids the national-average activity cost reported by DESNZ. It does not model the location, hour, generating technology, or pollutant-specific NO$_x$ and particulate-matter emissions displaced by an individual installation.} The lifetime emissions reduction is 4.377 tonnes of CO$_2$ equivalent per installation. Carbon benefits enter the MVPF and social net present value, but not the numerator of a cost-per-tonne measure because abated tonnes are already its denominator.
 
 The resource calculation values energy-system savings using the main IV estimate of the retailer's procurement cost. Installation reduces this cost by £406.17 per year; its discounted value is £4,841.76 over 15 years. Net resource cost is therefore £11,303.29 minus £4,841.76, or £6,461.53 per installation. This calculation treats subsidies and taxes as transfers and excludes them from resource cost.
 
 \paragraph{Fiscal externalities.}
-In addition to direct subsidy expenditure, induced installations reduce electricity purchases and therefore VAT receipts. The present value of this loss is £386.54 per induced installation. Avoided climate damages partly preserve the domestic tax base, producing an estimated fiscal benefit of £12.44 per induced installation.\footnote{For VAT, we treat the main-IV annual bill saving of £680.96 as tax-inclusive and apply the reduced 5\% rate on domestic electricity \citep{hm_revenue__customs_fuel_2025}. The VAT embedded in the saving is therefore £680.96 multiplied by $5/105$, or £32.43 per year, rather than 5\% of the gross bill saving. We hold this real annual loss constant over 2024--2038 and discount it to 2024 at 3.5\%, giving £386.54 \citep{hm_treasury_green_2026}. This assumes the entire measured bill reduction lowers taxable domestic electricity purchases and is not offset by VAT or other taxes elsewhere. For the climate fiscal benefit, the fiscal share of avoided global climate damages is set to $0.032\times0.335=0.01072$, using the UK's 3.2\% share of world GDP at market exchange rates \citep{pwc_global_2024} and a 33.5\% tax-to-GDP ratio \citep{office_for_budget_responsibility_uks_2024}. The implementation first assigns $1-0.01072$ of gross climate value to non-government willingness to pay and then applies 0.01072 to that amount; discounted over 2024--2038, this gives £12.44. This is a comparability convention that assumes avoided climate-related output losses translate proportionally into UK tax receipts, not a complete model of tax incidence.} We assume competitive installation and electricity markets and therefore do not model changes in producer profits or corporate-tax receipts.
+In addition to direct subsidy expenditure, induced installations reduce electricity purchases and therefore VAT receipts. The present value of this loss is £386.54 per induced installation. Avoided climate damages partly preserve the domestic tax base, producing an estimated fiscal benefit of £12.44 per induced installation.\footnote{For VAT, we treat the main-IV annual bill saving of £680.96 as tax-inclusive and apply the reduced 5\% rate on domestic electricity \citep{hm_revenue_customs_fuel_2025}. The VAT embedded in the saving is therefore £680.96 multiplied by $5/105$, or £32.43 per year, rather than 5\% of the gross bill saving. We hold this real annual loss constant over 2024--2038 and discount it to 2024 at 3.5\%, giving £386.54 \citep{hm_treasury_green_2026}. This assumes the entire measured bill reduction lowers taxable domestic electricity purchases and is not offset by VAT or other taxes elsewhere. For the climate fiscal benefit, the fiscal share of avoided global climate damages is set to $0.032\times0.335=0.01072$, using the UK's 3.2\% share of world GDP at market exchange rates \citep{pwc_global_2024} and a 33.5\% tax-to-GDP ratio \citep{office_for_budget_responsibility_uks_2024}. The implementation first assigns $1-0.01072$ of gross climate value to non-government willingness to pay and then applies 0.01072 to that amount; discounted over 2024--2038, this gives £12.44. This is a comparability convention that assumes avoided climate-related output losses translate proportionally into UK tax receipts, not a complete model of tax incidence.} We assume competitive installation and electricity markets and therefore do not model changes in producer profits or corporate-tax receipts.
 
 Let $B_C$ and $B_A$ denote the climate and air-quality benefits per induced installation, and let $F_{VAT}$ and $F_C$ denote the VAT loss and climate fiscal benefit. With baseline adoption $q(0)$, the average MVPF of moving from no subsidy to $s$ is
 \begin{equation}
@@ -608,7 +606,12 @@ Let $B_C$ and $B_A$ denote the climate and air-quality benefits per induced inst
 \end{equation}
 The denominator is net government cost per eligible household. The first term is the subsidy paid to all adopters, including those who would have adopted at a lower subsidy; the remaining terms are fiscal externalities generated only by installations induced by the policy.
 
-\paragraph{Learning by doing.} We follow the dynamic cost-curve method of \citet{hahn_welfare_2026}. At each household price, the calculation combines the local demand elasticity described in \Cref{app:wtp_survey} with a Wright's-law elasticity of marginal cost with respect to cumulative production. \href{https://doi.org/10.1016/j.joule.2022.08.009}{Way et al. (2022)} estimate cost declines per doubling of cumulative production of 19.8\% for solar PV and 25.3\% for lithium-ion batteries. We convert these learning rates to cost elasticities using $\theta=\log(1-LR)/\log(2)$, giving $\theta=-0.319$ for solar and $-0.421$ for batteries. Solar's cumulative-to-annual-flow ratio is $1{,}865/452=4.13$, using global capacity and 2024 additions from \href{https://www.irena.org/Publications/2025/Mar/Renewable-capacity-statistics-2025}{IRENA (2025)}. In the absence of a directly comparable stationary-storage series, we assume an illustrative battery ratio of 2.5. We apply the solar curve to the £7,200 solar component and the battery curve to the £3,200 battery component of the £11,303.29 system cost. 
+\paragraph{Learning by doing.} We follow the dynamic cost-curve method of \citet{hahn_welfare_2026}. At each household price, the calculation combines the local demand elasticity described in \Cref{app:wtp_survey} with a Wright's-law elasticity of marginal cost with respect to cumulative production. \href{https://doi.org/10.1016/j.joule.2022.08.009}{Way et al. (2022)} estimate cost declines per doubling of cumulative production of 19.8\% for solar PV and 25.3\% for lithium-ion batteries. We convert these learning rates to cost elasticities using $\theta=\log(1-LR)/\log(2)$, giving $\theta=-0.319$ for solar and $-0.421$ for batteries. Solar's cumulative-to-annual-flow ratio is $1{,}865/452=4.13$, using global capacity and 2024 additions from \href{https://www.irena.org/Publications/2025/Mar/Renewable-capacity-statistics-2025}{IRENA (2025)}. In the absence of a directly comparable stationary-storage series, we assume an illustrative battery ratio of 2.5.
+
+We apply the solar curve to the £7,200 solar component and the battery curve to the £3,200 battery component of the £11,303.29 system cost; £520.67 of installation labour and £382.62 of other programme costs receive no learning benefit.
+
+\pagebreak
+Following Hahn et al.'s calibration to \href{https://doi.org/10.1257/app.20170611}{Pless and van Benthem (2019)}, we assume consumer pass-through of $\gamma=0.811$ and zero producer markup. For consistency with the paper's main appraisal, we use a constant 3.5\% annual discount rate and integrate the future-price channel to infinity at each point on the subsidy path before accumulating it over that path in £1 increments. The constant long-run rate is a simplifying assumption: the current \href{https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government/the-green-book-2026}{HM Treasury Green Book} instead reduces its 3.5\% social discount rate after year 30. This illustrative extension includes only the benefit of lower prices to future consumers; it excludes producer-profit effects and any additional environmental benefits induced by future cost declines.
 
 \subsection{MVPF and cost-effectiveness results}
 
@@ -616,10 +619,10 @@ The actual WHD intervention provides the installation free of charge and is ther
 
 The closest current national policy benchmark is the temporary zero rate of VAT on installed residential solar panels and electrical storage batteries. HMRC applies this relief through 31 March 2027, after which the rate is scheduled to revert to 5\%.\footnote{See HMRC, \href{https://www.gov.uk/guidance/vat-on-energy-saving-materials-and-heating-equipment-notice-7086}{\emph{Energy-saving materials and heating equipment (VAT Notice 708/6)}}. Describing zero-rating as a 20\% subsidy uses the standard VAT rate and a pre-VAT price as the base. Relative to a VAT-inclusive counterfactual price, removing 20\% VAT is a 16.7\% price reduction. We report the 20\% benchmark to match the pre-VAT convention.} At this 20\% benchmark, the average MVPF is 1.061 without LBD and 1.508 with LBD. Thus, the complete 20\% subsidy yields measured benefits above its net fiscal cost in the static specification and substantially above cost in the dynamic specification. \Cref{fig:mvpf_waterfall_20} shows the corresponding benefit and government-cost components.
 
-\begin{figure}[!h]
-    \caption{Average MVPF of a 20\% solar-and-battery subsidy}
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.96\textwidth]{figures/mvpf_average_waterfall_20pct.pdf}
+    \caption{Average MVPF of a 20\% solar-and-battery subsidy}
     \label{fig:mvpf_waterfall_20}
     \noindent\parbox{0.96\textwidth}{\scriptsize \textit{Notes:} The figure evaluates the complete move from no subsidy to a subsidy equal to 20\% of the system price. Each component is expressed per £1 of net government cost. Transfers are consumer surplus; CO$_2$ and air-pollution benefits apply only to induced installations. The LBD component is the illustrative future-consumer benefit described in the text. Programme cost includes payments to all adopters, while VAT and climate fiscal effects arise only from induced installations.}
 \end{figure}
@@ -627,7 +630,7 @@ The closest current national policy benchmark is the temporary zero rate of VAT 
 The return to the next subsidy pound is distinct from the average return on the complete policy. We define the optimal rate as the point at which the marginal MVPF of one additional subsidy pound equals the normalized value of £1 of alternative public spending. This condition gives an optimal subsidy rate of 7.2\% without LBD, or £815 per installation. With LBD, the optimal subsidy rate is 45.4\%, or £5,129 per installation. \Cref{fig:mvpf_by_subsidy} plots the average and marginal MVPFs across subsidy rates.
 
 
-\begin{table}[!h]
+\begin{table}[htbp]
     \centering
     \caption{MVPF and other measures of cost-effectiveness}
     \label{tab:welfare_subsidy_rates}
@@ -640,6 +643,8 @@ The return to the next subsidy pound is distinct from the average return on the 
     \textit{Notes:} The average MVPF evaluates the complete move from no subsidy to the stated subsidy rate. ``Marginal next £'' evaluates one additional subsidy pound given the stated existing rate and is undefined at a 100\% subsidy. Resource cost is the all-in system cost net of the present value of the main-IV procurement-cost reduction (\Cref{tab:iv_main, Column 4}), divided by lifetime tonnes abated. Government and social cost per tonne are policy measures based on induced adoption. Carbon benefits are excluded from the cost-per-tonne numerator. Social NPV is reported per eligible household; private payback is reported in years for an adopter. LBD is the illustrative learning-by-doing extension described in the text. Monetary values are in 2023 pounds; the horizon is 15 years and the discount rate is 3.5\%.
     \end{minipage}
 \end{table}
+\FloatBarrier
+\newpage
 
 The cost-per-tonne measures diverge sharply because they treat transfers and private benefits differently. Resource cost is £1,476 per tonne at every subsidy rate: conditional on an installation, neither its real cost nor its energy-system saving depends on who pays for it. Under the actual full subsidy, government cost is £2,668 per tonne because transfers are paid to every recipient, whereas social cost is £1,253 because it credits consumer surplus and avoided air pollution. These estimates are high relative to another UK household low-carbon installation: \citet{bernard_decarbonizing_2024} estimate resource, government, and social costs of approximately £125, £450, and £122 per tonne, respectively, for subsidized air-source heat pumps. 
 
@@ -1183,7 +1188,7 @@ which gives \csname annual_battery_loss_lower_kwh\endcsname{} kWh under the lowe
 \section{Incentive-compatible willingness-to-pay elicitation}
 \label{app:wtp_survey}
 
-To estimate willingness-to-pay for solar and battery, we embedded a Becker--DeGroot--Marschak (BDM) mechanism \citep{becker_measuring_1964} in a survey sent out to households, which can be found in this \href{https://public-octopus-energy-survey-solar-battery.replit.app/}{website}. Respondents could enter a draw in which one entrant would receive a prize with £10,000 in cash at stake. Conditional on being selected as that winner, the respondent's previously recorded decision and independently generated price determined whether the prize consisted of the full £10,000 in cash or a technology installation plus a cash balance. Thus, the valuation question was not hypothetical: misreporting could change the selected winner's realised prize. 
+To estimate willingness-to-pay for solar and battery, we embedded a Becker--DeGroot--Marschak (BDM) mechanism \citep{becker_measuring_1964} in a survey sent out to households, which can be found in this \href{https://public-octopus-energy-survey-solar-battery.replit.app/}{website}. Respondents could enter a draw in which one entrant would receive a prize with £10,000 in cash at stake. Conditional on being selected as that winner, the respondent's previously recorded decision and independently generated price determined whether the prize consisted of the full £10,000 in cash or a technology installation plus a cash balance. Thus, the valuation question was not hypothetical: misreporting could change the selected winner's realised prize.
 
 Respondents were routed to a solar, battery, solar-and-battery, or cash-only prize according to which technologies they already had and whether their property was potentially suitable. The welfare analysis uses the respondents who faced the combined solar-and-battery game, so we focus on that version below. The offered product was a ten-panel solar installation together with a home battery. Before choosing, respondents were told that this package typically cost approximately £11,000 and could save around £650 per year on electricity bills.
 
@@ -1217,63 +1222,107 @@ The fact that only one entrant received the binding prize changes the magnitude 
 
 The recorded allocation $b_i$ is our raw willingness-to-pay measure. Because choices were made in £100 increments, valuations are observed on a discrete grid. Values at £10,000 are top-coded: respondents with willingness to pay above the maximum could not state a higher amount. This upper censoring is especially relevant when estimating the local demand elasticity near the £11,303.29 all-in system price.
 
-We classify respondents by the prize game they actually faced rather than only by their initial survey assignment, because ownership and suitability answers could route a respondent to a different technology game. The main welfare curve retains combined-game respondents with a nonmissing valuation. Respondents who already had both solar and a battery, or were in the process of installing both, did not play a redundant combined-technology game; for these existing adopters, we impute willingness to pay using the £10,920.67 market-cost proxy for the lottery package including installer labour. Respondents who declined or skipped the game and did not qualify for this ownership imputation remain missing. Solar-only, battery-only, and cash-only prize entries do not enter the combined-system demand curve.
+We classify respondents by the prize game they actually faced rather than only by their initial survey assignment, because ownership and suitability answers could route a respondent to a different technology game. In total, 1,660 respondents either played the combined game or were assigned to that arm and already had both technologies. Respondents who already had both solar and a battery, or were in the process of installing both, did not play a redundant combined-technology game; for these existing adopters, we impute willingness to pay using the £10,920.67 cost proxy for the lottery package, comprising £10,400 of solar-and-battery components and £520.67 of installer labour. Sixteen respondents have neither an observed combined-game valuation nor an ownership-based imputation, leaving 1,644 observations in the welfare demand curve. Solar-only, battery-only, and cash-only prize entries do not enter that curve.
+
+\Cref{fig:wtp_empirical_demand} plots the empirical demand curve used to calculate adoption and consumer surplus at each household price. The large decline at £5,000 reflects a mass point in stated valuations, while the upper end of the curve is constrained by the £10,000 survey ceiling.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/mvpf_solar_battery_empirical_demand.pdf}
+    \caption{Empirical demand for a solar-and-battery installation}
+    \label{fig:wtp_empirical_demand}
+    \noindent\parbox{0.92\textwidth}{\scriptsize \textit{Notes:} Demand is the share of the 1,644 respondents with nonmissing observed or imputed WTP whose valuation is at least the household price. Both axes are logarithmic. Dashed lines show separate diagnostic log--log fits below and above the £5,000 mass point; these fits are not imposed as a single structural demand curve.}
+\end{figure}
+\FloatBarrier
+
+For the marginal MVPF and LBD calculations, we estimate a local log--log slope of demand at each price using a Gaussian local-linear regression with log-price bandwidth 0.25. \Cref{fig:wtp_local_elasticity} displays the resulting elasticity schedule. Because the system cost exceeds the survey's £10,000 maximum bid, we hold the £10,000 boundary elasticity constant between that ceiling and the £11,303.29 unsubsidized price rather than extrapolating the curvature of the fitted schedule.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Local demand elasticity used in the marginal MVPF}
+    \includegraphics[width=0.82\textwidth]{figures/mvpf_solar_battery_local_elasticity.pdf}
+    \label{fig:wtp_local_elasticity}
+    \noindent\parbox{0.82\textwidth}{\scriptsize \textit{Notes:} The line is the Gaussian kernel-weighted local-linear slope of log empirical demand with respect to log household price. The log-price bandwidth is 0.25. The shaded region lies above the survey's £10,000 bid ceiling; throughout this region, the calculation holds elasticity at its £10,000 boundary value.}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.88\textwidth}
+        \centering
+        \caption{Average MVPF of the complete subsidy}
+        \includegraphics[width=\linewidth]{figures/mvpf_average_subsidy_10pp.pdf}
+        \label{fig:mvpf_average_by_subsidy}
+    \end{subfigure}
+
+    \vspace{0.35cm}
+
+    \begin{subfigure}{0.88\textwidth}
+        \centering
+        \caption{Marginal MVPF of the next subsidy pound}
+        \includegraphics[width=\linewidth]{figures/mvpf_marginal_subsidy_10pp.pdf}
+        \label{fig:mvpf_marginal_by_subsidy}
+    \end{subfigure}
+    \caption{Average and marginal MVPFs across solar-and-battery subsidy rates}
+    \label{fig:mvpf_by_subsidy}
+    \noindent\parbox{0.88\textwidth}{\scriptsize \textit{Notes:} Panel (a) evaluates the complete move from no subsidy to each stated subsidy rate. Panel (b) evaluates one additional subsidy pound at each existing rate; the horizontal dashed line marks an MVPF of one and the vertical dotted lines mark the welfare-maximizing subsidy rates. The 100\% marginal point is undefined because an additional subsidy pound at a zero household price would require a negative-price participation model. LBD is the illustrative learning-by-doing extension described in the main text.}
+\end{figure}
+\FloatBarrier
 
 The mechanism makes each submitted limit consequential, but it does not eliminate every source of measurement uncertainty. Participation in the game was voluntary, respondents may have differed in how salient they considered a one-winner lottery, the £100 grid introduces rounding, and the £10,000 ceiling censors the upper tail. We therefore interpret the resulting distribution as incentive-compatible stated willingness to pay among participating respondents, rather than as a complete census of market demand.
 
-\iffalse
 
-\section{Waitlist design}
-\label{ssec:waitlist}
-The customer journey is detailed in \Cref{fig:randomisation_full}. All customers who were randomized to receive an invitation were contacted beginning in April 2024. The main encouragement design uses the top branch only: among the 19,411 customers assigned to the first installation year, randomized contact status serves as the instrument for installation. 
+% \section{Waitlist design}
+% \label{ssec:waitlist}
+% The customer journey is detailed in \Cref{fig:randomisation_full}. All customers who were randomized to receive an invitation were contacted beginning in April 2024. The main encouragement design uses the top branch only: among the 19,411 customers assigned to the first installation year, randomized contact status serves as the instrument for installation.
 
-The waitlist design instead compares first-year and second-year assignees among the subset of customers who progressed through screening. We exploit this randomized delay in two ways. The first specification, which we call the \textbf{waitlist-eligible} analysis, uses the full sample of installation-eligible customers: 854 from the first-year group and 863 from the second-year group. Assignment to the first year serves as the instrument for installation, with second-year customers forming the baseline group. Not all first-year customers ultimately received an installation — due to unforeseen property constraints, non-response, or other logistical factors — so compliance is imperfect, but substantially higher than in the main encouragement design. We thus run an IV specification analogous to \Cref{eq:second_stage}:
-\begin{align}
-\label{eq:red2}
-      \text{1st stage:}&\quad I_{it} = \pi_0 + \pi_1 \text{Year1}_{it} + \mu_i + \delta_t + \varepsilon_{it} \\
-        \text{2nd stage:}&\quad Y_{it} = \beta_0 + \beta_1 \widehat{I}_{it} + \gamma_i + \phi_t + \epsilon_{it} \notag
-\end{align}
-where Year1$_{it}$ is an indicator variable for whether the customer was assigned to receive the installation in the first year. Because customers randomized into the second installation year began receiving installations in September 2025, the post-treatment period of analysis is restricted to April to September 2025. 
+% The waitlist design instead compares first-year and second-year assignees among the subset of customers who progressed through screening. We exploit this randomized delay in two ways. The first specification, which we call the \textbf{waitlist-eligible} analysis, uses the full sample of installation-eligible customers: 854 from the first-year group and 863 from the second-year group. Assignment to the first year serves as the instrument for installation, with second-year customers forming the baseline group. Not all first-year customers ultimately received an installation — due to unforeseen property constraints, non-response, or other logistical factors — so compliance is imperfect, but substantially higher than in the main encouragement design. We thus run an IV specification analogous to \Cref{eq:second_stage}:
+% \begin{align}
+% \label{eq:red2}
+%       \text{1st stage:}&\quad I_{it} = \pi_0 + \pi_1 \text{Year1}_{it} + \mu_i + \delta_t + \varepsilon_{it} \\
+%         \text{2nd stage:}&\quad Y_{it} = \beta_0 + \beta_1 \widehat{I}_{it} + \gamma_i + \phi_t + \epsilon_{it} \notag
+% \end{align}
+% where Year1$_{it}$ is an indicator variable for whether the customer was assigned to receive the installation in the first year. Because customers randomized into the second installation year began receiving installations in September 2025, the post-treatment period of analysis is restricted to April to September 2025.
 
-The second specification, which we call the \textbf{waitlist-installed} analysis, follows the empirical strategy from \Cref{eq:red2}, but further restricts the sample to customers who ultimately received an installation in either year. Compliance is mechanical in this sample, and the comparison is between earlier and later recipients. Because this conditions on a post-randomization outcome, the analysis requires that the probability of completing an installation conditional on eligibility does not differ systematically between program years. \textcolor{red}{We pre-specified that we would conduct this analysis only if conversion rates are within 10 percent of the first-year baseline; we will be able to verify this condition once second-year installations are complete.}
+% The second specification, which we call the \textbf{waitlist-installed} analysis, follows the empirical strategy from \Cref{eq:red2}, but further restricts the sample to customers who ultimately received an installation in either year. Compliance is mechanical in this sample, and the comparison is between earlier and later recipients. Because this conditions on a post-randomization outcome, the analysis requires that the probability of completing an installation conditional on eligibility does not differ systematically between program years. \textcolor{red}{We pre-specified that we would conduct this analysis only if conversion rates are within 10 percent of the first-year baseline; we will be able to verify this condition once second-year installations are complete.}
 
-The installed customers are the same individuals across all three specifications. What differs is the baseline group, and therefore the counterfactual, against which their outcomes are compared. In the main encouragement design, the baseline group is a broad pool of never-contacted customers, most of whom would not have engaged with the program regardless of encouragement. In the waitlist-eligible analysis, the baseline group consists of customers who actively sought out the program and were deemed eligible, but were randomly assigned to wait. In the waitlist-installed analysis, the comparison narrows further to customers who ultimately received the installation, just one year later.
+% The installed customers are the same individuals across all three specifications. What differs is the baseline group, and therefore the counterfactual, against which their outcomes are compared. In the main encouragement design, the baseline group is a broad pool of never-contacted customers, most of whom would not have engaged with the program regardless of encouragement. In the waitlist-eligible analysis, the baseline group consists of customers who actively sought out the program and were deemed eligible, but were randomly assigned to wait. In the waitlist-installed analysis, the comparison narrows further to customers who ultimately received the installation, just one year later.
 
-If the estimated treatment effects are stable across these increasingly sharp comparisons, this would suggest that the choice of counterfactual matters little for the magnitude of the effect, and that there is limited sorting on potential gains between those who take up the program and those who do not. Differences across specifications, by contrast, would point to meaningful heterogeneity between the types of customers captured by each baseline group.
+% If the estimated treatment effects are stable across these increasingly sharp comparisons, this would suggest that the choice of counterfactual matters little for the magnitude of the effect, and that there is limited sorting on potential gains between those who take up the program and those who do not. Differences across specifications, by contrast, would point to meaningful heterogeneity between the types of customers captured by each baseline group.
 
-\textcolor{red}{This section is a mess - come back and explain this graph / explain why red2 is interesting}
+% \textcolor{red}{This section is a mess - come back and explain this graph / explain why red2 is interesting}
 
 
-\subsubsection{Main results: waitlist design}
-Effects are broadly consistent across the three specifications, as shown in \Cref{tab:iv_compare} and \Cref{fig:iv_compare}. Installation reduces monthly import consumption by 43--67 percent, monthly net imports by 120--143 percent, and monthly bills by 88--108 percent. The point estimates from the main RED are larger in absolute terms than those from the waitlist-eligible and waitlist-installed analyses.
+% \subsubsection{Main results: waitlist design}
+% Effects are broadly consistent across the three specifications, as shown in \Cref{tab:iv_compare} and \Cref{fig:iv_compare}. Installation reduces monthly import consumption by 43--67 percent, monthly net imports by 120--143 percent, and monthly bills by 88--108 percent. The point estimates from the main RED are larger in absolute terms than those from the waitlist-eligible and waitlist-installed analyses.
 
-\begin{table}[!h]
-    \centering
-    \captionsetup{width=\textwidth,justification=centering}
-    \caption{IV - ALL REDs}
-     \resizebox{\textwidth}{!}{
-    \begin{threeparttable}
-       \input{tables/iv_compare}
-        \begin{tablenotes}
-            \item \textit{Note}: WIP
-        \end{tablenotes}
-    \end{threeparttable}
-    }
-    \label{tab:iv_compare}
-\end{table}
+% \begin{table}[!h]
+%     \centering
+%     \captionsetup{width=\textwidth,justification=centering}
+%     \caption{IV - ALL REDs}
+%      \resizebox{\textwidth}{!}{
+%     \begin{threeparttable}
+%        \input{tables/iv_compare}
+%         \begin{tablenotes}
+%             \item \textit{Note}: WIP
+%         \end{tablenotes}
+%     \end{threeparttable}
+%     }
+%     \label{tab:iv_compare}
+% \end{table}
 
-\begin{figure}[!h]
-    \centering
-        \caption{Compare REDs - IV results}
-    \includegraphics[width=\linewidth]{figures/iv_compare.pdf}
-    \label{fig:iv_compare}
-\end{figure}
+% \begin{figure}[!h]
+%     \centering
+%         \caption{Compare REDs - IV results}
+%     \includegraphics[width=\linewidth]{figures/iv_compare.pdf}
+%     \label{fig:iv_compare}
+% \end{figure}
 
-There could be several explanations for the difference in treatment effect magnitudes. \textcolor{red}{This actually totally contradicts what I wrote about why we're interested in these comparisons at the end of the previous section}. First, the waitlist baseline group is not a pure no-treatment counterfactual. Customers who completed the screening process but were deemed not installation-feasible were directed to alternative forms of support, including recommendations for insulation upgrades, boiler replacements, and energy efficiency advice. To the extent that these referrals reduced consumption among the waitlist baseline group, the waitlist estimates would understate the full effect of installation. This represents a mild violation of the exclusion restriction in the waitlist design, one that does not affect the main encouragement design, where the baseline group had no contact with the program whatsoever.
+% There could be several explanations for the difference in treatment effect magnitudes. \textcolor{red}{This actually totally contradicts what I wrote about why we're interested in these comparisons at the end of the previous section}. First, the waitlist baseline group is not a pure no-treatment counterfactual. Customers who completed the screening process but were deemed not installation-feasible were directed to alternative forms of support, including recommendations for insulation upgrades, boiler replacements, and energy efficiency advice. To the extent that these referrals reduced consumption among the waitlist baseline group, the waitlist estimates would understate the full effect of installation. This represents a mild violation of the exclusion restriction in the waitlist design, one that does not affect the main encouragement design, where the baseline group had no contact with the program whatsoever.
 
-Second, waitlisted customers knew they would eventually receive solar and battery at no cost, and this knowledge may have altered their energy use during the waiting period. If the waitlist baseline group's consumption was already partially shifted by anticipation of future installation, the estimated contrast between first-year and second-year recipients would be compressed relative to the main design.
+% Second, waitlisted customers knew they would eventually receive solar and battery at no cost, and this knowledge may have altered their energy use during the waiting period. If the waitlist baseline group's consumption was already partially shifted by anticipation of future installation, the estimated contrast between first-year and second-year recipients would be compressed relative to the main design.
 
-Third, the waitlist sample is positively selected on baseline consumption. As shown in Figure 1, customers who engaged with the program had higher pre-period usage than the never-contacted baseline group. Because solar panels generate a roughly fixed amount of electricity determined by roof characteristics, the same absolute reduction represents a smaller proportional effect when measured against the higher baseline of the waitlist baseline group than against the lower baseline of the never-contacted group.
+% Third, the waitlist sample is positively selected on baseline consumption. As shown in Figure 1, customers who engaged with the program had higher pre-period usage than the never-contacted baseline group. Because solar panels generate a roughly fixed amount of electricity determined by roof characteristics, the same absolute reduction represents a smaller proportional effect when measured against the higher baseline of the waitlist baseline group than against the lower baseline of the never-contacted group.
 
-\fi
+
 \end{document}
