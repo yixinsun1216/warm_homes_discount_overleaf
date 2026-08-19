@@ -379,7 +379,7 @@ Treatment effects differed substantially by season. \Cref{fig:monthly_bill_effec
 \subsection{Intraday impacts}
 Our sample included both smart meter and traditional meter customers. To examine how installation affected the intraday consumption profile, we restricted the sample to customers with half-hourly smart meter data. Importantly, we limited this analysis to customers who had a smart meter at baseline. Treatment increased smart meter adoption (\Cref{tab:smartmeter_takeup}), so conditioning on post-treatment smart meter status would have introduced selection bias by restricting the sample to an outcome affected by treatment.
 
-Treatment effects also differed by baseline smart meter status. The estimated monthly bill reduction was £94.97 among customers without a smart meter at baseline and £55.83 among customers with one (\Cref{tab:iv_smartmeter}). These differences may have reflected underlying household characteristics correlated with early smart meter adoption, such as engagement with energy usage. We therefore caution that the intraday analysis, which was restricted to baseline-smart-meter customers, need not represent effects for the full sample.
+Treatment effects also differed by baseline smart meter status. The estimated monthly bill reduction was £94.97 among customers without a smart meter at baseline and £55.83 among customers with one (\Cref{tab:iv_smartmeter}). These differences may reflect underlying household characteristics correlated with early smart meter adoption, such as engagement with energy usage. We therefore caution that the intraday analysis, which was restricted to baseline-smart-meter customers, need not represent effects for the full sample.
 
 Among customers with smart meters at baseline, installation substantially reshaped the intraday electricity import profile in ways that benefited the grid. Interacting installation status with hour-of-day indicators showed that installations increased overnight imports (consistent with battery charging) and reduced daytime imports, including during the evening peak (\Cref{fig:hourly_iv}). This finding suggests that solar and battery installations not only reduced costs for individual households but could also lower system-wide costs by shifting demand away from peak periods.
 
@@ -414,11 +414,11 @@ The intraday load-shifting documented above required not just battery storage, b
     \centering
         \caption{Tariff options for customers with solar}
         \vspace{-.3cm}
-\includegraphics[width=.8\linewidth]{figures/solar_tariffs_blue.png}
+\includegraphics[width=\linewidth]{figures/solar_tariffs_blue.png}
     \label{fig:tariff_explainer}
 \end{figure}
 
- \Cref{tab:tariff_lct} shows that installation caused customers to move away from non-LCT tariffs toward solar-specific tariffs. The probability of being on a non-LCT tariff fell by 0.29 (from a control mean of 0.94), while the probability of being on a solar tariff rose by 0.26; roughly one quarter of installed customers switched onto a solar-specific tariff following installation.
+\Cref{tab:tariff_lct} shows that installation caused customers to move away from non-technology-specific tariffs toward solar-specific tariffs. The probability of being on a non-technology-specific tariff fell by 0.29 (from a control mean of 0.94), while the probability of being on a solar tariff rose by 0.26; roughly one quarter of installed customers switched onto a solar-specific tariff following installation.
 
 Solar tariff adoption typically occurred soon after installation (\Cref{fig:tariff_switch_relative}). Approximately 53\% of switchers adopted within the first month and a further 29\% in the second month, so 83\% adopted within two months. This concentration of switching in the immediate post-installation period suggests that tariff switching was driven mostly by the installation event itself, rather than gradual learning or delayed awareness.
 
