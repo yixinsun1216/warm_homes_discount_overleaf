@@ -191,8 +191,8 @@ To estimate the causal effect of solar and battery installation on household con
 
 \subsection{Primary findings}
  
-We report five main sets of findings. First, solar and battery installation substantially reduced household electricity consumption and bills. Using encouragement assignment as an instrument for installation, we estimated that installation reduced annual imported electricity by 1,528 kWh (a 38\% decline relative to the annual baseline mean) and annual net grid imports (imports minus exports) by 3,062 kWh, a 77\% reduction in net reliance on the grid. These consumption reductions translated into annual bill savings of approximately £681, a 62\% reduction relative to the annual baseline mean. 
- 
+We report five main sets of findings. First, solar and battery installation substantially reduced household electricity consumption and bills. Using encouragement assignment as an instrument for installation, we estimated that installation reduced annual imported electricity by 761-2,294 kWh, equivalent to between 19-57\% of the annual baseline mean. Annual net grid imports (imports minus exports) fell by 2,284-3,840 kWh, equivalent to a 57-96\% reduction in net reliance on the grid. These consumption reductions translated into estimated annual bill savings between £497-865, or 46\% and 79\% of the annual baseline mean.
+
 Second, treatment effects varied substantially and predictably by season. Installation reduced monthly bills by approximately £94 in July, when solar generation is high, with installed households' implied bills falling close to zero during summer months. In December, when solar output diminishes, the reduction narrowed to approximately £24 per month. We observed a similar seasonal pattern in import and net consumption.
  
 Third, installation reshaped the intraday electricity profile in ways that benefit the grid. Among customers with smart meters at baseline, we found that installations increased overnight imports, consistent with battery charging during off-peak periods, while reducing daytime imports. During the evening peak (17:00-20:00), imports fell by 62\%. This load shifting persisted even in winter, when solar generation is minimal, indicating that the battery alone contributes to demand flexibility by charging from the grid overnight and discharging during the day. Installation also increased solar-specific tariff adoption by 26 percentage points; among adopters, 83\% switched within two months of installation.
@@ -765,6 +765,22 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
     \end{threeparttable}
     }
     \label{tab:iv_robustness}
+\end{table}
+
+\begin{table}[!h]
+    \centering
+    \captionsetup{width=\textwidth,justification=centering}
+    \caption{Effect of installed panel count on annual electricity outcomes}
+    \vspace{-.7cm}
+     \resizebox{.7\textwidth}{!}{
+    \begin{threeparttable}
+       \input{tables/iv_panel_count}
+        \begin{tablenotes}
+            \item \scriptsize \textit{Note}: This table reports annual linear-dose IV estimates that replace the binary installation treatment in the main specification with the number of installed solar panels. The dose equals zero before installation and for households that never received an installation. For installed households with a missing panel count, the dose after installation is imputed to the installed-sample median of eight panels. Coefficients report the annual effect per additional installed panel and equal the sum of twelve jointly estimated month-of-year coefficients. All specifications exclude the cohort-specific installation periods and include household and calendar-month fixed effects. Standard errors, reported in parentheses, are clustered by household and account for the full covariance matrix of the monthly estimates. Unadjusted p-values are reported in square brackets. Baseline means follow \Cref{tab:iv_main}. The Wald statistic is the minimum of the twelve month-specific first-stage Wald statistics. The specification imposes a linear dose-response relationship; a quadratic dose specification is not identified by the single binary encouragement instrument.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:iv_panel_count}
 \end{table}
 
 \begin{table}[!!h]
