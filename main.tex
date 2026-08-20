@@ -510,23 +510,21 @@ Look at heterogeneity by credit score, property value, and baseline gas usage
     \label{tab:iv_financial_health}
 \end{table}
 
+The average effects mask potentially important differences in how households use and benefit from the technology. We examined heterogeneity along three baseline dimensions: electricity consumption in March and April 2024, property value, and credit risk. These characteristics capture, respectively, revealed preprogram electricity demand, household resources, and financial vulnerability. Importantly, these characteristics also predict selection into installation (\Cref{tab:installation_selection_levels}). Selection on levels does not bias our causal estimates, which exploit random encouragement. The randomized encouragement design identifies effects for compliers, and their heterogeneity along the margins that drive selection can tell us whether the benefits reach the households least inclined to take up the technology.
 
-
-The average effects could mask important differences in how households use and benefit from the technology. We examine heterogeneity along three baseline dimensions — estimated annual electricity consumption (EAC), property value, and credit risk. Importantly, these characteristics also predict selection into installation (\Cref{tab:installation_selection_levels}). Selection on levels does not bias our causal estimates, which exploit random encouragement. The randomized encouragement design identifies effects for compliers, and their heterogeneity along the margins that drive selection can tell us whether the benefits reach the households least inclined to take up the technology.
-
-For each dimension of heterigeneity, we divided the randomized sample into five mutually exclusive groups and re-estimated the pooled IV specification separately within each group. The regressions retain the household and calendar-month fixed effects, cohort-specific rollout exclusions, and household-clustered standard errors used in the main specification. Each annual estimate is the sum of twelve jointly estimated month-of-year coefficients; its standard error incorporates the full covariance matrix. EAC groups are quintiles of the study population. Property-value groups apply fixed quintile cutoffs calculated from the national WhenFresh distribution rather than quintiles of the experimental sample. Credit groups use the TransUnion TruVision AM bands measured on April 30, 2024: Subprime (1--539), Near prime (540--659), Prime (660--779), Prime plus (780--899), and Super prime (900--999).
+For each dimension, we divided the randomized sample into five mutually exclusive groups and re-estimated the pooled IV specification separately within each group. The regressions retain the household and calendar-month fixed effects, cohort-specific rollout exclusions, and household-clustered standard errors used in the main specification. Each annual estimate is the sum of twelve jointly estimated month-of-year coefficients; its standard error incorporates the full covariance matrix. Baseline-consumption groups are quintiles of total imported electricity over March and April 2024 among households with both actual-PPC months observed; negative billing reversals are treated as missing. Property-value groups apply fixed quintile cutoffs calculated from the national WhenFresh distribution rather than quintiles of the experimental sample. Credit groups use the TransUnion TruVision AM bands measured on April 30, 2024: Subprime (1--539), Near prime (540--659), Prime (660--779), Prime plus (780--899), and Super prime (900--999).
 
 \subsection{Baseline electricity consumption}
 
-\Cref{fig:iv_heterogeneity_eac} shows a clear gradient in the point estimates by baseline EAC. The estimated annual bill reduction increases in magnitude from £442 in the bottom quintile to £1,007 in the top quintile. The corresponding reduction in net grid consumption rises from 2,326 kWh to 3,836 kWh. Import reductions are concentrated in the upper two quintiles: the estimates are 1,902 kWh in Q4 and 2,393 kWh in Q5, compared with estimates below 1,100 kWh in each of Q1--Q3. Procurement-cost reductions do not increase monotonically across all five groups. The pattern for bills and electricity use is consistent with high-consumption households having more grid demand available to displace, but the confidence intervals overlap substantially.
+\Cref{fig:iv_heterogeneity_baseline_consumption} shows a broad gradient in the point estimates by baseline consumption. The estimated annual bill reductions are £771 in Q4 and £900 in Q5, compared with £480--£592 across Q1--Q3. The corresponding reductions in net grid consumption are 3,580 and 3,381 kWh in the upper two quintiles, compared with 2,410--2,857 kWh in the lower three. Imports do not vary monotonically: the estimated reductions are 1,633, 622, 1,143, 1,791, and 2,056 kWh from Q1 through Q5. Procurement-cost reductions are also nonmonotonic. The point estimates are consistent with larger effects among households with higher revealed baseline demand, but the confidence intervals overlap substantially.
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_eac.pdf}
-    \caption{Effects by baseline estimated annual consumption}
-    \label{fig:iv_heterogeneity_eac}
+    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_baseline_consumption.pdf}
+    \caption{Effects by March--April 2024 baseline consumption}
+    \label{fig:iv_heterogeneity_baseline_consumption}
     \begin{minipage}{.95\textwidth}
-    \footnotesize \textit{Notes}: This figure reports annualized IV estimates separately by quintile of baseline estimated annual consumption (EAC). The quintile boundaries are 1,864, 2,754, 3,740, and 5,252 kWh. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic ranges from 7.04 to 11.51 across quintiles.
+    \footnotesize \textit{Notes}: This figure reports annualized IV estimates separately by quintile of total imported electricity in March and April 2024. The quintile boundaries are 306, 451, 614, and 875 kWh. Assignment requires both actual-PPC calendar months; negative billing reversals are treated as missing. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic ranges from 8.64 to 10.89 across quintiles.
     \end{minipage}
 \end{figure}
 
@@ -559,7 +557,7 @@ We find no monotone relationship between baseline credit tier and the impact of 
 \end{figure}
 \FloatBarrier % keep baseline-heterogeneity figures together
 
-Splitting the sample weakens the first stage in several groups. The minimum month-specific first-stage Wald statistic is below 10 in three EAC quintiles, two property-value quintiles, and four credit tiers. We therefore treat the subgroup estimates as exploratory. Visual differences between point estimates do not establish that treatment effects differ across groups. That conclusion would require formal cross-group equality tests and weak-IV-robust inference. The figures instead document where the current data suggest economically meaningful gradients and where additional precision is needed.
+Splitting the sample weakens the first stage in several groups. The minimum month-specific first-stage Wald statistic is below 10 in two baseline-consumption quintiles, two property-value quintiles, and four credit tiers. We therefore treat the subgroup estimates as exploratory. Visual differences between point estimates do not establish that treatment effects differ across groups. That conclusion would require formal cross-group equality tests and weak-IV-robust inference. The figures instead document where the current data suggest economically meaningful gradients and where additional precision is needed.
 
 \subsection{Installed system size}
 
@@ -577,7 +575,7 @@ The four outcomes scale approximately linearly with system size (\Cref{fig:insta
     \end{minipage}
 \end{figure}
 
-The baseline dimensions and installed system size are only modestly related (\Cref{fig:heterogeneity_correlations}). Within the 708-household complier sample, the largest pairwise correlation is 0.31 between baseline EAC and panel count. Property value has correlations of 0.17 with EAC and 0.10 with panel count, while baseline credit score is essentially uncorrelated with EAC or panel count. Thus, the EAC and property-value gradients do not simply reproduce a common ordering of the same households, although panel count may account for part of the stronger EAC gradient.
+The baseline dimensions and installed system size are only modestly related (\Cref{fig:heterogeneity_correlations}). Within the 708-household complier sample, baseline consumption has correlations of 0.27 with panel count and 0.20 with property value. Property value and panel count have a correlation of 0.10, while baseline credit score is essentially uncorrelated with baseline consumption or panel count. Thus, the baseline-consumption and property-value gradients do not simply reproduce a common ordering of the same households, although panel count may account for part of the baseline-consumption gradient.
 
 \begin{figure}[p]
     \centering
@@ -585,7 +583,7 @@ The baseline dimensions and installed system size are only modestly related (\Cr
     \caption{Correlations among heterogeneity dimensions and installed panel count}
     \label{fig:heterogeneity_correlations}
     \begin{minipage}{.8\textwidth}
-    \footnotesize \textit{Notes}: This figure reports Pearson correlations within the 708-household complier sample. Missing baseline EAC, property value, credit score, and panel count are replaced with their variable-specific sample medians before calculating correlations; the respective numbers imputed are 19, 1, 21, and 3.
+    \footnotesize \textit{Notes}: This figure reports Pearson correlations within the 708-household complier sample. Baseline consumption is total imported electricity in March and April 2024. Missing baseline consumption, property value, credit score, and panel count are replaced with their variable-specific sample medians before calculating correlations; the respective numbers imputed are 1, 1, 21, and 3.
     \end{minipage}
 \end{figure}
 \FloatBarrier % keep installed-system figures together
