@@ -510,49 +510,45 @@ Look at heterogeneity by credit score, property value, and baseline gas usage
     \label{tab:iv_financial_health}
 \end{table}
 
-The average effects mask potentially important differences in how households use and benefit from the technology. We examined heterogeneity along three baseline dimensions: electricity consumption in March and April 2024, property value, and credit risk. These characteristics capture, respectively, revealed preprogram electricity demand, household resources, and financial vulnerability. Importantly, these characteristics also predict selection into installation (\Cref{tab:installation_selection_levels}). Selection on levels does not bias our causal estimates, which exploit random encouragement. The randomized encouragement design identifies effects for compliers, and their heterogeneity along the margins that drive selection can tell us whether the benefits reach the households least inclined to take up the technology.
+The average effects mask potentially important differences in how households use and benefit from the technology. We examined heterogeneity along three baseline dimensions: baseline electricity consumption, property value, and credit risk.\footnote{Baseline consumption groups were quintiles of total imported electricity over March–April 2024. Property-value groups used  quintile cutoffs from the national property-value distribution rather than quintiles of the experimental sample. Property value data came from WhenFresh, a provider that aggregated daily listings from Zoopla, a major UK property portal. For credit score, customers were categorized into standard TransUnion bands based on their score on 30 April 2024: Subprime (1–539), Near prime (540–659), Prime (660–779), Prime plus (780–899), and Super prime (900–999).} These characteristics capture, respectively, revealed preprogram electricity demand, household resources, and financial vulnerability. Importantly, these characteristics also predict selection into installation (\Cref{tab:installation_selection_levels}). Selection on levels does not bias our causal estimates, which exploit random encouragement. The randomized encouragement design identifies effects for compliers, and their heterogeneity along the margins that drive selection can tell us whether the benefits reach the households least inclined to take up the technology.
 
-For each dimension, we divided the randomized sample into five mutually exclusive groups and re-estimated the pooled IV specification separately within each group. The regressions retain the household and calendar-month fixed effects, cohort-specific rollout exclusions, and household-clustered standard errors used in the main specification. Each annual estimate is the sum of twelve jointly estimated month-of-year coefficients; its standard error incorporates the full covariance matrix. Baseline-consumption groups are quintiles of total imported electricity over March and April 2024 among households with both actual-PPC months observed; negative billing reversals are treated as missing. Property-value groups apply fixed quintile cutoffs calculated from the national WhenFresh distribution rather than quintiles of the experimental sample. Credit groups use the TransUnion TruVision AM bands measured on April 30, 2024: Subprime (1--539), Near prime (540--659), Prime (660--779), Prime plus (780--899), and Super prime (900--999).
 
-\subsection{Baseline electricity consumption}
 
 \Cref{fig:iv_heterogeneity_baseline_consumption} shows a broad gradient in the point estimates by baseline consumption. The estimated annual bill reductions are £771 in Q4 and £900 in Q5, compared with £480--£592 across Q1--Q3. The corresponding reductions in net grid consumption are 3,580 and 3,381 kWh in the upper two quintiles, compared with 2,410--2,857 kWh in the lower three. Imports do not vary monotonically: the estimated reductions are 1,633, 622, 1,143, 1,791, and 2,056 kWh from Q1 through Q5. Procurement-cost reductions are also nonmonotonic. The point estimates are consistent with larger effects among households with higher revealed baseline demand, but the confidence intervals overlap substantially.
 
 \begin{figure}[p]
     \centering
+        \caption{Heterogeneity by baseline consumption}
     \includegraphics[width=\textwidth]{figures/iv_heterogeneity_baseline_consumption.pdf}
-    \caption{Effects by March--April 2024 baseline consumption}
     \label{fig:iv_heterogeneity_baseline_consumption}
     \begin{minipage}{.95\textwidth}
-    \footnotesize \textit{Notes}: This figure reports annualized IV estimates separately by quintile of total imported electricity in March and April 2024. The quintile boundaries are 306, 451, 614, and 875 kWh. Assignment requires both actual-PPC calendar months; negative billing reversals are treated as missing. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic ranges from 8.64 to 10.89 across quintiles.
+    \footnotesize \textit{Notes}: This figure reports annualized IV estimates separately by quintile of total imported electricity in March and April 2024. The quintile boundaries are 306, 451, 614, and 875 kWh. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. 
     \end{minipage}
 \end{figure}
 
-\subsection{Property value}
 
 The property-value estimates display a similar, and somewhat steeper, pattern (\Cref{fig:iv_heterogeneity_property_value}). The estimated annual bill effect increases from a statistically imprecise £210 reduction in the bottom national quintile to £1,104 in the top quintile. Over the same range, the estimated reduction in net grid consumption increases from 659 to 4,575 kWh, and the procurement-cost reduction increases from £86 to £686. The import estimate is positive but highly imprecise in the bottom quintile and becomes progressively more negative from Q2 through Q5. These estimates suggest that higher-value properties may accommodate larger or more productive systems, or may have greater baseline demand, but they do not isolate those mechanisms.
 
 \begin{figure}[p]
     \centering
+    \caption{Heterogeneity by property value quintile}
     \includegraphics[width=\textwidth]{figures/iv_heterogeneity_property_value.pdf}
-    \caption{Effects by national property-value quintile}
     \label{fig:iv_heterogeneity_property_value}
     \begin{minipage}{.95\textwidth}
     \footnotesize \textit{Notes}: This figure reports annualized IV estimates using fixed quintile boundaries from the national WhenFresh property-value distribution. The boundaries are £152,008, £220,287, £297,492, and £422,509. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic ranges from 4.55 to 13.00 across quintiles.
     \end{minipage}
 \end{figure}
 
-\subsection{Baseline credit risk}
 
 We find no monotone relationship between baseline credit tier and the impact of installation (\Cref{fig:iv_heterogeneity_credit_score}). Estimated annual bill reductions range from £551 for Prime-plus households to £1,108 for Subprime households, but the Subprime and Near-prime estimates are particularly imprecise. The import, net-consumption, and procurement-cost estimates likewise vary across tiers without a systematic ordering. For example, the net-consumption estimates are 4,273 kWh for Subprime households, 2,496 kWh for Prime-plus households, and 3,998 kWh for Super-prime households. The estimates therefore do not provide evidence that the physical or financial benefits are concentrated at a particular point in the baseline credit distribution.
 
 \begin{figure}[p]
     \centering
+    \caption{Heterogeneity by credit score tier}
     \includegraphics[width=\textwidth]{figures/iv_heterogeneity_credit_score.pdf}
-    \caption{Effects by baseline TransUnion credit tier}
     \label{fig:iv_heterogeneity_credit_score}
     \begin{minipage}{.95\textwidth}
-    \footnotesize \textit{Notes}: This figure reports annualized IV estimates by the TransUnion TruVision AM credit tier observed on April 30, 2024. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic ranges from 3.97 to 28.54 across tiers.
+    \footnotesize \textit{Notes}: This figure reports annualized IV estimates by the TransUnion credit tier observed on April 30, 2024. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. 
     \end{minipage}
 \end{figure}
 \FloatBarrier % keep baseline-heterogeneity figures together
