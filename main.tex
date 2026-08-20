@@ -186,7 +186,7 @@ But solar alone has an important limitation: it produces when the sun shines, no
 
 We address this gap with a natural field experiment, providing one of the only experimental estimates of the impact of residential solar, and the first for solar combined with battery storage. In partnership with Octopus Energy Limited, the UK's largest electricity supplier at the time of writing, we conducted a randomized encouragement design involving 38,821 customers eligible for the Warm Home Discount (WHD) Industry Initiative Scheme. The WHD scheme is a government program that targets households on means-tested benefits, in fuel poverty, or vulnerable to cold-related illness. In 2024, 12\% of UK residents were WHD eligible. Under this initiative, Octopus received government approval to provide solar panels and in-home batteries to eligible customers at no cost over two program years, running April 2024 to March 2026. 
 
-We embedded a randomized encouragement design into the program's natural rollout across the country. Eligible customers were randomly assigned to batches, and randomized the order in which batches were contacted. The program team contacted batches sequentially until the government budget was projected to be fully allocated; uncontacted customers serve as a pure baseline group. Among contacted customers, 645 have received an installation after completing a multi-stage screening process. We instrument installation with randomized encouragement to recover the local average treatment effect on electricity consumption and bills, pooling the two program-year cohorts. This study was pre-registered through the AEA RCT Registry and we follow the submitted pre-analysis plan (AEARCTR-0014148).
+We embedded a randomized encouragement design into the program's natural rollout across the country. Eligible customers were randomly assigned to batches, and randomized the order in which batches were contacted. The program team contacted batches sequentially until the government budget was projected to be fully allocated; uncontacted customers serve as a pure baseline group. Among contacted customers, 708 have received an installation after completing a multi-stage screening process. We instrument installation with randomized encouragement to recover the local average treatment effect on electricity consumption and bills, pooling the two program-year cohorts. This study was pre-registered through the AEA RCT Registry and we follow the submitted pre-analysis plan (AEARCTR-0014148).
 
 
 \subsection{Primary findings}
@@ -197,7 +197,7 @@ Second, treatment effects varied substantially and predictably by season. Instal
  
 Third, installation of solar-plus-battery reshaped the intraday electricity profile in ways that benefit the grid. Among customers with smart meters at baseline, we found that installations increased overnight imports, consistent with battery charging during off-peak periods, while reducing daytime imports. During the evening peak (17:00-20:00), imports fell by 62\%. This load shifting persisted even in winter, when solar generation is minimal, indicating that the battery alone contributes to demand flexibility by charging from the grid overnight and discharging during the day. Installation also increased solar-specific tariff adoption by 26 percentage points; among adopters, 83\% switched within two months of installation.
  
-Fourth, batteries add significant value on top of the solar panels. Across the two program years, 593 customers with recorded hardware received both technologies while 51 received solar panels only. Using a difference-in-differences estimation strategy, we decomposed the impact of solar panels alone from solar-plus-battery. Solar-plus-battery customers reduced their bills by £162.62 more per year than solar-only customers, a 15.1\% reduction relative to the baseline annual bill. Additionally, intraday analysis shows that households with batteries charge overnight and discharge during the evening peak, reducing peak demand far more than solar-only customers. Batteries thus shift demand away from the hours when electricity is most expensive and grid stress is highest.
+Fourth, batteries add significant value on top of the solar panels. Across the two program years, 646 customers with recorded hardware received both technologies while 62 received solar panels only. Using a difference-in-differences estimation strategy, we decomposed the impact of solar panels alone from solar-plus-battery. Solar-plus-battery customers reduced their bills by £147.75 more per year than solar-only customers, a 13.3\% reduction relative to the baseline annual bill. Additionally, intraday analysis shows that households with batteries charge overnight and discharge during the evening peak, reducing peak demand far more than solar-only customers. Batteries thus shift demand away from the hours when electricity is most expensive and grid stress is highest.
 
 Fifth, we examine full welfare consequences of installing solar-plus-battery and government subsidies to motivate their adoption. We do this in three acts. First, we show that per household adopting solar-plus-battery, the consumer benefits are XX and the grid benefits are XX. For solar alone, these numbers are XX and XX respectively. Secondly, we estimate the resource cost, government cost, and social cost per tonne of CO2 saving. For solar-plus-battery, these are XX, XX, and XX. For solar alone, these numbers are XX, XX, XX. The solar-plus-battery cost per tonne numbers are far lower than other ways of reducing CO@ from the residential sector, such as weatherization and retrofitting.
 
@@ -253,6 +253,10 @@ randomization and intake process. Because installation-year assignment is random
     \centering
     \caption{Full randomization strategy}
     \includegraphics[width=\linewidth]{figures/randomisation_sidebyside.png}
+    \begin{minipage}{\linewidth}
+    \vspace{0.3em}
+    \footnotesize \textit{Notes}: Counts use the 38,804-household analysis frame, which excludes 17 Shell-acquisition accounts from the original 38,821-household randomization frame. Households with a dated programme Solar installation are classified as having completed the screening form and as installation-eligible, even when historical screening extracts omit the response or classify the account as non-addressable. Installation counts require a dated Solar installation record and exclude treatment dates inferred only from tariff choice.
+    \end{minipage}
     \label{fig:randomisation_full}
 \end{figure}
 
@@ -487,11 +491,88 @@ Third, most prior studies examined households that voluntarily purchased solar a
 Finally, our rebound calculation relied on modelled rather than directly metered solar generation and on assumptions about battery conversion losses. These inputs introduced additional uncertainty into the level of additional consumption and the rebound rate. Nevertheless, the estimated rebound remained below prior estimates across our loss scenarios. We therefore concluded that the solar-plus-battery intervention produced a modest but positive increase in total household electricity consumption in our sample.
 
 \section{Heterogeneity}
-\textcolor{red}{Discuss the selection in levels from \Cref{tab:installation_selection_levels}}. 
 
-\textcolor{red}{Discuss null electricity debt and credit score outcomes when we look at heterogeneity by these variables}
+The average effects mask potentially important differences in how households use and benefit from the technology. We examined heterogeneity along three baseline dimensions: estimated annual electricity consumption (EAC), property value, and credit risk. These characteristics capture, respectively, the scope for displacing grid purchases, household resources, and financial vulnerability. They also predict selection into installation. In the household-level logit reported in \Cref{tab:installation_selection_levels}, installation was positively associated with baseline EAC, property value, credit score, and smart-meter status, and negatively associated with baseline bad debt and a worse energy-efficiency rating. These associations are descriptive, but they motivate examining whether the causal effects also differ across these margins.
 
-Look at heterogeneity by credit score, property value, and baseline gas usage 
+For each dimension, we divided the randomized sample into five mutually exclusive groups and re-estimated the pooled IV specification separately within each group. The regressions retain the household and calendar-month fixed effects, cohort-specific rollout exclusions, and household-clustered standard errors used in the main specification. Each annual estimate is the sum of twelve jointly estimated month-of-year coefficients; its standard error incorporates the full covariance matrix. EAC groups are quintiles of the study population. Property-value groups apply fixed quintile cutoffs calculated from the national WhenFresh distribution rather than quintiles of the experimental sample. Credit groups use the TransUnion TruVision AM bands measured on April 30, 2024: Subprime (1--539), Near prime (540--659), Prime (660--779), Prime plus (780--899), and Super prime (900--999).
+
+\subsection{Baseline electricity consumption}
+
+\Cref{fig:iv_heterogeneity_eac} shows a clear gradient in the point estimates by baseline EAC. The estimated annual bill reduction increases in magnitude from £442 in the bottom quintile to £1,007 in the top quintile. The corresponding reduction in net grid consumption rises from 2,326 kWh to 3,836 kWh. Import reductions are concentrated in the upper two quintiles: the estimates are 1,902 kWh in Q4 and 2,393 kWh in Q5, compared with estimates below 1,100 kWh in each of Q1--Q3. Procurement-cost reductions do not increase monotonically across all five groups. The pattern for bills and electricity use is consistent with high-consumption households having more grid demand available to displace, but the confidence intervals overlap substantially.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_eac.pdf}
+    \caption{Effects by baseline estimated annual consumption}
+    \label{fig:iv_heterogeneity_eac}
+    \begin{minipage}{.95\textwidth}
+    \footnotesize \textit{Notes}: This figure reports annualized IV estimates separately by quintile of baseline estimated annual consumption (EAC). The quintile boundaries are 1,864, 2,754, 3,740, and 5,252 kWh. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic ranges from 7.04 to 11.51 across quintiles.
+    \end{minipage}
+\end{figure}
+
+\subsection{Property value}
+
+The property-value estimates display a similar, and somewhat steeper, pattern (\Cref{fig:iv_heterogeneity_property_value}). The estimated annual bill effect increases from a statistically imprecise £210 reduction in the bottom national quintile to £1,104 in the top quintile. Over the same range, the estimated reduction in net grid consumption increases from 659 to 4,575 kWh, and the procurement-cost reduction increases from £86 to £686. The import estimate is positive but highly imprecise in the bottom quintile and becomes progressively more negative from Q2 through Q5. These estimates suggest that higher-value properties may accommodate larger or more productive systems, or may have greater baseline demand, but they do not isolate those mechanisms.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_property_value.pdf}
+    \caption{Effects by national property-value quintile}
+    \label{fig:iv_heterogeneity_property_value}
+    \begin{minipage}{.95\textwidth}
+    \footnotesize \textit{Notes}: This figure reports annualized IV estimates using fixed quintile boundaries from the national WhenFresh property-value distribution. The boundaries are £152,008, £220,287, £297,492, and £422,509. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic ranges from 4.55 to 13.00 across quintiles.
+    \end{minipage}
+\end{figure}
+
+\subsection{Baseline credit risk}
+
+We find no monotone relationship between baseline credit tier and the impact of installation (\Cref{fig:iv_heterogeneity_credit_score}). Estimated annual bill reductions range from £551 for Prime-plus households to £1,108 for Subprime households, but the Subprime and Near-prime estimates are particularly imprecise. The import, net-consumption, and procurement-cost estimates likewise vary across tiers without a systematic ordering. For example, the net-consumption estimates are 4,273 kWh for Subprime households, 2,496 kWh for Prime-plus households, and 3,998 kWh for Super-prime households. The estimates therefore do not provide evidence that the physical or financial benefits are concentrated at a particular point in the baseline credit distribution.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_credit_score.pdf}
+    \caption{Effects by baseline TransUnion credit tier}
+    \label{fig:iv_heterogeneity_credit_score}
+    \begin{minipage}{.95\textwidth}
+    \footnotesize \textit{Notes}: This figure reports annualized IV estimates by the TransUnion TruVision AM credit tier observed on April 30, 2024. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic ranges from 3.97 to 28.54 across tiers.
+    \end{minipage}
+\end{figure}
+\FloatBarrier % keep baseline-heterogeneity figures together
+
+Splitting the sample weakens the first stage in several groups. The minimum month-specific first-stage Wald statistic is below 10 in three EAC quintiles, two property-value quintiles, and four credit tiers. We therefore treat the subgroup estimates as exploratory. Visual differences between point estimates do not establish that treatment effects differ across groups. That conclusion would require formal cross-group equality tests and weak-IV-robust inference. The figures instead document where the current data suggest economically meaningful gradients and where additional precision is needed.
+
+\subsection{Installed system size}
+
+We also examined realized panel count among the 708 encouraged households with a documented installation. Because system size is determined after encouragement and may reflect roof size, orientation, shading, and installation constraints, these comparisons are descriptive rather than causal. We restrict attention to the 699 households with 3--20 recorded panels and estimate household and calendar-month fixed-effects before-and-after models separately for systems with 3--6, 7--8, 9--12, and 13--20 panels.
+
+The four outcomes scale approximately linearly with system size (\Cref{fig:installed_panel_count_comparison}). Moving from the 3--6 group to the 13--20 group, the annual reduction grows from 563 to 1,786 kWh for imports, from 1,380 to 4,293 kWh for net consumption, from £309 to £861 for bills, and from £189 to £551 for procurement cost. A complementary linear-dose IV specification, reported in \Cref{tab:iv_panel_count}, estimates annual effects of 171 kWh of imports, 341 kWh of net consumption, £76 of bills, and £45 of procurement cost per additional panel. The single binary encouragement instrument does not identify a specification containing both linear and quadratic panel-count terms, so we do not estimate a nonlinear causal dose response.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth]{figures/installed_panel_count_comparison.pdf}
+    \caption{Installed-only comparisons by solar-panel count}
+    \label{fig:installed_panel_count_comparison}
+    \begin{minipage}{.95\textwidth}
+    \footnotesize \textit{Notes}: This figure reports annual before-and-after associations within the installed complier sample, grouped by recorded panel count. The groups contain 205, 159, 201, and 134 households, respectively. Bars show point estimates and gray lines show 95\% confidence intervals. Regressions include household and calendar-month fixed effects and cluster standard errors by household. Panel count is a realized post-treatment system characteristic, so the estimates should not be interpreted as causal effects of assigning a larger system.
+    \end{minipage}
+\end{figure}
+
+The baseline dimensions and installed system size are only modestly related (\Cref{fig:heterogeneity_correlations}). Within the 708-household complier sample, the largest pairwise correlation is 0.31 between baseline EAC and panel count. Property value has correlations of 0.17 with EAC and 0.10 with panel count, while baseline credit score is essentially uncorrelated with EAC or panel count. Thus, the EAC and property-value gradients do not simply reproduce a common ordering of the same households, although panel count may account for part of the stronger EAC gradient.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=.72\textwidth]{figures/heterogeneity_correlations.pdf}
+    \caption{Correlations among heterogeneity dimensions and installed panel count}
+    \label{fig:heterogeneity_correlations}
+    \begin{minipage}{.8\textwidth}
+    \footnotesize \textit{Notes}: This figure reports Pearson correlations within the 708-household complier sample. Missing baseline EAC, property value, credit score, and panel count are replaced with their variable-specific sample medians before calculating correlations; the respective numbers imputed are 19, 1, 21, and 3.
+    \end{minipage}
+\end{figure}
+\FloatBarrier % keep installed-system figures together
+
+\subsection{Financial health}
+
+Finally, we examine whether the bill savings translate into changes in measured financial health. The IV estimates in \Cref{tab:iv_financial_health} are £115 for total bad debt, 8.6 percentage points for any bad debt, and $-1.1$ points for the TransUnion credit score. None is statistically distinguishable from zero. The standard errors are sufficiently large to admit economically meaningful changes in either direction, so these estimates should be interpreted as inconclusive rather than as evidence that installation has no effect on financial health.
 
 \begin{table}[!h]
     \centering
@@ -502,7 +583,7 @@ Look at heterogeneity by credit score, property value, and baseline gas usage
     \begin{threeparttable}
        \input{tables/iv_financial_health}
         \begin{tablenotes}
-            \item \scriptsize \textit{Note}: 
+            \item \scriptsize \textit{Note}: This table reports IV estimates of the effect of installation on financial-health outcomes. Total and any bad debt are monthly outcomes; credit score uses all observed TransUnion AM score waves from April 30, 2024 onward. All specifications include household and period fixed effects, exclude cohort-specific rollout periods, and instrument installation with randomized encouragement. Standard errors are clustered by household and reported in parentheses. The reference mean is calculated among interested-but-ineligible households for debt outcomes and from the April 30, 2024 baseline wave for credit score.
         \end{tablenotes}
     \end{threeparttable}
     }
