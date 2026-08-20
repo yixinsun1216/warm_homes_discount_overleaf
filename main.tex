@@ -486,7 +486,6 @@ Third, most prior studies examined households that voluntarily purchased solar a
 
 Finally, our rebound calculation relied on modelled rather than directly metered solar generation and on assumptions about battery conversion losses. These inputs introduced additional uncertainty into the level of additional consumption and the rebound rate. Nevertheless, the estimated rebound remained below prior estimates across our loss scenarios. We therefore concluded that the solar-plus-battery intervention produced a modest but positive increase in total household electricity consumption in our sample.
 
-\subsection{Heterogeneity}
 \section{Heterogeneity}
 \textcolor{red}{Discuss the selection in levels from \Cref{tab:installation_selection_levels}}. 
 
@@ -494,23 +493,7 @@ Finally, our rebound calculation relied on modelled rather than directly metered
 
 Look at heterogeneity by credit score, property value, and baseline gas usage 
 
-\begin{table}[!h]
-    \centering
-    \captionsetup{width=\textwidth,justification=centering}
-    \caption{Impact of installation on financial health}
-    \vspace{-.7cm}
-     \resizebox{.7\textwidth}{!}{
-    \begin{threeparttable}
-       \input{tables/iv_financial_health}
-        \begin{tablenotes}
-            \item \scriptsize \textit{Note}: 
-        \end{tablenotes}
-    \end{threeparttable}
-    }
-    \label{tab:iv_financial_health}
-\end{table}
-
-The average effects mask potentially important differences in how households use and benefit from the technology. We examined heterogeneity along three baseline dimensions: baseline electricity consumption, property value, and credit risk.\footnote{Baseline consumption groups were quintiles of total imported electricity over March–April 2024. Property-value groups used  quintile cutoffs from the national property-value distribution rather than quintiles of the experimental sample. Property value data came from WhenFresh, a provider that aggregated daily listings from Zoopla, a major UK property portal. For credit score, customers were categorized into standard TransUnion bands based on their score on 30 April 2024: Subprime (1–539), Near prime (540–659), Prime (660–779), Prime plus (780–899), and Super prime (900–999).} These characteristics capture, respectively, revealed preprogram electricity demand, household resources, and financial vulnerability. Importantly, these characteristics also predict selection into installation (\Cref{tab:installation_selection_levels}). Selection on levels does not bias our causal estimates, which exploit random encouragement. The randomized encouragement design identifies effects for compliers, and their heterogeneity along the margins that drive selection can tell us whether the benefits reach the households least inclined to take up the technology.
+The average effects mask potentially important differences in how households use and benefit from the technology. We examined heterogeneity along four baseline dimensions: baseline electricity consumption, property value, credit risk, and bad-debt status.\footnote{Baseline consumption groups were quintiles of total imported electricity over March–April 2024. Property-value groups used quintile cutoffs from the national property-value distribution rather than quintiles of the experimental sample. Property value data came from WhenFresh, a provider that aggregated daily listings from Zoopla, a major UK property portal. For credit score, customers were categorized into standard TransUnion bands based on their score on 30 April 2024: Subprime (1–539), Near prime (540–659), Prime (660–779), Prime plus (780–899), and Super prime (900–999). Bad-debt status indicates whether the household had positive total bad debt on its energy account on 30 April 2024.} These characteristics capture, respectively, revealed preprogram electricity demand, household resources, broader credit risk, and energy-account arrears. Importantly, these characteristics also predict selection into installation (\Cref{tab:installation_selection_levels}). Selection on levels does not bias our causal estimates, which exploit random encouragement. The randomized encouragement design identifies effects for compliers, and their heterogeneity along the margins that drive selection can tell us whether the benefits reach the households least inclined to take up the technology.
 
 
 
@@ -551,9 +534,21 @@ We find no monotone relationship between baseline credit tier and the impact of 
     \footnotesize \textit{Notes}: This figure reports annualized IV estimates by the TransUnion credit tier observed on April 30, 2024. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. 
     \end{minipage}
 \end{figure}
+
+The point estimates are larger in magnitude for households with bad debt across all four outcomes (\Cref{fig:iv_heterogeneity_bad_debt}). The estimated annual bill reduction is £960 among households with bad debt, compared with £629 among households without bad debt. The corresponding estimates are 3,123 versus 1,220 kWh for imports, 4,822 versus 2,723 kWh for net grid consumption, and £993 versus £299 for procurement cost. These estimates suggest that financially vulnerable households may realize larger benefits, but the bad-debt subgroup is smaller, its confidence intervals are substantially wider, and the intervals overlap across groups.
+
+\begin{figure}[p]
+    \centering
+    \caption{Heterogeneity by baseline bad-debt status}
+    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_bad_debt.pdf}
+    \label{fig:iv_heterogeneity_bad_debt}
+    \begin{minipage}{.95\textwidth}
+    \footnotesize \textit{Notes}: This figure reports annualized IV estimates separately for households with and without positive total bad debt on April 30, 2024. The estimation samples contain 9,578 and 29,201 households, respectively. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic is 8.68 for households with bad debt and 57.91 for households without bad debt.
+    \end{minipage}
+\end{figure}
 \FloatBarrier % keep baseline-heterogeneity figures together
 
-Splitting the sample weakens the first stage in several groups. The minimum month-specific first-stage Wald statistic is below 10 in two baseline-consumption quintiles, two property-value quintiles, and four credit tiers. We therefore treat the subgroup estimates as exploratory. Visual differences between point estimates do not establish that treatment effects differ across groups. That conclusion would require formal cross-group equality tests and weak-IV-robust inference. The figures instead document where the current data suggest economically meaningful gradients and where additional precision is needed.
+Splitting the sample weakens the first stage in several groups. The minimum month-specific first-stage Wald statistic is below 10 in two baseline-consumption quintiles, two property-value quintiles, four credit tiers, and the bad-debt group. We therefore treat the subgroup estimates as exploratory. Visual differences between point estimates do not establish that treatment effects differ across groups. That conclusion would require formal cross-group equality tests and weak-IV-robust inference. The figures instead document where the current data suggest economically meaningful gradients and where additional precision is needed.
 
 \subsection{Installed system size}
 
@@ -571,15 +566,15 @@ The four outcomes scale approximately linearly with system size (\Cref{fig:insta
     \end{minipage}
 \end{figure}
 
-The baseline dimensions and installed system size are only modestly related (\Cref{fig:heterogeneity_correlations}). Within the 708-household complier sample, baseline consumption has correlations of 0.27 with panel count and 0.20 with property value. Property value and panel count have a correlation of 0.10, while baseline credit score is essentially uncorrelated with baseline consumption or panel count. Thus, the baseline-consumption and property-value gradients do not simply reproduce a common ordering of the same households, although panel count may account for part of the baseline-consumption gradient.
+The baseline dimensions and installed system size are at most moderately related (\Cref{fig:heterogeneity_correlations}). Within the 708-household complier sample, the largest correlation in absolute value is $-0.33$ between bad-debt status and credit score. Baseline consumption has correlations of 0.27 with panel count, 0.19 with property value, and 0.12 with bad-debt status. Bad-debt status is nearly uncorrelated with property value and panel count. Thus, the baseline-consumption, property-value, credit-risk, and bad-debt comparisons do not simply reproduce a common ordering of the same households.
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=.72\textwidth]{figures/heterogeneity_correlations.pdf}
+    \includegraphics[width=.8\textwidth]{figures/heterogeneity_correlations.pdf}
     \caption{Correlations among heterogeneity dimensions and installed panel count}
     \label{fig:heterogeneity_correlations}
     \begin{minipage}{.8\textwidth}
-    \footnotesize \textit{Notes}: This figure reports Pearson correlations within the 708-household complier sample. Baseline consumption is total imported electricity in March and April 2024. Missing baseline consumption, property value, credit score, and panel count are replaced with their variable-specific sample medians before calculating correlations; the respective numbers imputed are 1, 1, 21, and 3.
+    \footnotesize \textit{Notes}: This figure reports Pearson correlations within the 708-household complier sample. Baseline consumption is total imported electricity in March and April 2024, and bad debt indicates positive total bad debt on April 30, 2024. Missing baseline consumption, property value, credit score, bad-debt status, and panel count are replaced with their variable-specific sample medians before calculating correlations; the respective numbers imputed are 1, 1, 21, 0, and 3.
     \end{minipage}
 \end{figure}
 \FloatBarrier % keep installed-system figures together
