@@ -191,7 +191,7 @@ We embedded a randomized encouragement design into the program's natural rollout
 
 \subsection{Primary findings}
  
-We report five main sets of findings. First, solar and battery installation substantially reduced household electricity consumption and bills. Using encouragement assignment as an instrument for installation, we estimated that installation reduced annual imported electricity by 761-2,294 kWh, equivalent to between 19-57\% of the annual baseline mean. Annual net grid imports (imports minus exports) fell by 2,284-3,840 kWh, equivalent to a 57-96\% reduction in net reliance on the grid. These consumption reductions translated into estimated annual bill savings between £497-865, or 46\% and 79\% of the annual baseline mean.
+We report five main sets of findings. First, solar and battery installation substantially reduced household electricity consumption and bills. Using encouragement assignment as an instrument for installation, we estimated that installation reduced annual imported electricity by 38\% (95\% CI of 19-57\%) of the annual baseline mean, equivalent to 1528 kWh (95\% CI of 761-2294 kWh). Annual net grid imports (imports minus exports) fell by a 77\% (95\% CI of 57-96\%); this reduction in net import was equivalent to 3062 kWh (95\% CI of 2284-3840 kWh). These consumption reductions translated into estimated annual bill savings of 63\% (95\% CI 46\% to 79\%) of the annual baseline mean, equivalent to £681 (95\% CI of £497-£865).
 
 Second, treatment effects varied substantially and predictably by season. Installation reduced monthly bills by approximately 120\% (i.e., £94) in July, when solar generation is high, with installed households' implied bills falling close to zero during summer months. In December, when solar output diminishes, the reduction narrowed to approximately 23\% (£24) per month. We observed a similar seasonal pattern in import and net consumption.
  
@@ -255,6 +255,7 @@ randomization and intake process. Because installation-year assignment is random
     \includegraphics[width=\linewidth]{figures/randomisation_sidebyside.png}
     \label{fig:randomisation_full}
 \end{figure}
+\vspace{-1cm}
 
 \subsection{Solar and battery installation details}
 Households in contacted batches received an email inviting them to participate in the WHD Industry Initiative and encouraging them to complete an online screening form via Typeform to begin the process of obtaining a free solar panel and battery installation.
@@ -337,7 +338,7 @@ As we pre-specified, we excluded the rollout period entirely, removing all custo
 \subsection{Main results: impact of solar and battery on consumption and bills}
 Solar and battery installation substantially reduced household grid consumption and electricity bills. \Cref{tab:iv_main} presents annual estimates formed by summing the twelve jointly estimated month-of-year effects from \Cref{eq:second_stage}, using encouragement assignment as an instrument for installation. The minimum month-specific first-stage Wald statistic was 58.26.
 
-Installation reduced annual imported electricity by 1,528 kWh (column 1), a 38\% decline relative to the annual baseline mean. When accounting for exports, annual net grid imports fell by 3,061.93 kWh (column 2), implying a 77\% reduction in net reliance on the grid. These consumption reductions translated into an annual electricity-bill reduction of £681 (column 3), approximately 62\% relative to the annual baseline mean. Annual procurement cost fell by £406 (column 4), approximately 43\% relative to its annual baseline mean. The smaller proportional reduction in bills compared with net consumption reflected asymmetric pricing: households paid retail rates for imports but received lower compensation for exports. To account for multiple testing across these four outcomes, we reported Romano-Wolf stepdown-adjusted p-values, which controlled the family-wise error rate while accounting for dependence across the tests; the adjusted p-values were significant for all outcomes \citep{romano_exact_2005,romano_stepwise_2005,romano_efficient_2016}.
+Installation reduced annual imported electricity by 1,528 kWh (column 1), a 38\% decline relative to the annual baseline mean. When accounting for exports, annual net grid imports fell by 3,061.93 kWh (column 2), implying a 77\% reduction in net imports. These consumption reductions translated into an annual electricity-bill reduction of £681 (column 3), approximately 62\% relative to the annual baseline mean. Annual procurement cost fell by £406 (column 4), approximately 43\% relative to its annual baseline mean. The smaller proportional reduction in bills compared with net consumption reflected asymmetric pricing: households paid retail rates for imports but received lower compensation for exports. To account for multiple testing across these four outcomes, we reported Romano-Wolf stepdown-adjusted p-values, which controlled the family-wise error rate while accounting for dependence across the tests; the adjusted p-values were significant for all outcomes \citep{romano_exact_2005,romano_stepwise_2005,romano_efficient_2016}.
 
 The net consumption decrease implied an annual reduction of 646 kgCO$_2$e (0.646 tonnes) per installed household. This was calculated by multiplying the net consumption by the 2025 DESNZ long-run marginal, consumption-based domestic electricity emissions factor of 0.211 kgCO$_2$e/kWh \citep{department_for_energy_security_and_net_zero_green_2023}.
 
@@ -359,7 +360,7 @@ The net consumption decrease implied an annual reduction of 646 kgCO$_2$e (0.646
 
 We additionally reported robustness checks in \Cref{tab:iv_robustness}. Columns (1)--(4) estimated a conventional pooled monthly specification using the administrative billing panel, without equally weighting all months. Annualizing these estimates yielded effects that were somewhat larger in absolute magnitude than those from our main specification but broadly comparable (£736 compared with £681 in \Cref{tab:iv_main}). We then used smart-meter data to address potential measurement error arising because consumption between traditional-meter readings was partially allocated by the billing system. Columns (5)--(8) independently reconstructed import and net consumption from half-hourly data for customers with a smart meter at baseline, reporting both pooled monthly and annual estimates. The results were consistent across data sources and aggregation methods. In particular, the annual smart-meter estimates implied reductions of 1,655 kWh in imports and 2,926 kWh in net imports, closely matching the corresponding main estimates of \csname annual_import_reduction\endcsname{} kWh and \csname annual_net_consumption_reduction\endcsname{} kWh. This similarity indicated that the estimated consumption effects were not driven by the billing system’s allocation of consumption between traditional-meter readings.
 
-We also estimate an alternative specification in which the endogenous regressor is the number of panels installed rather than an indicator for treatment, again instrumented with the randomized encouragement. Because treatment is now measured on the intensive margin, the coefficients recover the effect of one additional panel. \Cref{tab:iv_panel_count} reports the results. Each additional panel reduces annual imported electricity by 170.74 kWh, net imports by 341.09 kWh, electricity bills by £75.98, and procurement costs by £45.33. Unsurprisingly, multiplying this per-panel estimate by the average of 9.12 panels per installing household recovers the binary specification's household-level effect.
+We also estimate an alternative specification in which the endogenous regressor is the number of panels installed rather than an indicator for treatment, again instrumented with the randomized encouragement. Because treatment is now measured on the intensive margin, the coefficients recover the effect of one additional panel. \Cref{tab:iv_panel_count} reports the results. Each additional panel reduces annual imported electricity by 170.74 kWh, net imports by 341.09 kWh, electricity bills by £75.98, and procurement costs by £45.33. Unsurprisingly, multiplying this per-panel estimate by the average of 9.12 panels per installing household recovers the binary specification's household-level effect.\footnote{We note that a linear specification seems appropriate here. We checked this by examining realized panel count among the 708 encouraged households with a documented installation, and estimate household and calendar-month fixed-effects before-and-after models separately for systems with 3--6, 7--8, 9--12, and 13--20 panels. The results show a linear reduction in bill effects (\Cref{fig:installed_panel_count_comparison}).}
 
 Treatment effects differed substantially by season. \Cref{fig:monthly_bill_effects} reports estimates from a specification that interacted installation status with month-of-year indicators, allowing the treatment effect to vary flexibly across the calendar year. The effects were negative throughout and largest in summer, peaking at approximately -£94 in July. \Cref{fig:monthly_bill_compare} translates these estimates into levels by adding the month-specific treatment effects from \Cref{fig:monthly_bill_effects} to the observed mean monthly bills of the comparison group, giving an implied time path of bills for an installed customer. Installed households' implied bills fell close to zero in summer months before recovering toward the non-installed group's level in winter as solar output diminished. We observed a similar seasonal pattern in import and net consumption, as shown in \Cref{fig:monthly_import} and \Cref{fig:monthly_net}.
 
@@ -486,118 +487,17 @@ Third, most prior studies examined households that voluntarily purchased solar a
 
 Finally, our rebound calculation relied on modelled rather than directly metered solar generation and on assumptions about battery conversion losses. These inputs introduced additional uncertainty into the level of additional consumption and the rebound rate. Nevertheless, the estimated rebound remained below prior estimates across our loss scenarios. We therefore concluded that the solar-plus-battery intervention produced a modest but positive increase in total household electricity consumption in our sample.
 
-\section{Heterogeneity}
-\textcolor{red}{Discuss the selection in levels from \Cref{tab:installation_selection_levels}}. 
+\subsection{Heterogeneity}
 
-\textcolor{red}{Discuss null electricity debt and credit score outcomes when we look at heterogeneity by these variables}
+The average effects mask potentially important differences in how households use and benefit from the technology. We examined heterogeneity along four baseline dimensions: baseline electricity consumption, property value, credit risk, and baseline energy bill debt.\footnote{Baseline consumption groups were quintiles of total imported electricity over March–April 2024. Property-value groups used quintile cutoffs from the national property-value distribution rather than quintiles of the experimental sample. Property value data came from WhenFresh, a provider that aggregated daily listings from Zoopla, a major UK property portal. For credit score, customers were categorized into standard TransUnion bands based on their score on 30 April 2024: Subprime (1–539), Near prime (540–659), Prime (660–779), Prime plus (780–899), and Super prime (900–999). Baseline electricity bill debt indicates whether the household had any overdue bill debt on its energy account on 30 April 2024, as shown by administrative billing data from our retail partner.} Importantly, these characteristics also predict selection into installation (\Cref{tab:installation_selection_levels}). Selection on levels does not bias our causal estimates, which exploit random encouragement. The randomized encouragement design identifies effects for compliers, and their heterogeneity along the margins that drive selection can tell us whether the benefits reach the households least inclined to take up the technology.
 
-Look at heterogeneity by credit score, property value, and baseline gas usage 
+We found some evidence that bills fall more for households with higher baseline consumption and higher property value. Part of this heterogeneity operated mechanically. System sizing follows annual consumption, with installers matching panel capacity to a household's kWh use, so higher-baseline households receive more panels. Property value, in turn, proxies for roof space, which sets the physical ceiling on how many panels fit. \Cref{fig:heterogeneity_correlations} confirms that installed panel count is correlated with both baseline consumption and property value. 
 
-The average effects mask potentially important differences in how households use and benefit from the technology. We examined heterogeneity along four baseline dimensions: baseline electricity consumption, property value, credit risk, and bad-debt status.\footnote{Baseline consumption groups were quintiles of total imported electricity over March–April 2024. Property-value groups used quintile cutoffs from the national property-value distribution rather than quintiles of the experimental sample. Property value data came from WhenFresh, a provider that aggregated daily listings from Zoopla, a major UK property portal. For credit score, customers were categorized into standard TransUnion bands based on their score on 30 April 2024: Subprime (1–539), Near prime (540–659), Prime (660–779), Prime plus (780–899), and Super prime (900–999). Bad-debt status indicates whether the household had positive total bad debt on its energy account on 30 April 2024.} These characteristics capture, respectively, revealed preprogram electricity demand, household resources, broader credit risk, and energy-account arrears. Importantly, these characteristics also predict selection into installation (\Cref{tab:installation_selection_levels}). Selection on levels does not bias our causal estimates, which exploit random encouragement. The randomized encouragement design identifies effects for compliers, and their heterogeneity along the margins that drive selection can tell us whether the benefits reach the households least inclined to take up the technology.
-
+On the other hand, we find no heterogeneity by baseline credit score, but households with overdue energy debt at baseline experienced larger treatment effects. On this dimension, selection and benefit run in opposite directions: households without bad debt are more likely to select into treatment, yet households with bad debt gain the most. This is the reverse of the pattern for consumption and property value, where the households most likely to install were also those who benefited most. It also speaks directly to the program's targeting rationale, since the fuel-poor households the scheme is designed to reach are precisely those least likely to take up the technology on their own.\footnote{Notably, we do not find statistically distinguishable effects of installation on measured debt or credit scores. It could be that households use their bill savings for consumption, saving, or other expenditures that are not observed in our data.}
 
 
-\Cref{fig:iv_heterogeneity_baseline_consumption} shows a broad gradient in the point estimates by baseline consumption. The estimated annual bill reductions are £771 in Q4 and £900 in Q5, compared with £480--£592 across Q1--Q3. The corresponding reductions in net grid consumption are 3,580 and 3,381 kWh in the upper two quintiles, compared with 2,410--2,857 kWh in the lower three. Imports do not vary monotonically: the estimated reductions are 1,633, 622, 1,143, 1,791, and 2,056 kWh from Q1 through Q5. Procurement-cost reductions are also nonmonotonic. The point estimates are consistent with larger effects among households with higher revealed baseline demand, but the confidence intervals overlap substantially.
-
-\begin{figure}[p]
-    \centering
-        \caption{Heterogeneity by baseline consumption}
-    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_baseline_consumption.pdf}
-    \label{fig:iv_heterogeneity_baseline_consumption}
-    \begin{minipage}{.95\textwidth}
-    \footnotesize \textit{Notes}: This figure reports annualized IV estimates separately by quintile of total imported electricity in March and April 2024. The quintile boundaries are 306, 451, 614, and 875 kWh. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. 
-    \end{minipage}
-\end{figure}
 
 
-The property-value estimates display a similar, and somewhat steeper, pattern (\Cref{fig:iv_heterogeneity_property_value}). The estimated annual bill effect increases from a statistically imprecise £210 reduction in the bottom national quintile to £1,104 in the top quintile. Over the same range, the estimated reduction in net grid consumption increases from 659 to 4,575 kWh, and the procurement-cost reduction increases from £86 to £686. The import estimate is positive but highly imprecise in the bottom quintile and becomes progressively more negative from Q2 through Q5. These estimates suggest that higher-value properties may accommodate larger or more productive systems, or may have greater baseline demand, but they do not isolate those mechanisms.
-
-\begin{figure}[p]
-    \centering
-    \caption{Heterogeneity by property value quintile}
-    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_property_value.pdf}
-    \label{fig:iv_heterogeneity_property_value}
-    \begin{minipage}{.95\textwidth}
-    \footnotesize \textit{Notes}: This figure reports annualized IV estimates using fixed quintile boundaries from the national WhenFresh property-value distribution. The boundaries are £152,008, £220,287, £297,492, and £422,509. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic ranges from 4.55 to 13.00 across quintiles.
-    \end{minipage}
-\end{figure}
-
-
-We find no monotone relationship between baseline credit tier and the impact of installation (\Cref{fig:iv_heterogeneity_credit_score}). Estimated annual bill reductions range from £551 for Prime-plus households to £1,108 for Subprime households, but the Subprime and Near-prime estimates are particularly imprecise. The import, net-consumption, and procurement-cost estimates likewise vary across tiers without a systematic ordering. For example, the net-consumption estimates are 4,273 kWh for Subprime households, 2,496 kWh for Prime-plus households, and 3,998 kWh for Super-prime households. The estimates therefore do not provide evidence that the physical or financial benefits are concentrated at a particular point in the baseline credit distribution.
-
-\begin{figure}[p]
-    \centering
-    \caption{Heterogeneity by credit score tier}
-    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_credit_score.pdf}
-    \label{fig:iv_heterogeneity_credit_score}
-    \begin{minipage}{.95\textwidth}
-    \footnotesize \textit{Notes}: This figure reports annualized IV estimates by the TransUnion credit tier observed on April 30, 2024. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. 
-    \end{minipage}
-\end{figure}
-
-The point estimates are larger in magnitude for households with bad debt across all four outcomes (\Cref{fig:iv_heterogeneity_bad_debt}). The estimated annual bill reduction is £960 among households with bad debt, compared with £629 among households without bad debt. The corresponding estimates are 3,123 versus 1,220 kWh for imports, 4,822 versus 2,723 kWh for net grid consumption, and £993 versus £299 for procurement cost. These estimates suggest that financially vulnerable households may realize larger benefits, but the bad-debt subgroup is smaller, its confidence intervals are substantially wider, and the intervals overlap across groups.
-
-\begin{figure}[p]
-    \centering
-    \caption{Heterogeneity by baseline bad-debt status}
-    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_bad_debt.pdf}
-    \label{fig:iv_heterogeneity_bad_debt}
-    \begin{minipage}{.95\textwidth}
-    \footnotesize \textit{Notes}: This figure reports annualized IV estimates separately for households with and without positive total bad debt on April 30, 2024. The estimation samples contain 9,578 and 29,201 households, respectively. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic is 8.68 for households with bad debt and 57.91 for households without bad debt.
-    \end{minipage}
-\end{figure}
-\FloatBarrier % keep baseline-heterogeneity figures together
-
-Splitting the sample weakens the first stage in several groups. The minimum month-specific first-stage Wald statistic is below 10 in two baseline-consumption quintiles, two property-value quintiles, four credit tiers, and the bad-debt group. We therefore treat the subgroup estimates as exploratory. Visual differences between point estimates do not establish that treatment effects differ across groups. That conclusion would require formal cross-group equality tests and weak-IV-robust inference. The figures instead document where the current data suggest economically meaningful gradients and where additional precision is needed.
-
-\subsection{Installed system size}
-
-We also examined realized panel count among the 708 encouraged households with a documented installation. Because system size is determined after encouragement and may reflect roof size, orientation, shading, and installation constraints, these comparisons are descriptive rather than causal. We restrict attention to the 699 households with 3--20 recorded panels and estimate household and calendar-month fixed-effects before-and-after models separately for systems with 3--6, 7--8, 9--12, and 13--20 panels.
-
-The four outcomes scale approximately linearly with system size (\Cref{fig:installed_panel_count_comparison}). Moving from the 3--6 group to the 13--20 group, the annual reduction grows from 563 to 1,786 kWh for imports, from 1,380 to 4,293 kWh for net consumption, from £309 to £861 for bills, and from £189 to £551 for procurement cost. A complementary linear-dose IV specification, reported in \Cref{tab:iv_panel_count}, estimates annual effects of 171 kWh of imports, 341 kWh of net consumption, £76 of bills, and £45 of procurement cost per additional panel. The single binary encouragement instrument does not identify a specification containing both linear and quadratic panel-count terms, so we do not estimate a nonlinear causal dose response.
-
-\begin{figure}[p]
-    \centering
-    \includegraphics[width=\textwidth]{figures/installed_panel_count_comparison.pdf}
-    \caption{Installed-only comparisons by solar-panel count}
-    \label{fig:installed_panel_count_comparison}
-    \begin{minipage}{.95\textwidth}
-    \footnotesize \textit{Notes}: This figure reports annual before-and-after associations within the installed complier sample, grouped by recorded panel count. The groups contain 205, 159, 201, and 134 households, respectively. Bars show point estimates and gray lines show 95\% confidence intervals. Regressions include household and calendar-month fixed effects and cluster standard errors by household. Panel count is a realized post-treatment system characteristic, so the estimates should not be interpreted as causal effects of assigning a larger system.
-    \end{minipage}
-\end{figure}
-
-The baseline dimensions and installed system size are at most moderately related (\Cref{fig:heterogeneity_correlations}). Within the 708-household complier sample, the largest correlation in absolute value is $-0.33$ between bad-debt status and credit score. Baseline consumption has correlations of 0.27 with panel count, 0.19 with property value, and 0.12 with bad-debt status. Bad-debt status is nearly uncorrelated with property value and panel count. Thus, the baseline-consumption, property-value, credit-risk, and bad-debt comparisons do not simply reproduce a common ordering of the same households.
-
-\begin{figure}[p]
-    \centering
-    \includegraphics[width=.8\textwidth]{figures/heterogeneity_correlations.pdf}
-    \caption{Correlations among heterogeneity dimensions and installed panel count}
-    \label{fig:heterogeneity_correlations}
-    \begin{minipage}{.8\textwidth}
-    \footnotesize \textit{Notes}: This figure reports Pearson correlations within the 708-household complier sample. Baseline consumption is total imported electricity in March and April 2024, and bad debt indicates positive total bad debt on April 30, 2024. Missing baseline consumption, property value, credit score, bad-debt status, and panel count are replaced with their variable-specific sample medians before calculating correlations; the respective numbers imputed are 1, 1, 21, 0, and 3.
-    \end{minipage}
-\end{figure}
-\FloatBarrier % keep installed-system figures together
-
-\subsection{Financial health}
-
-Finally, we examine whether the bill savings translate into changes in measured financial health. The IV estimates in \Cref{tab:iv_financial_health} are £115 for total bad debt, 8.6 percentage points for any bad debt, and $-1.1$ points for the TransUnion credit score. None is statistically distinguishable from zero. The standard errors are sufficiently large to admit economically meaningful changes in either direction, so these estimates should be interpreted as inconclusive rather than as evidence that installation has no effect on financial health.
-
-\begin{table}[!h]
-    \centering
-    \captionsetup{width=\textwidth,justification=centering}
-    \caption{Impact of installation on financial health}
-    \vspace{-.7cm}
-     \resizebox{.7\textwidth}{!}{
-    \begin{threeparttable}
-       \input{tables/iv_financial_health}
-        \begin{tablenotes}
-            \item \scriptsize \textit{Note}: This table reports IV estimates of the effect of installation on financial-health outcomes. Total and any bad debt are monthly outcomes; credit score uses all observed TransUnion AM score waves from April 30, 2024 onward. All specifications include household and period fixed effects, exclude cohort-specific rollout periods, and instrument installation with randomized encouragement. Standard errors are clustered by household and reported in parentheses. The reference mean is calculated among interested-but-ineligible households for debt outcomes and from the April 30, 2024 baseline wave for credit score.
-        \end{tablenotes}
-    \end{threeparttable}
-    }
-    \label{tab:iv_financial_health}
-\end{table}
 
 
 
@@ -706,7 +606,7 @@ The denominator is net government cost per eligible household. The first term is
 
 We applied the solar curve to the £7,200 solar component and the battery curve to the £3,200 battery component of the £10,920.67 system cost; £520.67 of installation labour received no learning benefit.
 
-\pagebreak
+
 Following Hahn et al.'s calibration to \href{https://doi.org/10.1257/app.20170611}{Pless and van Benthem (2019)}, we assumed consumer pass-through of $\gamma=0.811$ and zero producer markup. For consistency with the paper's main appraisal, we used a constant 3.5\% annual discount rate and integrated the future-price channel to infinity at each point on the subsidy path before accumulating it over that path in £1 increments. The constant long-run rate was a simplifying assumption: the current \href{https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government/the-green-book-2026}{HM Treasury Green Book} instead reduces its 3.5\% social discount rate after year 30. This illustrative extension included only the benefit of lower prices to future consumers; it excluded producer-profit effects and any additional environmental benefits induced by future cost declines.
 
 \subsection{MVPF and cost-effectiveness results}
@@ -993,6 +893,24 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
     \label{tab:tariff_mechanism_did}
 \end{table}
 
+
+\begin{table}[!h]
+    \centering
+    \captionsetup{width=\textwidth,justification=centering}
+    \caption{Impact of installation on financial health}
+    \vspace{-.7cm}
+     \resizebox{.7\textwidth}{!}{
+    \begin{threeparttable}
+       \input{tables/iv_financial_health}
+        \begin{tablenotes}
+            \item \scriptsize \textit{Note}: This table reports IV estimates of the effect of installation on financial-health outcomes. Total and any bad debt are monthly outcomes; credit score uses all observed TransUnion AM score waves from April 30, 2024 onward. All specifications include household and period fixed effects, exclude cohort-specific rollout periods, and instrument installation with randomized encouragement. Standard errors are clustered by household and reported in parentheses. The reference mean is calculated among interested-but-ineligible households for debt outcomes and from the April 30, 2024 baseline wave for credit score.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:iv_financial_health}
+\end{table}
+
+
 \begin{table}[!h]
     \centering
     \captionsetup{width=\textwidth,justification=centering}
@@ -1094,6 +1012,16 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
 \end{figure}
 
 
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\textwidth]{figures/installed_panel_count_comparison.pdf}
+    \caption{Installed-only comparisons by solar-panel count}
+    \label{fig:installed_panel_count_comparison}
+    \begin{minipage}{.95\textwidth}
+    \footnotesize \textit{Notes}: This figure reports annual before-and-after associations within the installed complier sample, grouped by recorded panel count. The groups contain 205, 159, 201, and 134 households, respectively. Bars show point estimates and gray lines show 95\% confidence intervals. Regressions include household and calendar-month fixed effects and cluster standard errors by household. Panel count is a realized post-treatment system characteristic, so the estimates should not be interpreted as causal effects of assigning a larger system.
+    \end{minipage}
+\end{figure}
+
 \begin{figure}
     \centering
         \caption{Intraday treatment effects, by month}
@@ -1140,6 +1068,52 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
 \end{figure}
 
 
+
+\begin{figure}[!h]
+    \centering
+        \caption{Heterogeneity by baseline consumption}
+    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_baseline_consumption.pdf}
+    \label{fig:iv_heterogeneity_baseline_consumption}
+    \begin{minipage}{.95\textwidth}
+    \footnotesize \textit{Notes}: This figure reports annualized IV estimates separately by quintile of total imported electricity in March and April 2024. The quintile boundaries are 306, 451, 614, and 875 kWh. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. 
+    \end{minipage}
+\end{figure}
+
+
+\begin{figure}[!h]
+    \centering
+    \caption{Heterogeneity by property value quintile}
+    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_property_value.pdf}
+    \label{fig:iv_heterogeneity_property_value}
+    \begin{minipage}{.95\textwidth}
+    \footnotesize \textit{Notes}: This figure reports annualized IV estimates using fixed quintile boundaries from the national WhenFresh property-value distribution. The boundaries are £152,008, £220,287, £297,492, and £422,509. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic ranges from 4.55 to 13.00 across quintiles.
+    \end{minipage}
+\end{figure}
+
+
+We find no monotone relationship between baseline credit tier and the impact of installation (\Cref{fig:iv_heterogeneity_credit_score}). Estimated annual bill reductions range from £551 for Prime-plus households to £1,108 for Subprime households, but the Subprime and Near-prime estimates are particularly imprecise. The import, net-consumption, and procurement-cost estimates likewise vary across tiers without a systematic ordering. For example, the net-consumption estimates are 4,273 kWh for Subprime households, 2,496 kWh for Prime-plus households, and 3,998 kWh for Super-prime households. The estimates therefore do not provide evidence that the physical or financial benefits are concentrated at a particular point in the baseline credit distribution.
+
+\begin{figure}[!h]
+    \centering
+    \caption{Heterogeneity by credit score tier}
+    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_credit_score.pdf}
+    \label{fig:iv_heterogeneity_credit_score}
+    \begin{minipage}{.95\textwidth}
+    \footnotesize \textit{Notes}: This figure reports annualized IV estimates by the TransUnion credit tier observed on April 30, 2024. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. 
+    \end{minipage}
+\end{figure}
+
+The point estimates are larger in magnitude for households with bad debt across all four outcomes (\Cref{fig:iv_heterogeneity_bad_debt}). The estimated annual bill reduction is £960 among households with bad debt, compared with £629 among households without bad debt. The corresponding estimates are 3,123 versus 1,220 kWh for imports, 4,822 versus 2,723 kWh for net grid consumption, and £993 versus £299 for procurement cost. These estimates suggest that financially vulnerable households may realize larger benefits, but the bad-debt subgroup is smaller, its confidence intervals are substantially wider, and the intervals overlap across groups.
+
+\begin{figure}[!h]
+    \centering
+    \caption{Heterogeneity by baseline bad-debt status}
+    \includegraphics[width=\textwidth]{figures/iv_heterogeneity_bad_debt.pdf}
+    \label{fig:iv_heterogeneity_bad_debt}
+    \begin{minipage}{.95\textwidth}
+    \footnotesize \textit{Notes}: This figure reports annualized IV estimates separately for households with and without positive total bad debt on April 30, 2024. The estimation samples contain 9,578 and 29,201 households, respectively. Bars show point estimates and gray lines show 95\% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic is 8.68 for households with bad debt and 57.91 for households without bad debt.
+    \end{minipage}
+\end{figure}
 % \begin{figure}[!h]
 %   \centering
 % \caption{Half-hourly electricity profiles by tariff type}
