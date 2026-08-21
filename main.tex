@@ -650,20 +650,6 @@ The return to the next subsidy pound is distinct from the average return on the 
 The cost-per-tonne measures diverged sharply because they treated transfers and private benefits differently. Static resource cost was £1,389 per tonne at every subsidy rate: conditional on an installation, neither its real cost nor its energy-system saving depended on who paid for it. Under the actual full subsidy, government cost was £3,238 per tonne because transfers were paid to every recipient, whereas social cost was £1,372 because it credited consumer surplus, avoided air pollution, and grid-capacity benefits. Crediting the real future production-cost reductions generated through LBD lowered the full-subsidy resource cost to £830 per tonne. The LBD-adjusted social cost, which also incorporated the associated environmental fiscal effect while continuing to exclude carbon benefits from the numerator, was £809 per tonne. These estimates were high relative to another UK household low-carbon installation: \citet{bernard_decarbonizing_2024} estimated resource, government, and social costs of approximately £125, £450, and £122 per tonne, respectively, for subsidized air-source heat pumps.
 
 Social net present value (NPV) gave the corresponding benefit-cost calculation per eligible household. Without LBD, NPV was £10 at the 20\% subsidy and fell to -£3,532 under the actual full subsidy; with LBD, the corresponding values were £554 and -£779. At the 20\% subsidy, the household price was £8,736.54 and the adopter's private payback period was 12.83 years using the estimated annual bill saving, or 12.43 years when the rebound value was included.
-\begin{table}[!h]
-    \centering
-    \caption{MVPF and other measures of cost-effectiveness}
-    \label{tab:welfare_subsidy_rates}
-    \resizebox{0.8\textwidth}{!}{%
-        \input{tables/welfare_subsidy_rates}
-    }
-    \begin{minipage}{0.8\textwidth}
-    \vspace{0.4em}
-    \scriptsize
-    \textit{Notes:} The average MVPF evaluates the complete move from no subsidy to the stated subsidy rate. ``Marginal next £'' evaluates one additional subsidy pound given the stated existing rate and is undefined at a 100\% subsidy. Resource cost is the all-in system cost net of the present value of the main-IV procurement-cost reduction (\Cref{tab:iv_main}, column 4), divided by lifetime tonnes abated. Government and social cost per tonne are policy measures based on induced adoption. Social cost and social NPV credit the £354.00 grid-capacity benefit for each induced installation; resource cost is unchanged because the procurement-cost saving already represents the directly measured energy-system resource channel. ``Resource with LBD'' additionally credits the real future production-cost reductions from the LBD price channel. ``Social with LBD'' also uses government cost net of the dynamic environmental fiscal benefit. Carbon benefits, including dynamic carbon benefits, are excluded from cost-per-tonne numerators because abated carbon is the denominator. Social NPV is reported per eligible household; private payback is reported in years for an adopter. LBD is the learning-by-doing extension described in the text. Monetary values are in 2023 pounds; the horizon is 15 years and the discount rate is 3.5\%.
-    \end{minipage}
-\end{table}
-
 \FloatBarrier
 \subsection{Equity considerations}
 
@@ -697,6 +683,54 @@ We applied this single weight only to the private consumer-surplus benefit recei
     \label{eq:equity_mvpf}
 \end{equation}
 where $G(s)$ is the same net government cost used in the unweighted MVPF and $B_{\mathrm{LBD}}(s)$ collects the unweighted learning-by-doing benefits when that extension is included. The bottom-three-decile definition is an incidence approximation: the impact assessment shows that most, but not all, WHD recipients fall in those deciles. Consistent with Green Book guidance, we therefore report the equity-weighted estimates alongside, rather than in place of, the unweighted MVPFs.
+
+At the actual 100\% subsidy, applying the weight to private benefits raised the average MVPF from 0.658 to 1.204 without LBD and from 0.925 to 1.471 with LBD.
+
+\begin{table}[!h]
+    \centering
+    \caption{MVPF and other measures of cost-effectiveness, with and without equity weights}
+    \label{tab:welfare_subsidy_rates}
+    \resizebox{\textwidth}{!}{%
+        \input{tables/welfare_subsidy_rates_combined}
+    }
+    \begin{minipage}{\textwidth}
+    \vspace{0.4em}
+    \scriptsize
+    \textit{Notes:} The first four result columns report the conventional unweighted estimates; the last four apply the Green Book weight of 1.993 only to current WHD households' private consumer surplus. Climate, air-quality, grid-capacity, and LBD benefits and the net-government-cost denominator remain unweighted. The average MVPF evaluates the complete move from no subsidy to the stated subsidy rate. Marginal next \pounds\ evaluates one additional subsidy pound at the stated existing rate and is undefined at 100\%. Resource cost is the all-in system cost net of the present value of the main-IV procurement-cost reduction (\Cref{tab:iv_main}, column 4), divided by lifetime tonnes abated. Social cost and social NPV credit air-quality and grid-capacity benefits; their equity-weighted columns additionally credit weighted consumer surplus. Carbon benefits, including dynamic carbon benefits, are excluded from cost-per-tonne numerators because abated carbon is the denominator. Resource cost, government cost, and private payback are unaffected by the equity weight. Monetary values are in 2023 pounds; the horizon is 15 years and the discount rate is 3.5\%.
+    \end{minipage}
+\end{table}
+
+\FloatBarrier
+\begin{figure}[p]
+    \centering
+    \caption{Equity-weighted average and marginal MVPFs across subsidy rates}
+    \label{fig:mvpf_equity_subsidy_curves}
+    \begin{subfigure}{0.96\textwidth}
+        \centering
+        \caption{Average MVPF of the complete subsidy}
+        \includegraphics[height=0.35\textheight,keepaspectratio]{figures/mvpf_average_subsidy_10pp_equity.pdf}
+        \label{fig:mvpf_equity_average_curve}
+    \end{subfigure}
+
+    \vspace{0.35cm}
+
+    \begin{subfigure}{0.96\textwidth}
+        \centering
+        \caption{Marginal MVPF of the next subsidy pound}
+        \includegraphics[height=0.35\textheight,keepaspectratio]{figures/mvpf_marginal_subsidy_10pp_equity.pdf}
+        \label{fig:mvpf_equity_marginal_curve}
+    \end{subfigure}
+
+    \noindent\parbox{0.96\textwidth}{\scriptsize \textit{Notes:} Panel (a) evaluates the complete move from no subsidy to each stated subsidy rate. Panel (b) evaluates one additional subsidy pound at each existing rate from 0\% to 90\%; it does not report a 100\% point because the next pound would imply a negative household price. The Green Book weight of 1.993 is applied only to current WHD households' private benefits. Other benefits and net government costs are unweighted.}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \caption{Equity-weighted average MVPF at a 100\% subsidy}
+    \label{fig:mvpf_equity_average_waterfall}
+    \includegraphics[width=\textwidth]{figures/mvpf_equity_average_waterfall_100pct.pdf}
+    \noindent\parbox{0.96\textwidth}{\scriptsize \textit{Notes:} The figure evaluates the complete move from no subsidy to the actual 100\% subsidy and expresses each component per pound of direct programme spending. Private benefits are multiplied by the Green Book weight of 1.993; all other benefits and government-cost components are unweighted.}
+\end{figure}
 
 
 \section{Conclusions and further extensions}
