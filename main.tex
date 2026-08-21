@@ -686,6 +686,54 @@ The exponent 1.3 is the Green Book's elasticity of marginal utility with respect
 
 
 
+At the actual 100\% subsidy, applying the weight to private benefits raised the average MVPF from 0.658 to 1.204 without LBD and from 0.925 to 1.471 with LBD.
+
+\begin{table}[!h]
+    \centering
+    \caption{MVPF and other measures of cost-effectiveness, with and without equity weights}
+    \label{tab:welfare_subsidy_rates}
+    \resizebox{\textwidth}{!}{%
+        \input{tables/welfare_subsidy_rates_combined}
+    }
+    \begin{minipage}{\textwidth}
+    \vspace{0.4em}
+    \scriptsize
+    \textit{Notes:} The first four result columns report the conventional unweighted estimates; the last four apply the Green Book weight of 1.993 only to current WHD households' private consumer surplus. Climate, air-quality, grid-capacity, and LBD benefits and the net-government-cost denominator remain unweighted. The average MVPF evaluates the complete move from no subsidy to the stated subsidy rate. Marginal next \pounds\ evaluates one additional subsidy pound at the stated existing rate and is undefined at 100\%. Resource cost is the all-in system cost net of the present value of the main-IV procurement-cost reduction (\Cref{tab:iv_main}, column 4), divided by lifetime tonnes abated. Social cost and social NPV credit air-quality and grid-capacity benefits; their equity-weighted columns additionally credit weighted consumer surplus. Carbon benefits, including dynamic carbon benefits, are excluded from cost-per-tonne numerators because abated carbon is the denominator. Resource cost, government cost, and private payback are unaffected by the equity weight. Monetary values are in 2023 pounds; the horizon is 15 years and the discount rate is 3.5\%.
+    \end{minipage}
+\end{table}
+
+\FloatBarrier
+\begin{figure}[p]
+    \centering
+    \caption{Equity-weighted average and marginal MVPFs across subsidy rates}
+    \label{fig:mvpf_equity_subsidy_curves}
+    \begin{subfigure}{0.96\textwidth}
+        \centering
+        \caption{Average MVPF of the complete subsidy}
+        \includegraphics[height=0.35\textheight,keepaspectratio]{figures/mvpf_average_subsidy_10pp_equity.pdf}
+        \label{fig:mvpf_equity_average_curve}
+    \end{subfigure}
+
+    \vspace{0.35cm}
+
+    \begin{subfigure}{0.96\textwidth}
+        \centering
+        \caption{Marginal MVPF of the next subsidy pound}
+        \includegraphics[height=0.35\textheight,keepaspectratio]{figures/mvpf_marginal_subsidy_10pp_equity.pdf}
+        \label{fig:mvpf_equity_marginal_curve}
+    \end{subfigure}
+
+    \noindent\parbox{0.96\textwidth}{\scriptsize \textit{Notes:} Panel (a) evaluates the complete move from no subsidy to each stated subsidy rate. Panel (b) evaluates one additional subsidy pound at each existing rate from 0\% to 90\%; it does not report a 100\% point because the next pound would imply a negative household price. The Green Book weight of 1.993 is applied only to current WHD households' private benefits. Other benefits and net government costs are unweighted.}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \caption{Equity-weighted average MVPF at a 100\% subsidy}
+    \label{fig:mvpf_equity_average_waterfall}
+    \includegraphics[width=\textwidth]{figures/mvpf_equity_average_waterfall_100pct.pdf}
+    \noindent\parbox{0.96\textwidth}{\scriptsize \textit{Notes:} The figure evaluates the complete move from no subsidy to the actual 100\% subsidy and expresses each component per pound of direct programme spending. Private benefits are multiplied by the Green Book weight of 1.993; all other benefits and government-cost components are unweighted.}
+\end{figure}
+
 
 \section{Conclusions and further extensions}
 In this paper, we show that solar and battery installations can generate substantial household and grid benefits. Installation reduced annual net grid reliance by 77\% and cut electricity bills by approximately £681 per year -- a 62\% reduction relative to the annual baseline mean. These effects varied substantially across seasons, with implied bills falling close to zero in summer months before recovering in winter as solar output diminished. Crucially, the benefits extended beyond individual households to the wider grid: installation reshaped intraday consumption profiles, with batteries charging overnight during off-peak periods and discharging during the evening peak, reducing 16:00--20:00 peak imports by 66\%. This load-shifting pattern persisted even in winter when solar generation was minimal, demonstrating that batteries can provide demand flexibility independently of solar output.
