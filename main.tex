@@ -664,7 +664,39 @@ Social net present value (NPV) gave the corresponding benefit-cost calculation p
     \end{minipage}
 \end{table}
 
+\FloatBarrier
 \subsection{Equity considerations}
+
+The MVPFs above treated a pound of benefit as having the same social value regardless of the recipient's income. We supplemented those efficiency estimates with a distributionally weighted specification following HM Treasury's Green Book \citep{hm_treasury_green_2026}. For group $g$, the Green Book welfare weight is
+\begin{equation}
+    \omega_g
+    =
+    \left(
+      \frac{\widetilde y_{\mathrm{national}}}
+           {\widetilde y_g}
+    \right)^{1.3},
+    \label{eq:equity_weight}
+\end{equation}
+The numerator is median equivalised income in the national population and the denominator is its counterpart for the recipient group. The exponent 1.3 is the Green Book's elasticity of marginal utility with respect to income. Equivalisation adjusts household income for household size and composition before comparing living standards.
+
+We approximated the WHD recipient group by the bottom three deciles of the income distribution. The current WHD impact assessment reports that the majority of projected recipients are in these three deciles and expects the 2026/27 rules to leave this distribution substantially unchanged \citep{department_for_energy_security_and_net_zero_continuing_2026}. In the latest DWP Households Below Average Income statistics, for financial year ending 2025, median weekly net equivalised disposable household income before housing costs was £719 \citep{noauthor_households_2026}. The median income within the bottom 30\% is the 15th percentile of the national distribution, which was £423 per week. The resulting weight was therefore
+\begin{equation}
+    \omega_{\mathrm{WHD}}
+    = \left(\frac{719}{423}\right)^{1.3}
+    = 1.993 \simeq 1.99.
+    \label{eq:whd_equity_weight}
+\end{equation}
+
+We applied this single weight only to the private consumer-surplus benefit received by WHD households. We did not apply it to climate, air-quality, grid-capacity, or learning-by-doing spillovers, whose incidence is not confined to the current WHD recipients, or to the net-government-cost denominator. The distributionally weighted average MVPF was thus
+\begin{equation}
+    MVPF^{\mathrm{equity}}(s)=
+    \frac{\omega_{\mathrm{WHD}}CS(s)
+          +[q(s)-q(0)](B_C+B_A+B_G)
+          +B_{\mathrm{LBD}}(s)}
+         {G(s)},
+    \label{eq:equity_mvpf}
+\end{equation}
+where $G(s)$ is the same net government cost used in the unweighted MVPF and $B_{\mathrm{LBD}}(s)$ collects the unweighted learning-by-doing benefits when that extension is included. The bottom-three-decile definition is an incidence approximation: the impact assessment shows that most, but not all, WHD recipients fall in those deciles. Consistent with Green Book guidance, we therefore report the equity-weighted estimates alongside, rather than in place of, the unweighted MVPFs.
 
 
 \section{Conclusions and further extensions}
