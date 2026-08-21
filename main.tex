@@ -527,7 +527,7 @@ Figure~\ref{fig:did_bills} plots the impact on monthly bills. The pre-installati
       \noindent\parbox{\linewidth}{\tiny \textit{Notes:} This figure reports IPW-weighted TWFE event-study estimates of the effect of installation on monthly bills, separately for solar-only and solar-plus-battery customers. The installed-only sample contains 51 Solar installers and 593 Solar+Battery installers; households not yet installed provide the comparison observations. Solar installers receive density-ratio weights targeting the Solar+Battery covariate profile, while Solar+Battery installers have weight one. All specifications include household and calendar-month fixed effects. Month $-1$ is the omitted reference period and is displayed at zero. Shaded ribbons denote 95\% confidence intervals based on standard errors clustered at the household level.}
 \end{figure}
 
-Annual bill reductions were £377.15 for solar alone and £539.77 for solar-plus-battery, implying an incremental battery effect of £162.62, equivalent to 15.1\% of the baseline annual bill mean (\Cref{tab:did_solar}). Relative to solar alone, solar-plus-battery reduced annual electricity imports by an additional 143.94 kWh, net imports by an additional 253.21 kWh, and procurement cost by £33.43. Batteries incurred round-trip efficiency losses, but they also allowed households to shift grid exchange toward hours when avoided imports or exports were more valuable. The intraday analysis below examines this timing channel directly.
+Annual bill reductions were £403.71 for solar alone and £551.46 for solar-plus-battery, implying an incremental battery effect of £147.75, equivalent to 13.3\% of the baseline annual bill mean.(\Cref{tab:did_solar}). Relative to solar alone, solar-plus-battery reduced annual electricity imports by an additional 143.94 kWh, net imports by an additional 253.21 kWh, and procurement cost by £33.43. Batteries incurred round-trip efficiency losses, but they also allowed households to shift grid exchange toward hours when avoided imports or exports were more valuable. The intraday analysis below examines this timing channel directly.
 
 The incremental value of the battery was concentrated in spring and summer (\Cref{fig:twfe_month_weighted}). Part of this is mechanical, since the battery stores solar generation, which peaks in those months. But we hypothesize that tariff choice also plays a role. \Cref{fig:tariff_exports_bymonth} shows that customers not on a solar-specific TOU or managed-charging tariff do not export in winter. Access to these tariffs requires a battery, since both depend on charging during cheap off-peak hours and discharging into the expensive 16:00–19:00 peak. For a battery household that remains on a flat tariff, however, winter offers neither lever: no solar to store, and no price spread to arbitrage against.
 
@@ -563,7 +563,7 @@ Panel~(b) shows that both groups increased exports during daylight hours. Solar-
 \section{Welfare analysis}
 \label{sec:welfare}
 
-In this section, we combined the causal impacts of solar-and-battery installation estimated above with an incentive-compatible willingness-to-pay survey to evaluate subsidies for household adoption. Following \citet{hahn_welfare_2026}, we used the marginal value of public funds (MVPF) as our measure of welfare and resource, government, and social cost per tonne of CO$_2$ equivalent as complementary measures of cost-effectiveness.
+In this section, we combined the causal impacts of solar-and-battery installation estimated above with an incentive-compatible willingness-to-pay survey to evaluate subsidies for household adoption. Following \citet{hahn_welfare_2026}, we used the marginal value of public funds (MVPF) as our measure of welfare; resource, government, and social cost per tonne of CO$_2$ equivalent are calculated as complementary measures of cost-effectiveness.
 
 \subsection{Welfare inputs and accounting}
 
@@ -628,28 +628,20 @@ At the 20\% benchmark, grid-capacity benefits contributed 0.050 per pound of dir
     \begin{subfigure}{0.96\textwidth}
         \centering
         \caption{Average MVPF across subsidy rates}
-        \includegraphics[height=0.205\textheight,keepaspectratio]{figures/mvpf_average_subsidy_10pp.pdf}
+        \includegraphics[height=0.4\textheight,keepaspectratio]{figures/mvpf_average_subsidy_10pp.pdf}
         \label{fig:mvpf_policy_average}
     \end{subfigure}
 
-    \vspace{0.05cm}
+    \vspace{0.4cm}
 
     \begin{subfigure}{0.96\textwidth}
         \centering
         \caption{Marginal return to the next £1 after a 20\% subsidy}
-        \includegraphics[height=0.205\textheight,keepaspectratio]{figures/mvpf_marginal_waterfall_after_20pct.pdf}
+        \includegraphics[height=0.3\textheight,keepaspectratio]{figures/mvpf_marginal_waterfall_after_20pct.pdf}
         \label{fig:mvpf_policy_marginal_waterfall}
     \end{subfigure}
 
-    \vspace{0.05cm}
-
-    \begin{subfigure}{0.96\textwidth}
-        \centering
-        \caption{Marginal MVPF at a 20\% subsidy by demand elasticity}
-        \includegraphics[height=0.205\textheight,keepaspectratio]{figures/mvpf_marginal_elasticity_20pct.pdf}
-        \label{fig:mvpf_policy_elasticity}
-    \end{subfigure}
-    \noindent\parbox{0.96\textwidth}{\scriptsize \textit{Notes:} Panel (a) evaluates the complete move from no subsidy to each stated subsidy rate. Panel (b) decomposes the return to the next £1 of subsidy after the rate has reached 20\%; benefits and government-cost components are expressed per additional subsidy pound. Panel (c) holds the 20\% subsidy and all non-elasticity inputs fixed while varying the absolute demand elasticity. The orange line marks the empirical estimate, and the thin grey lines mark estimates from the solar-demand literature. LBD is the learning-by-doing calibration described in the main text.}
+    \noindent\parbox{0.96\textwidth}{\scriptsize \textit{Notes:} Panel (a) evaluates the complete move from no subsidy to each stated subsidy rate. Panel (b) decomposes the return to the next £1 of subsidy after the rate has reached 20\%; benefits and government-cost components are expressed per additional subsidy pound.}
 \end{figure}
 
 The return to the next subsidy pound is distinct from the average return on the complete policy. We defined the optimal rate as the point at which the marginal MVPF of one additional subsidy pound equals the normalized value of £1 of alternative public spending. This condition gave an optimal subsidy rate of 10.7\% without LBD, or approximately £1,169 per installation. With LBD, the optimal subsidy rate was 53.7\%, or approximately £5,860 per installation. \Cref{fig:mvpf_by_subsidy} plots the average and marginal MVPFs across subsidy rates.
@@ -671,9 +663,6 @@ Social net present value (NPV) gave the corresponding benefit-cost calculation p
     \textit{Notes:} The average MVPF evaluates the complete move from no subsidy to the stated subsidy rate. ``Marginal next £'' evaluates one additional subsidy pound given the stated existing rate and is undefined at a 100\% subsidy. Resource cost is the all-in system cost net of the present value of the main-IV procurement-cost reduction (\Cref{tab:iv_main}, column 4), divided by lifetime tonnes abated. Government and social cost per tonne are policy measures based on induced adoption. Social cost and social NPV credit the £354.00 grid-capacity benefit for each induced installation; resource cost is unchanged because the procurement-cost saving already represents the directly measured energy-system resource channel. ``Resource with LBD'' additionally credits the real future production-cost reductions from the LBD price channel. ``Social with LBD'' also uses government cost net of the dynamic environmental fiscal benefit. Carbon benefits, including dynamic carbon benefits, are excluded from cost-per-tonne numerators because abated carbon is the denominator. Social NPV is reported per eligible household; private payback is reported in years for an adopter. LBD is the learning-by-doing extension described in the text. Monetary values are in 2023 pounds; the horizon is 15 years and the discount rate is 3.5\%.
     \end{minipage}
 \end{table}
-\FloatBarrier
-\newpage
-
 
 \section{Conclusions and further extensions}
 In this paper, we show that solar and battery installations can generate substantial household and grid benefits. Installation reduced annual net grid reliance by 77\% and cut electricity bills by approximately £681 per year -- a 62\% reduction relative to the annual baseline mean. These effects varied substantially across seasons, with implied bills falling close to zero in summer months before recovering in winter as solar output diminished. Crucially, the benefits extended beyond individual households to the wider grid: installation reshaped intraday consumption profiles, with batteries charging overnight during off-peak periods and discharging during the evening peak, reducing 16:00--20:00 peak imports by 66\%. This load-shifting pattern persisted even in winter when solar generation was minimal, demonstrating that batteries can provide demand flexibility independently of solar output.
@@ -1261,6 +1250,15 @@ The point estimates are larger in magnitude for households with bad debt across 
     \end{subfigure}
     \label{fig:mvpf_by_subsidy}
     \noindent\parbox{0.88\textwidth}{\scriptsize \textit{Notes:} Panel (a) evaluates the complete move from no subsidy to each stated subsidy rate. Panel (b) evaluates one additional subsidy pound at each existing rate; the horizontal dashed line marks an MVPF of one and the vertical dotted lines mark the welfare-maximizing subsidy rates. The 100\% marginal point is undefined because an additional subsidy pound at a zero household price would require a negative-price participation model. LBD uses the calibration described in the main text.}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/mvpf_marginal_elasticity_20pct.pdf}
+        \caption{Marginal MVPF at a 20\% subsidy by demand elasticity}
+    \label{fig:mvpf_policy_elasticity}
+        \noindent\parbox{0.88\textwidth}{\scriptsize \textit{Notes:} This figure plots the MVPF of an additional £1 of subsidy beyond a 20\% subsidy, across a range of demand elasticities. The orange line indicates our empirical estimate, while the thin gray lines represent estimates from the solar-demand literature.}
 \end{figure}
 
 
