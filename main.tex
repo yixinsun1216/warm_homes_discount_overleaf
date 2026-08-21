@@ -650,39 +650,41 @@ The return to the next subsidy pound is distinct from the average return on the 
 The cost-per-tonne measures diverged sharply because they treated transfers and private benefits differently. Static resource cost was £1,389 per tonne at every subsidy rate: conditional on an installation, neither its real cost nor its energy-system saving depended on who paid for it. Under the actual full subsidy, government cost was £3,238 per tonne because transfers were paid to every recipient, whereas social cost was £1,372 because it credited consumer surplus, avoided air pollution, and grid-capacity benefits. Crediting the real future production-cost reductions generated through LBD lowered the full-subsidy resource cost to £830 per tonne. The LBD-adjusted social cost, which also incorporated the associated environmental fiscal effect while continuing to exclude carbon benefits from the numerator, was £809 per tonne. These estimates were high relative to another UK household low-carbon installation: \citet{bernard_decarbonizing_2024} estimated resource, government, and social costs of approximately £125, £450, and £122 per tonne, respectively, for subsidized air-source heat pumps.
 
 Social net present value (NPV) gave the corresponding benefit-cost calculation per eligible household. Without LBD, NPV was £10 at the 20\% subsidy and fell to -£3,532 under the actual full subsidy; with LBD, the corresponding values were £554 and -£779. At the 20\% subsidy, the household price was £8,736.54 and the adopter's private payback period was 12.83 years using the estimated annual bill saving, or 12.43 years when the rebound value was included.
-\FloatBarrier
-\subsection{Equity considerations}
+\begin{table}[!h]
+    \centering
+    \caption{MVPF and other measures of cost-effectiveness}
+    \label{tab:welfare_subsidy_rates}
+    \resizebox{0.8\textwidth}{!}{%
+        \input{tables/welfare_subsidy_rates}
+    }
+    \begin{minipage}{0.8\textwidth}
+    \vspace{0.4em}
+    \scriptsize
+    \textit{Notes:} The average MVPF evaluates the complete move from no subsidy to the stated subsidy rate. ``Marginal next £'' evaluates one additional subsidy pound given the stated existing rate and is undefined at a 100\% subsidy. Resource cost is the all-in system cost net of the present value of the main-IV procurement-cost reduction (\Cref{tab:iv_main}, column 4), divided by lifetime tonnes abated. Government and social cost per tonne are policy measures based on induced adoption. Social cost and social NPV credit the £354.00 grid-capacity benefit for each induced installation; resource cost is unchanged because the procurement-cost saving already represents the directly measured energy-system resource channel. ``Resource with LBD'' additionally credits the real future production-cost reductions from the LBD price channel. ``Social with LBD'' also uses government cost net of the dynamic environmental fiscal benefit. Carbon benefits, including dynamic carbon benefits, are excluded from cost-per-tonne numerators because abated carbon is the denominator. Social NPV is reported per eligible household; private payback is reported in years for an adopter. LBD is the learning-by-doing extension described in the text. Monetary values are in 2023 pounds; the horizon is 15 years and the discount rate is 3.5\%.
+    \end{minipage}
+\end{table}
 
-The MVPFs above treated a pound of benefit as having the same social value regardless of the recipient's income. We supplemented those efficiency estimates with a distributionally weighted specification following HM Treasury's Green Book \citep{hm_treasury_green_2026}. For group $g$, the Green Book welfare weight is
-\begin{equation}
-    \omega_g
+
+\subsection{Equity considerations}
+The WHD scheme analysed in this paper is a free, or 100\% subsidy, scheme. As shown
+above, its MVPF is 0.658, rising to 0.925 once the learning-by-doing channel is
+included. Both estimates fall below one, but they treat a pound of benefit as having
+the same social value regardless of the recipient's income. In practice, however, the WHD is targeted at low-income households, for whom reductions in energy bills can carry a greater social welfare value to policymakers than the
+unweighted MVPF implies.
+
+We therefore supplement these efficiency estimates with a distributionally weighted
+MVPF. Specifically, we apply an equity weight of 1.99 to the private consumer surplus
+accruing to WHD households. This weight is derived following HM Treasury guidance
+\citep{hm_treasury_green_2026}.\footnote{For group $g$, the Green Book welfare weight is $\omega_g
     =
     \left(
-      \frac{\widetilde y_{\mathrm{national}}}
-           {\widetilde y_g}
-    \right)^{1.3},
-    \label{eq:equity_weight}
-\end{equation}
-The numerator is median equivalised income in the national population and the denominator is its counterpart for the recipient group. The exponent 1.3 is the Green Book's elasticity of marginal utility with respect to income. Equivalisation adjusts household income for household size and composition before comparing living standards.
+      \frac{\text{Median national income}}
+           {\text{Median income of target group}}
+    \right)^{1.3}$.
+The exponent 1.3 is the Green Book's elasticity of marginal utility with respect to income. Equivalisation adjusts household national income for household size and composition before comparing living standards. The current WHD impact assessment reports that the majority of projected recipients are in these three deciles and expects the 2026/27 rules to leave this distribution substantially unchanged \citep{department_for_energy_security_and_net_zero_continuing_2026}. In the latest DWP Households Below Average Income statistics, for financial year ending 2025, median weekly net equivalised disposable household income before housing costs was £719 \citep{department_for_work_and_pensions_households_2026}. The median income within the bottom 30\% is the 15th percentile of the national distribution, which was £423 per week. The resulting weight was therefore 1.99.}
 
-We approximated the WHD recipient group by the bottom three deciles of the income distribution. The current WHD impact assessment reports that the majority of projected recipients are in these three deciles and expects the 2026/27 rules to leave this distribution substantially unchanged \citep{department_for_energy_security_and_net_zero_continuing_2026}. In the latest DWP Households Below Average Income statistics, for financial year ending 2025, median weekly net equivalised disposable household income before housing costs was £719 \citep{noauthor_households_2026}. The median income within the bottom 30\% is the 15th percentile of the national distribution, which was £423 per week. The resulting weight was therefore
-\begin{equation}
-    \omega_{\mathrm{WHD}}
-    = \left(\frac{719}{423}\right)^{1.3}
-    = 1.993 \simeq 1.99.
-    \label{eq:whd_equity_weight}
-\end{equation}
 
-We applied this single weight only to the private consumer-surplus benefit received by WHD households. We did not apply it to climate, air-quality, grid-capacity, or learning-by-doing spillovers, whose incidence is not confined to the current WHD recipients, or to the net-government-cost denominator. The distributionally weighted average MVPF was thus
-\begin{equation}
-    MVPF^{\mathrm{equity}}(s)=
-    \frac{\omega_{\mathrm{WHD}}CS(s)
-          +[q(s)-q(0)](B_C+B_A+B_G)
-          +B_{\mathrm{LBD}}(s)}
-         {G(s)},
-    \label{eq:equity_mvpf}
-\end{equation}
-where $G(s)$ is the same net government cost used in the unweighted MVPF and $B_{\mathrm{LBD}}(s)$ collects the unweighted learning-by-doing benefits when that extension is included. The bottom-three-decile definition is an incidence approximation: the impact assessment shows that most, but not all, WHD recipients fall in those deciles. Consistent with Green Book guidance, we therefore report the equity-weighted estimates alongside, rather than in place of, the unweighted MVPFs.
+
 
 At the actual 100\% subsidy, applying the weight to private benefits raised the average MVPF from 0.658 to 1.204 without LBD and from 0.925 to 1.471 with LBD.
 
