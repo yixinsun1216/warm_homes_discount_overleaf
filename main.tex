@@ -668,6 +668,7 @@ Applying equity weights changes the valuation of the free installation scheme fo
     \end{minipage}
 \end{table}
 
+\subsection{MVPF of solar only}
 
 \section{Conclusions and further extensions}
 In this paper, we show that solar and battery installations can generate substantial household and grid benefits. Installation reduced annual net grid reliance by 77\% and cut electricity bills by approximately £681 per year -- a 62\% reduction relative to the annual baseline mean. These effects varied substantially across seasons, with implied bills falling close to zero in summer months before recovering in winter as solar output diminished. Crucially, the benefits extended beyond individual households to the wider grid: installation reshaped intraday consumption profiles, with batteries charging overnight during off-peak periods and discharging during the evening peak, reducing 16:00--20:00 peak imports by 66\%. This load-shifting pattern persisted even in winter when solar generation was minimal, demonstrating that batteries can provide demand flexibility independently of solar output.
@@ -978,6 +979,22 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
        \input{tables/did_table_annual}
         \begin{tablenotes}
             \item  \scriptsize \textit{Note}: This table reports annualized difference-in-differences estimates of the effect of installation on household electricity outcomes, separately for solar-only and solar-plus-battery customers. The installed-only estimation sample contains 51 Solar and 593 Solar+Battery households; households not yet installed provide the comparison observations. Panel A is unweighted. Panel B targets the Solar+Battery covariate distribution using property value, baseline consumption, and panel count: Solar installers receive density-ratio weights, while Solar+Battery installers have weight one. Missing property value and baseline consumption are replaced with installed-sample medians. Both panels include household and calendar-month fixed effects and retain all available post-installation observations, including event months after +12. Annual effects sum twelve calendar-month-of-year estimates. Standard errors are clustered by household and retain the covariance among the twelve monthly estimates. Procurement cost is the retailer's unit-rate and standing-cost procurement measure. Untreated annual means sum the twelve month-of-year means among not-yet-treated observations.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:did_solar}
+\end{table}
+
+
+\begin{table}[!h]
+    \caption{Impact of solar versus solar+battery}
+    \centering
+     \resizebox{.95\textwidth}{!}{
+    \begin{threeparttable}
+         \vspace{-.7cm}
+       \input{tables/}
+        \begin{tablenotes}
+            \item  \scriptsize \textit{Note}: 
         \end{tablenotes}
     \end{threeparttable}
     }
