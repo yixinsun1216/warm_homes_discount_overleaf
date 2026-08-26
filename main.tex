@@ -1547,13 +1547,15 @@ At a full subsidy, the average solar-only MVPF was 0.810 without learning by doi
 
 \begin{table}[!htbp]
     \centering
-    \caption{Solar-only MVPFs across subsidy rates}
+    \caption{Solar-only MVPF and measures of cost-effectiveness for different subsidy levels, with and without equity weights}
     \label{tab:welfare_subsidy_rates_solar_only}
-    \input{tables/welfare_subsidy_rates_solar_only}
-    \begin{minipage}{0.92\textwidth}
+    \resizebox{\textwidth}{!}{%
+        \input{tables/welfare_subsidy_rates_solar_only}
+    }
+    \begin{minipage}{\textwidth}
     \vspace{0.4em}
     \scriptsize
-    \textit{Notes:} The average MVPF evaluates the complete move from no subsidy to the stated rate. The marginal MVPF evaluates the next subsidy pound at the stated existing rate and is undefined at 100\%. Average estimates use solar-only empirical demand; marginal estimates use the solar-plus-battery local elasticity evaluated at the solar-only household price.
+    \textit{Notes:} Columns (1)--(4) report conventional unweighted estimates, while columns (5)--(8) apply the Green Book weight of 1.993 to private consumer surplus received by current WHD households. Climate, air-quality, grid-capacity and learning-by-doing benefits, as well as net government costs, remain unweighted. The average MVPF evaluates the complete move from no subsidy to the stated rate; the marginal MVPF evaluates the next subsidy pound at the stated existing rate and is therefore undefined at 100\%. Average estimates use solar-only empirical demand; marginal estimates use the solar-plus-battery local elasticity evaluated at the solar-only household price. Resource cost excludes subsidy and tax transfers, while social cost per tonne credits consumer surplus, air-quality and grid-capacity benefits but excludes carbon benefits because emissions abatement is already the denominator. Social NPV includes consumer surplus, climate, air-quality and grid-capacity benefits, together with solar learning-by-doing benefits where indicated, net of government cost. NPV is reported per eligible household, private payback in years, and monetary values in 2023 pounds using a 15-year horizon and 3.5\% discount rate.
     \end{minipage}
 \end{table}
 \FloatBarrier
