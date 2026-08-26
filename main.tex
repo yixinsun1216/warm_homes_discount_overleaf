@@ -611,16 +611,7 @@ We follow the dynamic cost-curve method of \citet{hahn_welfare_2026}, combining 
 
 The direct environmental benefit was £1,325 per installation, comprising £1,292.90 of climate benefits and £32.19 of avoided local air-pollution damages. The reduction in evening peak demand added £354 in avoided Capacity Market costs. Finally, an induced installation generated £1,637 of solar learning-by-doing benefits and £1,067 of battery learning-by-doing benefits through lower prices for future adopters and the environmental gains from the resulting additional adoption. 
 
-The corresponding solar-only estimates were somewhat smaller. The present value of household bill savings was £6,517, while wider system and environmental benefits totaled £3,984. Direct environmental benefits were identical by construction, but avoided Capacity Market costs were lower for solar alone (£184 versus £354); the absence of battery learning-by-doing benefits was partly offset by larger estimated solar learning-by-doing benefits (£2,475 versus £1,637). These comparisons should be interpreted as model-based because the solar-only estimates combine the main IV results with the reweighted installed-hardware comparison.
-
-
-\begin{figure}[!h]
-    \centering
-    \caption{Benefits per solar-only installation}
-    \includegraphics[width=0.8\linewidth]{figures/benefits_per_installation_solar_only.pdf}
-    \label{fig:benefits_per_installation_solar}
-    \noindent\parbox{0.96\linewidth}{\scriptsize \textit{Notes:} Bill savings, the retail-price equivalent of increased household consumption, direct environmental benefits, and avoided Capacity Market costs are 15-year present values discounted at 3.5\%. Direct environmental benefits combine climate and local air-quality benefits. Learning-by-doing (LBD) combines future-consumer price benefits and the environmental benefits of additional future adoption; the LBD amounts are integrated over the full subsidy path and expressed per induced installation. The increased-consumption value uses the conservative battery-loss scenario.}
-\end{figure}
+The corresponding solar-only estimates were lower overall. The present value of household bill savings was £6,517, compared with £8,117 for solar-plus-battery, while wider system and environmental benefits totalled £3,847, compared with £4,384. Direct environmental benefits were £1,235 for solar alone versus £1,325 for solar-plus-battery, after scaling by the relative reduction in net-grid consumption, and avoided Capacity Market costs were also lower (£184 versus £354). Solar learning-by-doing benefits were larger for solar alone (£2,428 versus £1,637), partly offsetting the absence of the £1,067 battery learning-by-doing benefit. 
 
 \subsection{Cost per tonne of CO$_2$ equivalent}
 The cost-per-tonne measures convert these benefits and costs into alternative measures of policy cost-effectiveness. Installation reduced the retailer's procurement cost by £406.17 per year, with a 15-year present value of £4,841.76. Subtracting this energy-system saving from the £10,920.67 installation cost gave a static net resource cost of £6,078.91 per installation, or £1,247 per tonne of CO$_2$ equivalent. Because this measure treats subsidies and taxes as transfers, the static resource cost per tonne was invariant to the subsidy rate.
@@ -1303,6 +1294,17 @@ The point estimates are larger in magnitude for households with bad debt across 
   \end{subfigure}
   \noindent\parbox{\linewidth}{\footnotesize \textit{Notes:} This figure reports inverse-propensity-score-weighted (IPW) difference-in-differences estimates of the effect of installation on monthly electricity outcomes, separately for solar-only and solar-plus-battery customers and by month of the year. Panel (a) shows impact on imported electricity (kWh), panel (b) monthly net grid imports (imports minus exports, kWh), panel (c) monthly electricity bills (£), and panel (d) monthly procurement cost (£). Solar-only observations are reweighted to match solar-plus-battery customers using propensity scores estimated from the number of solar panels installed, property value, and baseline estimated annual consumption. Missing property values and baseline estimated annual consumption are replaced with their medians in the pooled installed matching sample before propensity-score estimation. For each outcome, the vertical-axis scale is identical to the corresponding unweighted panel in \label{fig:twfe_month_weighted}.}
 \end{figure}
+
+
+\begin{figure}[!h]
+    \centering
+    \caption{Benefits per solar-only installation}
+    \includegraphics[width=0.8\linewidth]{figures/benefits_per_installation_solar_only.pdf}
+    \label{fig:benefits_per_installation_solar}
+    \noindent\parbox{0.96\linewidth}{\scriptsize
+    \textit{Notes:} Bill savings, the retail-price equivalent of increased household consumption, direct environmental benefits, and avoided Capacity Market costs are 15-year present values discounted at 3.5\%. Bill savings use the IV-anchored solar-only estimate, which starts from the causal IV estimate for the full installed sample and subtracts the difference between solar-plus-battery and solar-only households from \Cref{tab:did_solar}. Increased consumption equals inverse-propensity-weighted solar-only generation minus the estimated reduction in net-grid consumption and is valued at the trial-period retail electricity price. Direct environmental benefits combine climate and local air-quality benefits and are scaled by the solar-only-to-solar-plus-battery net-consumption ratio of 0.932. Avoided Capacity Market costs use the corresponding reweighted solar-only peak-demand estimate. Learning-by-doing combines future-consumer price benefits with the environmental benefits of additional solar adoption; these benefits are integrated over the full subsidy path and expressed per induced installation.}
+\end{figure}
+
 
 \begin{figure}[!h]
     \centering
