@@ -131,7 +131,7 @@
 \faketableofcontents % Run a fake tableofcontents command for the partocs
 
 \begin{titlepage}
-\title{\large \textbf{\Large The Impact of Solar and Battery on Energy Demand and the Grid}\thanks{\noindent \scriptsize We thank Joe Grainger, from Centre for Net Zero (CNZ), for his critical logistics and project management. 
+\title{\large \textbf{\Large The Impact of Residential Solar and Battery on Energy Demand and the Grid}\thanks{\noindent \scriptsize We thank Joe Grainger, from Centre for Net Zero (CNZ), for his critical logistics and project management. 
 We thank Matthew Chester, Laura Foster, Pear Gillard, Artie Johnston, Lilian Murdoch, and Will Stewart from Octopus Energy Limited (OEL) for their collaboration in implementing the intervention, including managing customer communications and coordinating solar and battery installations; this field experiment would not have been possible without their support. 
 We thank Charlotte Snelgrove and Greg Baxter, from OEL, for their comments and collaboration regarding customer communication. 
 We also thank Andy Hackett, Amber Woodward, and Izzy Woolgar, from CNZ, for policy insights and comments on drafts of this paper. 
@@ -166,7 +166,7 @@ AEARCTR-0014148.}}
 \centering
 %\hl{\textbf{DRAFT – CONFIDENTIAL – PLEASE DO NOT CIRCULATE}}
 \begin{abstract}{
-\noindent \small Solar and batteries have been proposed as technologies to decarbonize the energy sector, yet we lack causal evidence quantifying their benefits to households, the grid, and society. We conducted a natural field experiment, randomly contacting customers to receive a free solar and battery installation. We use these random encouragements as an instrument for installation. Installation reduced annual imported electricity by 38\% and annual net grid imports by 77\%, translating into £681 in annual bill savings. Treatment effects varied substantially by season, with monthly bill reductions peaking in July when there was abundant solar generation, and narrowing but not fully closing in December. Solar plus battery installations reshaped intraday consumption profiles in ways that benefit the grid and the environment. Overnight imports increased as batteries charged during off-peak hours, while evening peak imports fell by 66\%, and this pattern persisted even in winter when solar generation was minimal. Including learning by doing, the first pound of subsidy had a marginal value of public funds of 1.955. Exploiting variation in battery feasibility across properties, batteries accounted for approximately 30\% of the annual bill reduction among solar-plus-battery households.}
+\noindent \small Rooftop solar and home batteries are widely proposed as a way to cut household energy bills and decarbonize the power sector, yet we lack causal evidence on their benefits to households, the grid and society. This is particularly true for low-income households most exposed to high energy costs but with least access to energy-saving measures. We conducted a natural field experiment, randomly contacting customers to receive a free solar and battery installation. We use these random encouragements as an instrument for installation. Installation reduced annual imported electricity by 38\% and annual net grid imports by 77\%, translating into £681 in annual bill savings. Treatment effects varied substantially by season, with monthly bill reductions peaking in July when there was abundant solar generation, and narrowing but not fully closing in December. Solar plus battery installations reshaped intraday consumption profiles in ways that benefit the grid and the environment. Overnight imports increased as batteries charged during off-peak hours, while evening peak imports fell by 66\%, and this pattern persisted even in winter when solar generation was minimal. Including learning by doing, the first pound of subsidy had a marginal value of public funds of 1.955. Exploiting variation in battery feasibility across properties, batteries accounted for approximately 30\% of the annual bill reduction among solar-plus-battery households.}
 \end{abstract}
 
 %\keywords{RCT}
@@ -658,11 +658,9 @@ Social net present value (NPV) gave the corresponding benefit-cost calculation p
 The WHD scheme analysed in this paper is a free, or 100\% subsidy, scheme. As shown
 above, its MVPF is 0.668, rising to 0.859 once the learning-by-doing channel is
 included. Both estimates fall below one, but they treat a pound of benefit as having
-the same social value regardless of the recipient's income. In practice, however, the WHD is targeted at low-income households, for whom reductions in energy bills can carry a greater social welfare value to policymakers than the
-unweighted MVPF implies.
+the same social value regardless of the recipient's income. In practice, however, the WHD is targeted at low-income households, for whom reductions in energy bills can carry a greater social welfare value to policymakers than the unweighted MVPF implies.
 
-We therefore supplement these efficiency estimates with a distributionally weighted
-MVPF. Specifically, we apply an equity weight of 1.99 to the private consumer surplus
+We therefore supplement these efficiency estimates with a distributionally weighted MVPF. Specifically, we apply an equity weight of 1.99 to the private consumer surplus
 accruing to WHD households. This weight is derived following HM Treasury guidance
 \citep{hm_treasury_green_2026}.\footnote{For group $g$, the Green Book welfare weight is $\omega_g
     =
@@ -691,7 +689,8 @@ Applying equity weights changes the valuation of the free installation scheme fo
 \subsection{MVPF of solar only}
 We next compute an MVPF for the solar-only component of the programme. Our main IV strategy, which informs the externality calculations, cannot by itself isolate this component: because encouragement was our only instrument and households were not randomised into solar-only versus solar-plus-battery, the IV recovers a single treatment effect that pools both installation types. We therefore retain the IV estimate as our primary input and recover the solar-only effect by netting out the battery's marginal contribution, estimated via the difference-in-differences design in \Cref{sec:did} (\Cref{tab:did_solar}). We pair the resulting solar-only effects with the solar-only programme cost of £7,720.67 and the solar-only WTP distribution elicited in our survey.
 
-Using these estimates, we find that the MVPF of the first £ is higher for solar in the case without LBD \Cref{tab:mvpf_hardware_comparison}. In this case, the first £ induces more takeup of solar, as estimated by our empirical WTP distribution from our surveys, which had some people ranodmised to solar only WTP elicitiation and others to solar plus battery elicitation. This meant that the first £ had more environmental benefits, raising the MVPF. However, when LBD is accounted for, solar plus battery had higher MVPF. This is because solar plus battery also generated LBD benefits for the battery component, which was mechanically absent from the solar only subsidy. 
+Using these estimates, we find that the MVPF of the first £ is higher for solar in the case without LBD \Cref{tab:mvpf_hardware_comparison}. In this case, the first £ induces more takeup of solar, as estimated by our empirical WTP distribution from our surveys, which had some people ranodmised to solar only WTP elicitiation and others to solar plus battery elicitation. This meant that the first £ had more environmental benefits, raising the MVPF. However, when LBD is accounted for, solar plus battery had higher MVPF. This is because solar plus battery also generated LBD benefits for the battery component, which was mechanically absent from the solar only subsidy. The MVPF at different subsidy rates for solar-only can be found in \Cref{tab:welfare_subsidy_rates_solar_only}.
+
 
 
 \section{Conclusions and further extensions}
@@ -1023,6 +1022,22 @@ Third, our current sample is drawn exclusively from low-income and fuel-poor hou
     \end{threeparttable}
     }
     \label{tab:mvpf_hardware_comparison}
+\end{table}
+
+At a full subsidy, the average solar-only MVPF was 0.810 without learning by doing and 0.992 with it. At the 20\% policy benchmark, the corresponding values were 1.032 and 1.601. The marginal MVPF of the first subsidy pound was 1.134 without learning by doing and 1.800 with it. Equating the marginal MVPF to one gave a solar-only subsidy rate of 14.5\% without learning by doing and 44.7\% with it.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Solar-only MVPF and measures of cost-effectiveness for different subsidy levels, with and without equity weights}
+    \label{tab:welfare_subsidy_rates_solar_only}
+    \resizebox{\textwidth}{!}{%
+        \input{tables/welfare_subsidy_rates_solar_only}
+    }
+    \begin{minipage}{\textwidth}
+    \vspace{0.4em}
+    \scriptsize
+    \textit{Notes:} Columns (1)--(4) report conventional unweighted estimates, while columns (5)--(8) apply the Green Book weight of 1.993 to private consumer surplus received by current WHD households. Climate, air-quality, grid-capacity and learning-by-doing benefits, as well as net government costs, remain unweighted. The average MVPF evaluates the complete move from no subsidy to the stated rate; the marginal MVPF evaluates the next subsidy pound at the stated existing rate and is therefore undefined at 100\%. Average estimates use solar-only empirical demand; marginal estimates use the solar-plus-battery local elasticity evaluated at the solar-only household price. Resource cost excludes subsidy and tax transfers, while social cost per tonne credits consumer surplus, air-quality and grid-capacity benefits but excludes carbon benefits because emissions abatement is already the denominator. Social NPV includes consumer surplus, climate, air-quality and grid-capacity benefits, together with solar learning-by-doing benefits where indicated, net of government cost. NPV is reported per eligible household, private payback in years, and monetary values in 2023 pounds using a 15-year horizon and 3.5\% discount rate.
+    \end{minipage}
 \end{table}
 
 \section{Figures}
@@ -1516,113 +1531,6 @@ For the marginal MVPF and LBD calculations, we estimated a local log--log slope 
 \end{figure}
 \clearpage
 
-\section{Solar-only MVPF results}
-\label{app:solar_only_mvpf}
-
-This section reports the complete solar-only counterpart to the main solar-plus-battery welfare analysis. The solar-only system cost was £7,720.67, comprising £7,200 of solar equipment and £520.67 of installation labour. Average-policy estimates use the empirical WTP distribution of the 1,021 respondents routed to the solar-only valuation. Because directly elicited solar and solar-plus-battery WTP distributions were statistically indistinguishable, while existing-owner imputations generated different completed distributions, derivative-based marginal MVPFs use the better-supported solar-plus-battery local elasticity evaluated at each solar-only household price. We scale the direct and learning-by-doing environmental channels by 0.932, the absolute ratio of the solar-only annual net-consumption effect to the solar-plus-battery effect. The solar-only annual net-consumption and bill effects are the IV-anchored hybrid estimates described in the analysis workflow.
-
-\Cref{fig:benefits_per_installation_solar_only} reports the corresponding per-installation decomposition. The solar-only bill reduction had a 15-year present value of £6,517. To estimate the change in total consumption, we combined the hybrid net-consumption effect with solar-only generation reweighted using the same inverse-propensity-score model as the hardware DiD. The weights target the solar-plus-battery distribution of panel count, property value, and baseline consumption. Reweighted annual generation was 3,183.44 kWh and the annual net-grid reduction was 2,854.82 kWh, implying 328.62 kWh of additional household consumption. Its retail-price equivalent was £82.06 per year, or £978 in present value. After applying the net-consumption scaling factor, direct environmental benefits were £1,235, avoided Capacity Market costs were £184, and solar learning-by-doing benefits were £2,428 per induced installation.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=0.96\linewidth]{figures/benefits_per_installation_solar_only.pdf}
-    \caption{Benefits per solar-only installation}
-    \label{fig:benefits_per_installation_solar_only}
-    \noindent\parbox{0.96\linewidth}{\scriptsize \textit{Notes:} Bill savings, the retail-price equivalent of increased household consumption, direct environmental benefits, and avoided Capacity Market costs are 15-year present values discounted at 3.5\%. Bill savings use the IV-anchored solar-only estimate. Increased consumption equals inverse-propensity-weighted solar-only generation minus the estimated reduction in net-grid consumption and is valued at the trial-period retail electricity price. Direct environmental benefits combine climate and local air-quality benefits from the solar-plus-battery calculation, scaled by the absolute solar-only-to-solar-plus-battery annual net-consumption ratio of 0.932. Avoided Capacity Market costs use the corresponding reweighted solar-only peak-demand estimate. Learning-by-doing combines future-consumer price benefits with the environmental benefits of additional solar adoption; these benefits are integrated over the full subsidy path and expressed per induced installation.}
-\end{figure}
-
-At a full subsidy, the average solar-only MVPF was 0.810 without learning by doing and 0.992 with it. At the 20\% policy benchmark, the corresponding values were 1.032 and 1.601. The marginal MVPF of the first subsidy pound was 1.134 without learning by doing and 1.800 with it. Equating the marginal MVPF to one gave a solar-only subsidy rate of 14.5\% without learning by doing and 44.7\% with it.
-
-\begin{table}[!htbp]
-    \centering
-    \caption{Solar-only inputs and full-subsidy MVPF}
-    \label{tab:mvpf_solar_only_components}
-    \input{tables/mvpf_solar_only_full_subsidy_components}
-    \begin{minipage}{0.86\textwidth}
-    \vspace{0.4em}
-    \scriptsize
-    \textit{Notes:} The annual net-consumption and bill effects are the solar-only IV-anchored hybrid estimates. The peak-demand effect is the installed-only, reweighted solar estimate. The full-subsidy MVPF uses the solar-only empirical WTP distribution for adoption, consumer surplus, and programme cost.
-    \end{minipage}
-\end{table}
-
-\begin{table}[!htbp]
-    \centering
-    \caption{Solar-only MVPF and measures of cost-effectiveness for different subsidy levels, with and without equity weights}
-    \label{tab:welfare_subsidy_rates_solar_only}
-    \resizebox{\textwidth}{!}{%
-        \input{tables/welfare_subsidy_rates_solar_only}
-    }
-    \begin{minipage}{\textwidth}
-    \vspace{0.4em}
-    \scriptsize
-    \textit{Notes:} Columns (1)--(4) report conventional unweighted estimates, while columns (5)--(8) apply the Green Book weight of 1.993 to private consumer surplus received by current WHD households. Climate, air-quality, grid-capacity and learning-by-doing benefits, as well as net government costs, remain unweighted. The average MVPF evaluates the complete move from no subsidy to the stated rate; the marginal MVPF evaluates the next subsidy pound at the stated existing rate and is therefore undefined at 100\%. Average estimates use solar-only empirical demand; marginal estimates use the solar-plus-battery local elasticity evaluated at the solar-only household price. Resource cost excludes subsidy and tax transfers, while social cost per tonne credits consumer surplus, air-quality and grid-capacity benefits but excludes carbon benefits because emissions abatement is already the denominator. Social NPV includes consumer surplus, climate, air-quality and grid-capacity benefits, together with solar learning-by-doing benefits where indicated, net of government cost. NPV is reported per eligible household, private payback in years, and monetary values in 2023 pounds using a 15-year horizon and 3.5\% discount rate.
-    \end{minipage}
-\end{table}
-\FloatBarrier
-
-\begin{figure}[p]
-    \centering
-    \begin{subfigure}{0.78\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/mvpf_solar_only_empirical_demand.pdf}
-        \caption{Empirical solar-only demand}
-        \label{fig:mvpf_solar_only_demand}
-    \end{subfigure}
-
-    \begin{subfigure}{0.78\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/mvpf_solar_only_local_elasticity.pdf}
-        \caption{Elasticity used for marginal estimates}
-        \label{fig:mvpf_solar_only_elasticity}
-    \end{subfigure}
-    \caption{Demand inputs for the solar-only MVPF}
-    \label{fig:mvpf_solar_only_demand_inputs}
-    \noindent\parbox{0.94\textwidth}{\scriptsize \textit{Notes:} Panel (a) plots adoption from the completed solar-only WTP distribution. Panel (b) plots the local solar-plus-battery demand elasticity evaluated at solar-only prices, which is used only for derivative-based marginal and learning-by-doing calculations. The dashed vertical line marks the £7,720.67 unsubsidized solar-only price.}
-\end{figure}
-
-\begin{figure}[p]
-    \centering
-    \begin{subfigure}{0.9\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/mvpf_solar_only_average_subsidy_10pp.pdf}
-        \caption{Average MVPF of the complete subsidy}
-        \label{fig:mvpf_solar_only_average_curve}
-    \end{subfigure}
-
-    \begin{subfigure}{0.9\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/mvpf_solar_only_marginal_subsidy_10pp.pdf}
-        \caption{Marginal MVPF of the next subsidy pound}
-        \label{fig:mvpf_solar_only_marginal_curve}
-    \end{subfigure}
-    \caption{Average and marginal solar-only MVPFs across subsidy rates}
-    \label{fig:mvpf_solar_only_curves}
-    \noindent\parbox{0.94\textwidth}{\scriptsize \textit{Notes:} The horizontal line marks an MVPF of one. Vertical lines mark the 20\% policy benchmark and the welfare-maximising subsidy rates with and without learning by doing.}
-\end{figure}
-
-\begin{figure}[p]
-    \centering
-    \includegraphics[width=\textwidth]{figures/mvpf_solar_only_marginal_waterfall_first_pound.pdf}
-    \caption{Solar-only marginal MVPF of the first subsidy pound}
-    \label{fig:mvpf_solar_only_first_pound}
-    \noindent\parbox{0.94\textwidth}{\scriptsize \textit{Notes:} Components are expressed per £1 of mechanical subsidy spending at zero existing subsidy. Direct benefits use solar-only costs and outcomes; derivative-based adoption and learning-by-doing components use the solar-plus-battery elasticity evaluated at the solar-only unsubsidized price.}
-\end{figure}
-
-\begin{figure}[p]
-    \centering
-    \includegraphics[width=\textwidth]{figures/mvpf_solar_only_average_waterfall_20pct.pdf}
-    \caption{Solar-only average MVPF of a 20\% subsidy}
-    \label{fig:mvpf_solar_only_average_waterfall}
-    \noindent\parbox{0.94\textwidth}{\scriptsize \textit{Notes:} Components are expressed per £1 of direct programme spending for the complete move from no subsidy to a 20\% subsidy. Average adoption and consumer surplus use the solar-only empirical WTP distribution.}
-\end{figure}
-
-\begin{figure}[p]
-    \centering
-    \includegraphics[width=0.9\textwidth]{figures/mvpf_solar_only_marginal_elasticity_20pct.pdf}
-    \caption{Solar-only marginal MVPF at a 20\% subsidy by demand elasticity}
-    \label{fig:mvpf_solar_only_elasticity_sensitivity}
-    \noindent\parbox{0.9\textwidth}{\scriptsize \textit{Notes:} The figure varies the absolute demand elasticity while holding the solar-only benefit and cost inputs fixed. The dashed line marks the solar-plus-battery elasticity used in the main solar-only marginal calculation; grey lines show estimates from the solar-demand literature.}
-\end{figure}
 
 % \section{Waitlist design}
 % \label{ssec:waitlist}
