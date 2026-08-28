@@ -789,6 +789,22 @@ We also documented important behavioral responses to installation. Installation 
     \label{tab:attrition_covariates}
 \end{table}
 
+\begin{table}[!h]
+    \centering
+    \captionsetup{width=\textwidth,justification=centering}
+    \caption{Variance decomposition of monthly electricity bills after installation}
+    \vspace{-.3cm}
+    \resizebox{.7\textwidth}{!}{
+    \begin{threeparttable}
+       \input{tables/bill_variance_decomposition}
+        \begin{tablenotes}
+            \item \scriptsize \textit{Note}: This table decomposes the variance of the monthly electricity bill among installed households into the contributions of installed system size interacted with weather, baseline household characteristics, grid supply point region, and the contemporaneous electricity tariff. The sample is the 8,169 post-installation account-months belonging to the 699 encouraged households with a documented installation and a classifiable import tariff, drawn from the 708 compliers described in \Cref{sec:design}; the full model explains 61.9\% of the variance in the monthly bill. Shares are Shapley (LMG) values computed over variable groups, so each group is credited with its marginal contribution to the $R^2$ averaged over all orderings of the groups. This allocates the variance that correlated components share, rather than assigning it to whichever component is entered first. The group shares sum to the model $R^2$ and the remainder is reported as unexplained. Panel count is interacted with irradiance and with temperature rather than entered separately, because the bill saving a system delivers is mechanically the product of its size and the weather it faces; the interactions are not mean-centred, so each product also carries its constituent main effects. Weather is monthly mean irradiance in W/m\textsuperscript{2} and monthly mean temperature together with heating degree days at a 15.5\textsuperscript{\textdegree}C base, constructed from ERA5 at the nearest 0.25\textsuperscript{\textdegree} grid cell to each installation postcode. Grid supply point region is a twelve-category indicator for the household's electricity network region. Tariff type is the modal import product in the account-month, classified as managed control, time-of-use, or non-solar as in \Cref{eq:tariff_mechanism}. Baseline estimated annual consumption, credit score, energy efficiency rating and property value are fixed household characteristics measured before randomisation; missing values are imputed at the sample median, which affects 32\% of account-months for energy efficiency rating and under 3\% for every other characteristic. This decomposition is descriptive accounting rather than a causal decomposition. Tariff type in particular is chosen by the household after installation, so its share reflects the association between tariff choice and bills, not the causal effect of moving a household onto a different tariff.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:bill_variance_decomposition}
+\end{table}
+
 \clearpage
 \begin{table}[!h]
     \centering
