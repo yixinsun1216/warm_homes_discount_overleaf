@@ -1,0 +1,21 @@
+
+\begingroup
+\centering
+\begin{tabular}{lcccc}
+   \tabularnewline \midrule \midrule
+   Dependent Variable       & Monthly imports (kWh) & Monthly net imports (kWh) & Monthly bill (£) & Monthly procurement cost (£)\\
+   Model:                   & (1) & (2) & (3) & (4)\\
+   \midrule
+   \emph{Joint test that pre-installation coefficients are zero: $F$ ($p$-value)}\\
+        Non-solar import path & 2.67 (0.015) & 5.68 (0.000) & 4.10 (0.000) & 5.07 (0.000)\\
+           TOU less non-solar & 0.92 (0.488) & 0.93 (0.485) & 0.43 (0.882) & 0.81 (0.580)\\
+       Managed less non-solar & 0.71 (0.660) & 1.12 (0.349) & 1.19 (0.305) & 0.55 (0.799)\\
+   \midrule
+   Observations             & 9,327 & 9,327 & 9,327 & 9,327\\
+   \midrule \midrule
+   \multicolumn{5}{l}{\emph{Clustered (Household) standard-errors. Household and calendar-month fixed effects.}}\\
+   \multicolumn{5}{l}{\emph{Tariff group is the modal post-installation import product, fixed at the household level.}}\\
+   \multicolumn{5}{l}{\emph{Pre-installation event months -8 to -2 are tested, except the non-solar path where month -8 is also a reference (-7 to -2).}}\\
+\end{tabular}
+\par\endgroup
+

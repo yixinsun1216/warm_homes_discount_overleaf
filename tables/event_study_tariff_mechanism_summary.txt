@@ -1,0 +1,20 @@
+Event-study version of tariff_mechanism_did.tex. Sample: 639 encouraged solar-plus-battery households with a recorded installation, observed import tariffs and bills on both sides of installation, and at least one household-month in event window [-8, 6]; 9327 household-months.
+Households by fixed tariff group: Non-solar import = 452; TOU = 138; Managed control = 49. Tariff group is the modal import product across the household's post-installation months, classified with the same regex rules as the monthly table (Intelligent Flux -> managed control; Flux -> TOU; otherwise non-solar import).
+Why the group is fixed rather than time-varying: under the table's time-varying classification, 0 of 8980 pre-installation household-months are on a Flux tariff. A Flux tariff requires an installed solar system, so the time-varying TOU and managed series have no pre-period and no pre-trend to inspect. The table's tariff interactions are therefore identified entirely within the post-installation period, and the parallel-trends question they raise is whether households that later chose Flux were already on different trends. That is the question this event study answers.
+Specification, one regression per outcome: i(rel_month, ref = c(-8, -1)) + i(rel_month, tou, ref = -1) + i(rel_month, managed, ref = -1) | account_number + month, clustered on household. The non-solar path takes two references because household and calendar-month fixed effects span both the level and the linear trend in event time on an installed-only sample; each differential takes one, because a group indicator is absorbed by the household fixed effects but a group-specific trend is not.
+
+Joint tests that pre-installation coefficients are zero (F, p-value):
+       Non-solar import path          Monthly imports (kWh) F = 2.67, p = 0.015 (6 coefficients)
+       Non-solar import path      Monthly net imports (kWh) F = 5.68, p = 0.000 (6 coefficients)
+       Non-solar import path               Monthly bill (£) F = 4.10, p = 0.000 (6 coefficients)
+       Non-solar import path   Monthly procurement cost (£) F = 5.07, p = 0.000 (6 coefficients)
+          TOU less non-solar          Monthly imports (kWh) F = 0.92, p = 0.488 (7 coefficients)
+          TOU less non-solar      Monthly net imports (kWh) F = 0.93, p = 0.485 (7 coefficients)
+          TOU less non-solar               Monthly bill (£) F = 0.43, p = 0.882 (7 coefficients)
+          TOU less non-solar   Monthly procurement cost (£) F = 0.81, p = 0.580 (7 coefficients)
+      Managed less non-solar          Monthly imports (kWh) F = 0.71, p = 0.660 (7 coefficients)
+      Managed less non-solar      Monthly net imports (kWh) F = 1.12, p = 0.349 (7 coefficients)
+      Managed less non-solar               Monthly bill (£) F = 1.19, p = 0.305 (7 coefficients)
+      Managed less non-solar   Monthly procurement cost (£) F = 0.55, p = 0.799 (7 coefficients)
+
+Current import and export tariff configuration is a post-treatment choice, so every series here is a descriptive pre/post association by realised tariff group, not a causal effect of a tariff. Encouragement does not predict which tariff a household picks, so no instrument identifies group-specific installation effects.
