@@ -17,4 +17,6 @@ Joint tests that pre-installation coefficients are zero (F, p-value):
       Managed less non-solar               Monthly bill (£) F = 1.19, p = 0.305 (7 coefficients)
       Managed less non-solar   Monthly procurement cost (£) F = 0.55, p = 0.799 (7 coefficients)
 
+Month-of-year version (tariff_mechanism_month_of_year_*): same three household-fixed tariff-group series indexed by calendar month instead of month relative to installation, estimated on the full panel (16585 household-months) with i(post_install, as.factor(moy), ref = 0) + i(post_tou, as.factor(moy), ref = 0) + i(post_managed, as.factor(moy), ref = 0) | account_number + month. This matches the specification behind the annual columns of tariff_mechanism_did.tex except that the tariff group is household-fixed rather than time-varying, so it is not a literal seasonal decomposition of those columns. June to August carry the thinnest post-installation coverage because of the cohort rollout exclusions and the June 2026 data cut-off.
+
 Current import and export tariff configuration is a post-treatment choice, so every series here is a descriptive pre/post association by realised tariff group, not a causal effect of a tariff. Encouragement does not predict which tariff a household picks, so no instrument identifies group-specific installation effects.
