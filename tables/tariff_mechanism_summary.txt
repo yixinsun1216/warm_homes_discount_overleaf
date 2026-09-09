@@ -1,5 +1,5 @@
-Sample: 704 encouraged customers with a recorded installation, known hardware, and observed import tariffs and bills in both the pre- and post-installation periods. Non-solar import months are split by whether an export tariff is observed.
-Import kWh: the post-installation association for non-solar import months with no export tariff is -85.742. Additional post-installation associations are TOU = -10.052; Managed control = 37.449.
-Net import kWh: the post-installation association for non-solar import months with no export tariff is -199.884. Additional post-installation associations are TOU = -73.280; Managed control = -87.297.
-Bill: the post-installation association for non-solar import months with no export tariff is -41.545. Additional post-installation associations are TOU = -10.710; Managed control = -33.243.
+Sample: 639 encouraged solar-plus-battery customers with a recorded installation and observed import tariffs and bills in both the pre- and post-installation periods. Solar-only households are excluded because only one is ever observed on a Flux tariff and none on Intelligent Flux. Non-solar import months are split by whether an export tariff is observed.
+Import kWh: the post-installation association for non-solar import months with no export tariff is -88.619. Additional post-installation associations are TOU = -6.665; Managed control = 40.453.
+Net import kWh: the post-installation association for non-solar import months with no export tariff is -201.304. Additional post-installation associations are TOU = -70.186; Managed control = -85.179.
+Bill: the post-installation association for non-solar import months with no export tariff is -42.431. Additional post-installation associations are TOU = -9.616; Managed control = -32.225.
 These are descriptive associations, not causal estimates, because current import/export tariff configuration is a post-treatment choice and therefore combines tariff schedules with selection into switching.
