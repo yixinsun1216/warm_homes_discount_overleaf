@@ -446,7 +446,7 @@ A similar pattern was evident in export tariff choice: across post-installation 
 
 
 \subsection{Mechanism: installation versus tariff choice}
-Installation thus reduced household electricity consumption and bills while also inducing customers to switch tariffs. We next examined how much of the observed reduction was associated with the hardware itself and how much was associated with moving onto tariffs that rewarded intraday load shifting. Because tariff choice was not randomly assigned, this analysis was descriptive.
+Installation thus reduced household electricity consumption and bills while also inducing customers to switch tariffs. We next examined how much of the observed reduction was associated with the hardware itself and how much was associated with moving onto tariffs that rewarded intraday load shifting. 
 
 We restricted the sample to encouraged customers who eventually received an installation, using customers who received an installation but were not on a solar tariff as the baseline group. We further restrict the sample to customers with both solar and a battery, excluding solar-only customers, because a battery is required to sign up to the solar-specific TOU and managed control tariffs. Including solar-only installations would therefore have mixed together the effects of solar-only installation and tariff choice.
 
@@ -465,6 +465,8 @@ We included procurement cost alongside the customer-facing bill because the two 
 We found that most procurement and bill cost reductions were associated with the hardware installation itself, but tariff choice provided meaningful additional bill reductions. \Cref{tab:tariff_mechanism_did} shows that annual procurement cost fell by £329.20 after installation during months on a non-solar import tariff (column 8), equivalent to a 32.4\% decrease relative to the baseline mean. Adopting a TOU tariff was associated with a further £12.46 reduction and managed control with a further £57.59, though neither annual procurement estimate was precisely estimated. The corresponding annual bill effects were larger and better identified: bills fell by £499.45 during months on a non-solar import tariff (column 7), or 43.3\% of the baseline mean, with an additional £67.40 associated with TOU and an additional £337.26 with managed control, the latter equivalent to 29.3\% of the baseline mean. We were unable to capture additional benefits that the retailer could obtain through managed charging, as the batteries were able to participate in ancillary markets and generate revenue for the retailer.
 
 Estimates by half-hour of the day provided further insight into how the tariff incentivised different import and export patterns, and how these translated into bill savings (\Cref{fig:tariff_mechanism_intraday}). Customers on managed control exhibited a more grid-supportive intraday pattern than those on a standard TOU tariff: they avoided the sharp, concentrated overnight import spike visible under TOU pricing and produced substantially larger exports during the evening peak, when grid demand was typically highest. This pattern is consistent with automated battery dispatch spreading charging across lower-demand periods and releasing stored electricity when it was most valuable to the system. Overall, being on a TOU tariff decreased net imports (imports minus exports) during the 16:00–19:00 tariff peak by an additional 0.320 kWh per hour, relative to non-solar tariffs, and being on a managed control tariff decreased peak net imports by an additional 0.861 kWh per hour, relative to non-solar tariffs.
+
+Because tariff choice was not randomly assigned, we treat these analyses as descriptive. Reassuringly, we estimated an event-study specification and find no evidence of differential pre-trends, consistent with the parallel-trends assumption (\Cref{fig:twfe_tariff}). We therefore found no evidence of selection on levels, though there may be selection on unobservables that our TWFE strategy cannot rule out.
 
 Notably, in winter months when solar generation was minimal, exports came almost exclusively from customers on time-of-use or managed tariffs. A flat tariff provided no intraday price spread and thus no incentive to arbitrage the battery, leaving flat-tariff customers with no way to realize savings from flexibility. Because these profiles compared customers who selected different tariffs, however, they remained descriptive and should not be interpreted as the causal effect of managed control. This is shown in the descriptive consumption profiles shown in \Cref{fig:tariff_exports_bymonth}, as there was not sufficient variation to estimates DID estimates for each month of the year by tariff type. 
 
@@ -671,13 +673,14 @@ The actual intervention we studied provided the installation free of charge and 
 
 \Cref{fig:mvpf_marginal_10pp} shows that the marginal MVPF of the next additional £ of subsidy declined as the subsidy became more generous. Without LBD, it fell below one at an 11.4\% subsidy, whereas including LBD shifted this threshold to 55.0\%. \Cref{fig:mvpf_by_subsidy} plots the average MVPFs across subsidy rates.
 
-The closest current national policy benchmark is the zero rate of VAT on installed residential solar panels and electrical storage batteries, equivalent to a 20\% subsidy.\footnote{HMRC applies this relief through 31 March 2027, after which the rate is scheduled to revert to 5\%. See HMRC, \href{https://www.gov.uk/guidance/vat-on-energy-saving-materials-and-heating-equipment-notice-7086}{\emph{Energy-saving materials and heating equipment (VAT Notice 708/6)}}}. At this 20\% benchmark, the average MVPF was 0.979 without LBD and 1.746 with LBD. Incorporating learning-by-doing, the resource, government, and social costs per tonne of CO$_2$e abated were £127, £447, and \(-\)£152 respectively. We use our survey-based WTP estimates to calculate the demand elasticity underlying our MVPF calculations, but note that the resulting MVPF is sensitive to this parameter, as shown in \Cref{fig:mvpf_policy_elasticity}.
+The closest current national policy benchmark is the zero rate of VAT on installed residential solar panels and electrical storage batteries, equivalent to a 20\% subsidy.\footnote{HMRC applies this relief through 31 March 2027, after which the rate is scheduled to revert to 5\%. See HMRC, \href{https://www.gov.uk/guidance/vat-on-energy-saving-materials-and-heating-equipment-notice-7086}{\emph{Energy-saving materials and heating equipment (VAT Notice 708/6)}}}. At this 20\% benchmark, the average MVPF was 0.979 without LBD and 1.746 with LBD. Incorporating learning-by-doing, the resource, government, and social costs per tonne of CO$_2$e abated were £127, £447, and \(-\)£152 respectively. We use our survey-based WTP estimates to calculate the demand elasticity underlying our MVPF calculations, but note that the resulting MVPF is sensitive to this parameter, as shown in \Cref{fig:mvpf_policy_elasticity}. Note that the choice of discount rate matters, particularly for the learning-by-doing benefits. We therefore report the sensitivity of our results to the discount rate in \Cref{tab:welfare_discount_rates}.
 
 We can compare this to other decarbonization efforts, weatherization and heat pump subsidies. In the United States, \citet{hahn_welfare_2026} estimate average resource, government, and social costs of \$194 (£143), \$779 (£573), and \$207 (£152) per tonne across five weatherization programmes, with an average MVPF of 0.978. Our resource and government costs were therefore of a similar order of magnitude, while our social cost was substantially lower and our MVPF was higher.
 
 For heat pump subsidies in the UK, \citet{bernard_decarbonizing_2024} estimate resource, government, and social costs of approximately £86, £487, and £329 per tonne, respectively, with an MVPF of 1.24. Solar-plus-battery installations had a higher resource cost and a similar government cost, but a lower social cost. The MVPF was comparable between the two programs. 
 
 Importantly, these instruments operate through different mechanisms. Weatherization cuts total demand: it shrinks the load needed to keep a building comfortable, fuel-neutral and purely demand-side, which makes it a bill-relief and energy-poverty measure whose carbon benefit is only as good as the fuel it displaces. Heat pumps switch the fuel: they electrify heating and displace on-site combustion, but they add electrical load and their emissions payoff is only as clean as the grid behind them. Solar-plus-storage relocates supply across space and time: it offsets grid imports, shaves the evening peak, and provides outage resilience and bill relief. What the government wants to target is therefore an important consideration when comparing these different programs. 
+
 
 \subsubsection{Equity considerations}
 \label{ssec:equity}
@@ -1092,6 +1095,22 @@ From a policy perspective, solar and battery systems are simultaneously a form o
     \end{minipage}
 \end{table}
 
+
+\begin{table}[!h]
+    \caption{MVPF and cost-effectiveness at a 20\% subsidy under alternative discount rates}
+    \centering
+     \resizebox{\textwidth}{!}{
+    \begin{threeparttable}
+        \input{tables/welfare_discount_rates_combined}
+        \begin{tablenotes}
+            \item  \scriptsize \textit{Notes:} This table holds the subsidy rate at 20\% and varies the social discount rate; all other conventions follow \Cref{tab:welfare_subsidy_rates}. Columns (1)--(4) report unweighted estimates at 2\%, 3\%, 3.5\% and 5\%; columns (5)--(8) repeat those rates applying the Green Book weight of 1.993 to private consumer surplus received by current WHD households. Columns (3) and (7) are the main specification and reproduce columns (2) and (6) of \Cref{tab:welfare_subsidy_rates}. The rate discounts the 15-year stream of direct household, environmental and grid-capacity benefits, the electricity-VAT and climate-fiscal flows in government cost, and the learning-by-doing integrals over future installations. It is not applied to physical abatement: following \citet{hahn_welfare_2026}, lifetime tonnes are cumulative and undiscounted, so every cost-per-tonne denominator is identical across columns. Private payback is also undiscounted and identical across columns. 
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:welfare_discount_rates}
+\end{table}
+
+
 \section{Figures}
 
 \begin{figure}[!h]
@@ -1198,6 +1217,33 @@ From a policy perspective, solar and battery systems are simultaneously a form o
   \end{subfigure}
   \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) plots the distribution of months elapsed between installation and first observed solar-tariff adoption among the 352 installed customers who adopt one on or after installation. Approximately 53\% adopt within the first month and 83\% within two months. Panel (b) plots the fraction of first adoptions occurring in each calendar month for the same sample; the largest monthly counts occur in March 2025 and February 2026.}
 \end{figure}
+
+
+
+\begin{figure}[!h]
+  \centering
+\caption{TWFE event study, installation by tariff type}
+\label{fig:twfe_tariff}
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/event_study_tariff_mechanism_levels_import.pdf}
+    \caption{Import}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/event_study_tariff_mechanism_levels_net.png}
+    \caption{Net}
+  \end{subfigure}
+
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/event_study_tariff_mechanism_levels_bills.pdf}
+    \caption{Bills}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/event_study_tariff_mechanism_levels_total_cost.pdf}
+    \caption{Procurement cost}
+  \end{subfigure}
+  \noindent\parbox{\linewidth}{\footnotesize \textit{Notes:} This figure reports event-study estimates of the association between installation and monthly electricity outcomes for installed solar-plus-battery households, separately by the household's import tariff. It is the dynamic counterpart of the monthly columns of \Cref{tab:tariff_mechanism_did}. Panel (a) shows monthly imported electricity (kWh), panel (b) monthly net grid imports (imports minus exports, kWh), panel (c) monthly electricity bills (£), and panel (d) monthly procurement cost (£), the supplier-side unit-rate plus standing-charge cost of serving the household.}
+\end{figure}
+
 
 
 
