@@ -1,0 +1,32 @@
+
+\begingroup
+\centering
+\begin{tabular}{lcccccccccccc}
+   \tabularnewline \midrule \midrule
+                              & \multicolumn{4}{c}{Main - unweighted} & \multicolumn{4}{c}{Reweighted - gen pop} & \multicolumn{4}{c}{Reweighted - WHD frame} \\
+   \cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13}
+   Dependent Variable         & Import kWh & Net kWh & Bill (£) & Procurement cost (£) & Import kWh & Net kWh & Bill (£) & Procurement cost (£) & Import kWh & Net kWh & Bill (£) & Procurement cost (£) \\
+   Model:                     & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) & (11) & (12) \\
+   \midrule
+   \emph{Variables} \\
+   Received Install           & -1,527.52$^{***}$ & -3,061.93$^{***}$ & -680.96$^{***}$ & -406.17$^{***}$ & -1,704.58$^{***}$ & -3,270.22$^{***}$ & -747.17$^{***}$ & -401.58$^{***}$ & -1,309.00$^{***}$ & -2,831.32$^{***}$ & -618.14$^{***}$ & -384.13$^{***}$ \\
+                              & (391.13) & (396.79) & (93.74) & (102.18) & (499.93) & (505.48) & (120.07) & (130.86) & (367.74) & (374.23) & (87.91) & (90.82) \\
+   \midrule
+   \emph{Fixed-effects} \\
+   Household                  & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+   Calendar month             & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+   \midrule
+   \emph{Weighting} \\
+   Calibration constraints    & \multicolumn{4}{c}{None} & \multicolumn{4}{c}{25 joint cells + 8 EAC bands} & \multicolumn{4}{c}{3 means, 3 variances, 3 covariances} \\
+   Inverse compliance score   & \multicolumn{4}{c}{No} & \multicolumn{4}{c}{No} & \multicolumn{4}{c}{Yes} \\
+   \midrule
+   \emph{Fit statistics} \\
+   Baseline mean              & 4,003.02 & 3,998.19 & 1,091.86 & 946.30 & 3,707.75 & 3,703.85 & 1,026.84 & 885.67 & 3,663.97 & 3,660.16 & 1,017.15 & 879.11 \\
+   Observations               & 768,333 & 768,333 & 768,333 & 768,333 & 753,068 & 753,068 & 753,068 & 753,068 & 753,068 & 753,068 & 753,068 & 753,068 \\
+   Households                 & 38,775 & 38,775 & 38,775 & 38,775 & 37,994 & 37,994 & 37,994 & 37,994 & 37,994 & 37,994 & 37,994 & 37,994 \\
+   Min. monthly 1st-stage Wald & 58.26 & 58.26 & 58.26 & 58.26 & 49.05 & 49.05 & 49.05 & 49.05 & 53.82 & 53.82 & 53.82 & 53.82 \\
+   \midrule \midrule
+   \multicolumn{13}{l}{\emph{Clustered (Household) standard-errors in parentheses}} \\
+   \multicolumn{13}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}} \\
+\end{tabular}
+\par\endgroup
