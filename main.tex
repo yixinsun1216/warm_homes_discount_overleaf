@@ -363,6 +363,8 @@ The reduction in net imports implied an annual emissions saving of 646 kgCO$_2$e
     \label{tab:iv_main}
 \end{table}
 
+\paragraph{First stage and reduced form by installation year:} Because installation year was randomized independently of encouragement, the two cohorts can be reported separately. \Cref{tab:first_stage_cohort} gives the first stage. Encouragement raised the monthly probability of having been installed by 4.8 percentage points in the first-year cohort and 3.7 percentage points in the second-year cohort, and the household-level take-up margin shows the same ordering (4.3 against 3.2 percentage points). Both cohorts have strong first stages, but the second-year cohort is the weaker instrument, which is consistent with its households having been told after screening that they faced a year on the waitlist. \Cref{tab:itt_cohort} reports the corresponding reduced form. The pooled monthly intention-to-treat effect on the bill is £2.78, decomposing into £3.29 for the first-year cohort and £1.14 for the second. Two things drive the gap: the lower compliance just described, and the fact that encouragement exposure for the second-year cohort begins on 1 April 2026, so that cohort contributes only three post-encouragement months to the current data. The pooled estimates in \Cref{tab:iv_main} are therefore weighted towards the first-year cohort, and we will be able to report a better-balanced comparison as the second-year panel lengthens.
+
 \paragraph{Robustness:} We additionally report robustness checks in \Cref{tab:iv_robustness}. Columns (1)--(4) estimated a conventional pooled monthly specification using the administrative billing panel, without equally weighting all months. Annualizing these estimates would yield effects that were somewhat larger in absolute magnitude than those from our main specification but broadly comparable (£736 compared with £681 in \Cref{tab:iv_main}). 
 
 We also consider the generalizability of our estimates. Our experimental sample consists of low-income and vulnerable households whose housing characteristics differ from those of the wider population. For example, mean property value in the WHD sample is £289,867, approximately 18\% lower than the mean of £352,046 among owner-occupied households in England and Wales (Panel A, \Cref{tab:national_reweighting_balance}). We therefore reweight the experimental sample to match the wider owner-occupied population in terms of property value, floor space, and baseline annual electricity consumption.\footnote{We construct entropy weights that match the 25-cell joint distribution formed by property-value and floor-space quintiles in WhenFresh, as well as eight baseline-EAC bands derived from the \href{DESNZ National Energy Efficiency Data-Framework (NEED)}{https://www.gov.uk/government/collections/national-energy-efficiency-data-framework-need} distribution. We then apply these household-level weights to the annual IV specification. The resulting estimates standardize the experimental IV effects to the observable characteristics of owner-occupied households in England and Wales; interpreting them as effects for that population requires sufficient common support and assumes that these characteristics capture the relevant heterogeneity in treatment effects and compliance.} The reweighted estimates are larger than the main estimates (Columns (5)--(8), \Cref{tab:reweighting_robustness}, which repeats the main estimates in Columns (1)--(4) for comparison).
@@ -850,6 +852,38 @@ From a policy perspective, solar and battery systems are simultaneously a form o
     \end{threeparttable}
     }
     \label{tab:national_reweighting_balance}
+\end{table}
+
+\clearpage
+\begin{table}[!h]
+    \centering
+    \captionsetup{width=\textwidth,justification=centering}
+    \caption{First stage, by randomly assigned installation year}
+     \resizebox{.8\textwidth}{!}{
+    \begin{threeparttable}
+       \input{tables/first_stage_cohort}
+        \begin{tablenotes}
+            \item \scriptsize \textit{Note}: This table reports the first stage separately for the two randomly assigned installation-year cohorts. Panel A estimates \Cref{eq:first_stage} on the monthly analysis panel, regressing the post-installation indicator $I_{it}$ on the encouragement indicator $E_{it}$ with household and calendar-month fixed effects; the cohort-specific installation periods are excluded. $E_{it}$ switches on 1 April 2025 for the first-year cohort and 1 April 2026 for the second-year cohort, in each case the month after that cohort's installation window closes. The second-year cohort is therefore observed for only three post-encouragement months in the current data, which ends in June 2026. Panel B reports the household-level take-up margin summarised in \Cref{fig:randomisation_full}, regressing an ever-installed indicator on an ever-encouraged indicator with no fixed effects; the intercept row gives the installation rate among never-encouraged households, which is non-zero because a small number of households obtained an installation outside the encouragement process. The first-stage $F$ is the robust squared $t$-statistic on the excluded instrument. Standard errors are clustered at the household level and reported in parentheses.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:first_stage_cohort}
+\end{table}
+
+\clearpage
+\begin{table}[!h]
+    \centering
+    \captionsetup{width=\textwidth,justification=centering}
+    \caption{Intention-to-treat estimates, by randomly assigned installation year}
+     \resizebox{.9\textwidth}{!}{
+    \begin{threeparttable}
+       \input{tables/itt_cohort}
+        \begin{tablenotes}
+            \item \scriptsize \textit{Note}: This table reports reduced-form intention-to-treat estimates of the effect of encouragement on monthly electricity outcomes, pooled (Panel A) and separately for each randomly assigned installation-year cohort (Panels B and C). Each cell is the coefficient on $E_{it}$ from a regression of the outcome on encouragement with household and calendar-month fixed effects, estimated on the monthly billing panel excluding the cohort-specific installation periods. Procurement cost is the retailer's unit-rate and standing-cost procurement measure. These are monthly effects and are not annualised: the second-year cohort has only three post-encouragement months, so the twelve month-of-year effects used in \Cref{tab:iv_main} are not identified for that cohort. Because the two cohorts differ in both compliance (\Cref{tab:first_stage_cohort}) and length of exposure, the pooled estimate in Panel A is weighted towards the first-year cohort. Baseline means reflect average outcomes among interested-but-ineligible customers. Standard errors are clustered at the household level and reported in parentheses.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:itt_cohort}
 \end{table}
 
 \clearpage
