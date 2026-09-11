@@ -1629,6 +1629,28 @@ We sent the survey via email to 40,000 customers, comprised of customers from ea
 \end{itemize}
 Across all groups, we restricted the sample to customers who had not already installed solar panels or batteries. We excluded customers who had export tariffs, had solar- or battery-specific tariffs or products (e.g., the ``Flux'' tariff for battery owners), or were recorded by our retail partner as having a prior installation. Within each group, we drew a geographically representative sample by allocating target sample sizes proportionally to the distribution of households across local authority districts in Great Britain, based on census data. Customers were then randomly sampled within each district to meet these targets, with adjustments where necessary to account for limited availability in some areas. The final sample was designed to be broadly representative of the geographic distribution of households in Great Britain within each group.
 
+\Cref{tab:survey_wtp_sample} reports response rates and the resulting willingness-to-pay distribution separately for each of the three invitation groups, for the solar-and-battery arm that the welfare analysis uses. Response rates were similar across groups: 12.8\% among the general population, 14.0\% among WHD-eligible customers who were never contacted, and 13.0\% among WHD-eligible customers who were contacted but did not respond. Pooling across all three hardware arms gives 12.7\%, 13.8\% and 12.9\% respectively, and the difference between the general population and the two WHD groups combined is not significant at conventional levels ($p=0.09$). Of the 2,559 respondents who replied to a solar-and-battery invitation, 1,660 reached the combined elicitation and 1,644 had an observed or imputed valuation. The remainder either dropped out before the WTP module or were routed to a single-technology elicitation because they already owned one of the two components.
+
+Mean willingness to pay was higher in the two WHD groups, at \pounds6,487 and \pounds6,899, than among the general population, at \pounds5,633. This gap was mechanical rather than behavioural. Existing adopters entered at the \pounds11,455.44 cost proxy described below, and they made up 29.7\% and 30.2\% of the two WHD groups against 17.4\% of the general population. Among respondents who actually played the BDM game, mean bids were \pounds4,389 among the never-contacted WHD group, \pounds4,928 among the WHD no-response group and \pounds4,403 among the general population, and the difference between the general population and the two WHD groups combined was not statistically significant ($p=0.35$).
+
+We pooled all three groups into a single demand curve and gave every respondent equal weight. We did not reweight toward the WHD-eligible population, for two reasons. Elicited bids did not differ detectably across the groups, so reweighting would change the demand curve little while raising its variance; and the two WHD subsamples are small, at 128 and 106 respondents, so group-specific curves would be estimated imprecisely. The pooled curve therefore describes demand among the retailer's customers as a whole rather than the WHD-eligible population specifically. Readers who prefer the group-specific reading should note the direction of the difference: the pooled mean is below the WHD group means, so the pooled curve understates the consumer surplus accruing to the subsidy's target population.
+
+\begin{table}[!h]
+    \centering
+    \captionsetup{width=.7\textwidth,justification=centering}
+    \caption{Survey response and willingness to pay by invitation group}
+    \resizebox{.85\textwidth}{!}{
+    \begin{threeparttable}
+       \input{tables/survey_wtp_sample_by_type}
+        \begin{tablenotes}
+            \item \footnotesize \textit{Note}: Columns are the three groups in the invitation list; the final column pools them and is the sample used throughout the welfare analysis. Panel A restricts to the solar-and-battery arm. Invitations are the randomised email list, responses are deduplicated survey submissions, and ``Reached the WTP elicitation'' counts respondents routed to the combined solar-and-battery valuation, whether or not they recorded a bid. Panel B covers the 1,644 respondents with an observed or imputed valuation. ``Mean WTP'' includes existing adopters at the \pounds11,455.44 cost proxy, while ``Mean WTP, elicited bids only'' restricts to the 1,328 respondents who played the BDM game. Standard errors are in parentheses. The \pounds10,000 ceiling is the maximum the elicitation slider allowed, so respondents at that value are censored from above.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:survey_wtp_sample}
+\end{table}
+\FloatBarrier
+
 \subsection{WTP elicitation}
 At the start of the survey, participants were informed that completing the WTP section entered them into a £10,000 prize draw. Respondents were routed to a WTP elicitation for three hardware scenarios: (1) solar only, (2) battery only, or (3) solar plus battery. 
 
