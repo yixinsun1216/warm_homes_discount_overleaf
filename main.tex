@@ -124,6 +124,8 @@
 % Auto-generated analysis scalars used throughout the manuscript.
 \input{scalars/annual_iv_effects.tex}
 \input{scalars/rebound_scalars.tex}
+\input{scalars/lcoe_lcos_nrel_scalars.tex}
+\input{scalars/battery_lcos_flux_scalars.tex}
 
 
 \begin{document}
@@ -212,7 +214,7 @@ Fourth, the consumption patterns and grid benefits varied with tariff choice. Wh
 
 Fifth, batteries add significant value in addition to the solar panels. Due to random health and safety reasons (e.g., location of battery would be a fire risk), not all households who wanted solar-plus-battery could have the battery component of the program. They received the solar part of the treatment but not the battery. Using a difference-in-differences estimation strategy, we decomposed the impact of solar panels alone from solar-plus-battery. Solar-plus-battery customers reduced their bills by 13.3\% more per year than solar-only customers. Additionally, intraday analysis shows that households with batteries charge overnight and discharge during the evening peak, reducing peak demand far more than solar-only customers. Batteries thus shift demand away from the hours when electricity is most expensive and grid stress is highest. Batteries contributed to a reduction in peak demand that is equivalent to what solar alone contributed to reducing peak demand. So while solar reduced overall  electricity demand much more than batteries, the reductions in electricity demand at peak hours is roughly 50:50 between solar and battery.   
 
-Sixth, we examine the full welfare consequences of installing solar-plus-battery systems and of subsidies to spur their adoption. We do this in three acts. First, we show that, per household adopting solar-plus-battery (averaged across all tariff types), the bill benefits are £8,117 over a 15-year hardware lifespan, and the wider societal benefits of £5,782. For solar alone, these figures are £6,517 and £4,588, respectively. To place these numbers in context, the upfront cost of the solar-plus-battery technology was £11,303 (solar cost £7,582, battery cost £3,200, and installation labor cost £521). The private and social payback years for the technology are 17 and 11 respectively (averaged across all; tariff types). We find that tariff choice is important, especially for supporting the grid; relative to customers who remained on a flat tariff, adopting a time-of-use tariff increased grid benefits by 31\% and moving to a managed-control tariff increased them by 82\%.    
+Sixth, we examine the full welfare consequences of installing solar-plus-battery systems and of subsidies to spur their adoption. We do this in three acts. First, we show that, per household adopting solar-plus-battery (averaged across all tariff types), the bill benefits are £8,117 over a 15-year hardware lifespan, and the wider societal benefits of £5,782. For solar alone, these figures are £6,517 and £4,588, respectively. To place these numbers in context, the upfront cost of the solar-plus-battery technology was £11,455.44 (solar equipment cost £7,734.77, battery cost £3,200, and installation labour cost £520.67). The private and social payback years for the technology are 17 and 11 respectively (averaged across all tariff types). We find that tariff choice is important, especially for supporting the grid; relative to customers who remained on a flat tariff, adopting a time-of-use tariff increased grid benefits by 31\% and moving to a managed-control tariff increased them by 82\%.
 
 Second, we examine the cost-effectiveness of the technology and of the subsidy to encourage adoption of the technology to reduce carbon dioxide emissions. To do this, we estimate the resource cost, government cost, and social cost per tonne of CO$_2$ saved. For solar-plus-battery, these are £243, £1,078, and £274 per tonne, respectively. For solar alone, the corresponding figures are £159, £1,078, and £201 per tonne. Many of these cost per ton estimates are above the current value of the social cost of carbon. However, these estimates are lower than other technologies to reduce carbon dioxide that focuses on the energy efficiency of the residential building fabric (e.g., weatherization and retrofitting). Moreover, these cost per tonne measures miss the non-CO$_2$ and inframarginal benefits of the policy.
 
@@ -282,7 +284,11 @@ At each stage, participation remained voluntary. Customers could discontinue the
 
 The households received standard battery and solar technology. On average, households installed 9.1 solar panels. With a recorded nameplate rating of 450W per panel, the average installation corresponds to approximately 4.1 kWp of solar capacity. 61\% of households received one 5kWh battery, 30\% of households received wo batteries totalling 10kWh in capacity, and the rest did not receive a battery. Although the program was designed to install both technologies jointly, battery installation was subject to additional technical and regulatory constraints. The two main reasons batteries were not installed in some households were: (i) manufacturer guidelines: for example, the regulations at the time of installations meant batteries could not be placed in direct sunlight, which ruled out installation where only a south-facing wall was available; and (ii) UK electrical safety rules (set by the Department for Energy Security and Net Zero) require batteries to be placed a certain distance from doors, windows, smart meters, and other features such that in some homes, there was no space on the property that met these requirements. Thus, 62 households received solar panels without an accompanying battery. 
 
+<<<<<<< HEAD
 The average installation cost was £11,303, comprising £7,582 for solar installation, £3,200 for the battery, and a £521 installation-labour allowance. 
+=======
+The ten-panel installation cost used in the welfare analysis was £11,455.44, comprising £7,734.77 for the solar equipment, £3,200 for the battery, and a £520.67 installation-labour allowance. On average, households installed 9.1 panels. With a recorded nameplate rating of 450W per panel, the average installation corresponds to approximately 4.1 kWp of solar capacity.
+>>>>>>> 99044a8 (levelized cost of storage)
 
 \subsection{Timeline and data}
 The first set of encouragement emails were sent sequentially to randomly assigned batches, beginning in September 2024 and continuing until the budget was projected to be fully allocated. Households who proceeded through screening and eligibility were then installed on a schedule determined by their randomly assigned year: first-year installations occurred between December 2024 and March 2025, and second-year installations between September 2025 and March 2026.
@@ -1628,6 +1634,73 @@ which gave \csname annual_battery_loss_lower_kwh\endcsname{} kWh under the lower
 
 
 We also estimated value of increased consumption for households who only received a solar installation. We use this estimate for \Cref{fig:benefits_per_installation}, to compare the benefits to solar-plus-battery installations. Since solar-only compliers had smaller systems than solar-plus-battery compliers (a mean of 8.05 versus 9.22 panels), generation was weighted to the solar-plus-battery hardware distribution before use, following the steps from \Cref{sec:did}. Averaging the monthly generation predictions with these weights and summing the twelve calendar-month means gave 3,183.44 kWh per year, against 2,910.89 kWh unweighted and \csname mean_annual_solar_generation_kwh\endcsname{} kWh for the pooled installation sample. Because a solar-only system routes no generation through storage, there were no conversion losses to deduct and the entire gap between generation and the reduction in net imports was additional on-site consumption. We estimated this to be 328.62 kWh, or 10.32\% of predicted solar-only generation. Valued at the trial-period retail import price of 24.97p per kWh, this was worth £82.06 per year, or £978 in present value over 15 years at a 3.5\% discount rate. 
+
+\section{Levelised costs of solar electricity and battery storage}
+\label[appendix]{app:levelised_costs}
+
+\subsection{Solar electricity}
+\label{app:solar_lcoe}
+
+We calculated the levelised cost of electricity (LCOE) from the solar panels by dividing the present value of installation and operating costs by the present value of gross solar generation. Let $C_0$ denote the initial solar installation cost, $M_t$ operating and maintenance cost in year $t$, $G_1$ first-year generation, $d$ annual generation degradation, $r$ the real discount rate, and $T$ the operating life. We calculated
+\begin{equation}
+    \mathrm{LCOE}
+    =
+    \frac{C_0+\sum_{t=1}^{T}M_t(1+r)^{-t}}
+         {\sum_{t=1}^{T}G_1(1-d)^{t-1}(1+r)^{-t}}.
+\end{equation}
+The calculation used the current solar-only installation cost of £\csname solar_lcoe_capex_gbp\endcsname{}, which assigns the common installation-labour allowance to the £7,734.77 solar-equipment component. First-year generation was \csname mean_annual_solar_generation_kwh\endcsname{} kWh, using the estimate described in \Cref{app:solar_generation_rebound}. Following the \href{https://atb.nrel.gov/electricity/2024/residential_pv}{residential-PV assumptions} and \href{https://atb.nrel.gov/electricity/2024b/definitions}{technical-life definition} in the National Renewable Energy Laboratory's 2024 Annual Technology Baseline, we used an operating life of \csname solar_lcoe_lifetime_years\endcsname{} years, annual degradation of \csname solar_lcoe_degradation_pct\endcsname\%, and annual fixed operating and maintenance expenditure equal to \csname solar_lcoe_fom_pct\endcsname\% of initial cost, or £\csname solar_lcoe_annual_fom_gbp\endcsname{} per year. We used the paper's \csname solar_lcoe_discount_pct\endcsname\% real discount rate, placed generation and maintenance at the end of each operating year, and assigned no residual value. Because the NREL fixed operating-cost allowance includes component-failure costs, we did not add a separate inverter replacement. These assumptions gave an LCOE of \textbf{£\csname solar_lcoe_nrel_gbp_per_mwh\endcsname{}/MWh (\$\csname solar_lcoe_nrel_usd_per_mwh\endcsname{}/MWh)}. The dollar value uses \href{https://www.trade-tariff.service.gov.uk/exchange_rates/view/2024-12?type=average}{HMRC's 2024 annual-average exchange rate} of \$\csname solar_lcoe_usd_per_gbp\endcsname{} per £1. This is a cost of gross solar generation; it does not depend on whether the electricity was consumed on site, exported, or stored in the battery, and it excludes the battery's capital and operating costs.
+
+\subsection{Home-battery storage on Octopus Flux}
+\label{app:battery_lcos}
+
+We calculated the levelised cost of storage (LCOS) as the present value of the battery's capital, operating, and charging costs divided by the present value of electricity discharged from the battery. Let $C_B$ denote the incremental battery cost, $M_t$ operating expenditure in year $t$, $Q^{g}_t$ and $Q^{s}_t$ electricity charged from the grid and solar panels, $p^{g}_t$ the off-peak grid-import price, $p^{s}_t$ the opportunity cost of stored solar electricity, $E^{\mathrm{out}}_t$ discharged energy, $R_T$ residual value, $r$ the real discount rate, and $T$ battery life. We calculated
+\begin{equation}
+    \mathrm{LCOS}
+    =
+    \frac{
+        C_B+
+        \sum_{t=1}^{T}
+        \left(M_t+p^{g}_tQ^{g}_t+p^{s}_tQ^{s}_t\right)(1+r)^{-t}
+        -R_T(1+r)^{-T}
+    }{
+        \sum_{t=1}^{T}E^{\mathrm{out}}_t(1+r)^{-t}
+    }.
+    \label{eq:battery_lcos}
+\end{equation}
+
+The calculation used the £\csname battery_lcos_capex_gbp\endcsname{} incremental battery-cost allocation from the welfare analysis, a \csname battery_lcos_lifetime_years\endcsname-year life, a \csname battery_lcos_discount_pct\endcsname\% real discount rate, £\csname battery_lcos_annual_opex_gbp\endcsname{} of annual operating expenditure, and no residual value. Mean usable capacity among the \csname battery_households\endcsname{} installed battery households with recorded models was \csname battery_lcos_mean_capacity_kwh\endcsname{} kWh. We assumed \csname battery_lcos_cycles_per_year\endcsname{} discharged-equivalent full cycles per year, close to the 279 cycles implied by 726 complete account-months of Intelligent Flux telemetry from 78 households with recorded capacity. This gave \csname battery_lcos_annual_discharge_kwh\endcsname{} kWh of annual discharged energy. At the \csname battery_lcos_efficiency_pct\endcsname\% round-trip efficiency used in the rebound calculation, the battery required \csname battery_lcos_annual_input_kwh\endcsname{} kWh of annual charging input.
+
+We assigned \csname battery_lcos_annual_solar_input_kwh\endcsname{} kWh of that input to solar, using the month-specific solar-to-battery routing shares estimated from the telemetry. We assigned the remaining \csname battery_lcos_annual_grid_input_kwh\endcsname{} kWh to overnight grid charging. Solar and grid electricity therefore accounted for \csname battery_lcos_solar_input_pct\endcsname\% and \csname battery_lcos_grid_input_pct\endcsname\% of charging input, respectively. We valued grid charging at the representative Flux overnight import price of \csname battery_lcos_offpeak_import_p_per_kwh\endcsname{}p/kWh. In the main economic measure, stored solar was valued at its foregone daytime export payment of \csname battery_lcos_standard_export_p_per_kwh\endcsname{}p/kWh. We also report a cash-cost case that assigns stored solar a zero charging cost.
+
+\begin{table}[H]
+    \centering
+    \caption{Levelised cost of home-battery storage at 280 annual cycles}
+    \label{tab:battery_lcos_flux}
+    \begin{threeparttable}
+    \begin{tabularx}{0.9\textwidth}{>{\raggedright\arraybackslash}Xr}
+        \toprule
+        LCOS definition & Pence per discharged kWh \\
+        \midrule
+        Capital and £\csname battery_lcos_annual_opex_gbp\endcsname{} annual operating expenditure
+            & \csname battery_lcos_capital_opex_p_per_kwh\endcsname{} \\
+        Full LCOS, stored solar valued at zero
+            & \csname battery_lcos_full_solar_zero_p_per_kwh\endcsname{} \\
+        Full LCOS, stored solar valued at foregone export
+            & \textbf{\csname battery_lcos_full_opportunity_p_per_kwh\endcsname{}} \\
+        Full LCOS with NREL capacity-augmentation allowance
+            & \csname battery_lcos_full_nrel_p_per_kwh\endcsname{} \\
+        \bottomrule
+    \end{tabularx}
+    \begin{tablenotes}[flushleft]
+        \footnotesize
+        \item \textit{Notes:} Costs and discharged energy are discounted over \csname battery_lcos_lifetime_years\endcsname{} years at \csname battery_lcos_discount_pct\endcsname\%. The main full-LCOS measure includes the opportunity cost of solar charging. The NREL sensitivity replaces £\csname battery_lcos_annual_opex_gbp\endcsname{} annual operating expenditure with a £\csname battery_lcos_nrel_augmentation_gbp\endcsname{} annual allowance that includes capacity augmentation.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table}
+
+The main full LCOS was therefore \csname battery_lcos_full_opportunity_p_per_kwh\endcsname{}p per discharged kWh. This was below the representative Flux peak import price of \csname battery_lcos_peak_import_p_per_kwh\endcsname{}p/kWh but above the peak export price of \csname battery_lcos_peak_export_p_per_kwh\endcsname{}p/kWh. The comparison treats every discharged kWh as either an avoided peak import or a peak export; realised value depends on the timing and destination of discharge.
+
+The earlier rebound calculation used lower- and higher-throughput scenarios for the full WHD battery sample. The lower scenario routed only estimated solar-to-battery flows through storage, implying approximately 67 annual cycles. The higher scenario retained that routing rule on flat-tariff days and assumed one full usable-capacity cycle on each Flux day, implying approximately 160 annual cycles when averaged across all battery households. Those scenarios were designed to bracket storage losses across households on different tariffs. They were not low and high cases for managed-tariff households, whose telemetry implied materially greater throughput.
 
 \section{Incentive-compatible willingness-to-pay elicitation}
 \label{app:wtp_survey}
