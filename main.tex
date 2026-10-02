@@ -166,7 +166,7 @@ AEARCTR-0014148.}\vspace{-2ex} }
 \centering
 %\hl{\textbf{DRAFT – CONFIDENTIAL – PLEASE DO NOT CIRCULATE}}
 \begin{abstract}{
-\noindent \small Rooftop solar and home batteries are widely proposed as a way to cut household energy bills and decarbonize the power sector, yet we lack causal evidence on their benefits to households, the grid, and society. We conducted a natural field experiment, randomly contacting low-income households from an eligible pool of 38,821 and offering them solar and battery at no private cost. Using a randomized encouragement design, installations reduced annual imported electricity by 38\% and net grid imports by 77\%, translating into a 62\% reduction in bill spending. Solar-plus-battery installations reshaped intraday consumption profiles to benefit the grid and the environment. Overnight off-peak imports increased, while peak imports fell by 66\%, a pattern that held even in low-solar winter months. The first pound of subsidy had a marginal value of public funds of 2.07. Exploiting variation in battery feasibility, batteries accounted for a further 13\% reduction in households' annual bill. For supporting the grid, solar-plus-battery customers were able to decrease evening peak imports by three times the amount achieved by solar alone.}
+\noindent \small Rooftop solar and home batteries are widely proposed as a way to cut household energy bills and decarbonize the power sector, yet we lack causal evidence on their benefits to households, the grid, and society. We conducted a natural field experiment, randomly contacting low-income households from an eligible pool of 38,821 and offering them solar and battery at no private cost. Within a fixed budget constraint, we randomly installed systems in 708 households. Installations reduced annual imported electricity by 38\% and net grid imports by 77\%, translating into a 62\% reduction in bill spending. Solar-plus-battery installations reshaped intraday consumption profiles to benefit the grid and the environment. Overnight off-peak imports increased, while peak imports fell by 66\%, a pattern that held even in low-solar winter months. The first pound of subsidy had a marginal value of public funds of 2.07. Exploiting variation in battery feasibility, batteries accounted for a further 13\% reduction in households' annual bill. For supporting the grid, solar-plus-battery households were able to decrease evening peak imports by three times the amount achieved by solar alone.}
 \end{abstract}
 
 %\keywords{RCT}
@@ -181,7 +181,7 @@ Energy policy has often been framed around balancing three competing goals: deca
 
 Clean energy sources such as solar panels can, in theory, reconcile these objectives. Rooftop solar has seen especially rapid adoption around the world, driven by dramatic cost declines; panel prices have fallen by over 89\% since 2010 \citep{IRENA2026}. Solar energy advances decarbonization by generating electricity with no direct emissions, and strengthens security by reducing reliance on centralized generation and transmission \citep{siler-evans_regional_2013, kattenberg_impact_2024, borenstein_private_2017, beppler_electricity_2021, aydin_rebound_2023, gillingham_how_2024, bollinger_valuing_2025}. 
 
-Adding batteries further strengthens decarbonization and grid security. Solar alone only produces when the sun shines, not necessarily when households need it most. Batteries address this mismatch. They allow households to store excess daytime generation and use it later, increasing the usefulness and value of solar while also smoothing demand on the grid. Given that battery costs have declined by 97\% since 1991 \citep{ziegler_re-examining_2021}, the private economic case has improved. Despite the potential benefits of batteries and their growing adoption, empirical evidence on these impacts remains limited. Most existing studies rely on structural models and observational data from self-selected early adopters, a group with stronger environmental preferences, higher incomes, and greater technological sophistication than the broader population \citep{kaps_residential_2025, sun_solar_2025, bollinger_valuing_2024}.
+Adding batteries further strengthens decarbonization and grid security. Solar alone only produces when the sun shines, which is not necessarily aligned with households' load profile. Batteries address this mismatch. They allow households to store excess daytime generation and use it later, increasing the usefulness and value of solar while also smoothing demand on the grid. Given that battery costs have declined by 97\% since 1991 \citep{ziegler_re-examining_2021}, the private economic case has improved. Despite the potential benefits of batteries and their growing adoption, empirical evidence on these impacts remains limited. Most existing studies rely on structural models and observational data from self-selected early adopters, a group with stronger environmental preferences, higher incomes, and greater technological sophistication than the broader population \citep{kaps_residential_2025, sun_solar_2025, bollinger_valuing_2024}.
 
 While there is a strong theoretical case for the affordability of solar and battery, the empirical evidence remains complicated and incomplete. Rooftop solar and battery can improve affordability by generating electricity at zero marginal cost and storing it for households to utilize when grid power is most expensive. The value of these bill savings is largest for households spending the greatest share of their income on energy. Adoption, however, runs in the opposite direction; it requires a substantial upfront payment that many low-income households cannot readily finance, and the subsidies that exist (e.g., tax credits or partial rebates) have accrued disproportionately to wealthier owner-occupiers \citep{borenstein_distributional_2016, dauwalter_distributional_2023, dorsey_unequal_2024, sarikaya_distributional_2024}. The zero marginal cost generation is counterbalanced by the requirement for an upfront investment, meaning the overall affordability case depends on cost of capital and counterfactual future energy costs, which may differentially impact people at different income levels.
 
@@ -1765,57 +1765,57 @@ For the marginal MVPF calculations, we estimated a local log--log slope of deman
 \clearpage
 
 
-% \section{Waitlist design}
-% \label{ssec:waitlist}
-% The customer journey is detailed in \Cref{fig:randomisation_full}. All customers who were randomized to receive an invitation were contacted beginning in April 2024. The main encouragement design uses the top branch only: among the 19,411 customers assigned to the first installation year, randomized contact status serves as the instrument for installation.
+\section{Waitlist design}
+\label{ssec:waitlist}
+The customer journey is detailed in \Cref{fig:randomisation_full}. All customers who were randomized to receive an invitation were contacted beginning in April 2024. The main encouragement design uses the top branch only: among the 19,411 customers assigned to the first installation year, randomized contact status serves as the instrument for installation.
 
-% The waitlist design instead compares first-year and second-year assignees among the subset of customers who progressed through screening. We exploit this randomized delay in two ways. The first specification, which we call the \textbf{waitlist-eligible} analysis, uses the full sample of installation-eligible customers: 854 from the first-year group and 863 from the second-year group. Assignment to the first year serves as the instrument for installation, with second-year customers forming the baseline group. Not all first-year customers ultimately received an installation -- due to unforeseen property constraints, non-response, or other logistical factors -- so compliance is imperfect, but substantially higher than in the main encouragement design. We thus run an IV specification analogous to \Cref{eq:second_stage}:
-% \begin{align}
-% \label{eq:red2}
-%       \text{1st stage:}&\quad I_{it} = \pi_0 + \pi_1 \text{Year1}_{it} + \mu_i + \delta_t + \varepsilon_{it} \\
-%         \text{2nd stage:}&\quad Y_{it} = \beta_0 + \beta_1 \widehat{I}_{it} + \gamma_i + \phi_t + \epsilon_{it} \notag
-% \end{align}
-% where Year1$_{it}$ is an indicator variable for whether the customer was assigned to receive the installation in the first year. Because customers randomized into the second installation year began receiving installations in September 2025, the post-treatment period of analysis is restricted to April to September 2025.
+The waitlist design instead compares first-year and second-year assignees among the subset of customers who progressed through screening. We exploit this randomized delay in two ways. The first specification, which we call the \textbf{waitlist-eligible} analysis, uses the full sample of installation-eligible customers: 854 from the first-year group and 863 from the second-year group. Assignment to the first year serves as the instrument for installation, with second-year customers forming the baseline group. Not all first-year customers ultimately received an installation -- due to unforeseen property constraints, non-response, or other logistical factors -- so compliance is imperfect, but substantially higher than in the main encouragement design. We thus run an IV specification analogous to \Cref{eq:second_stage}:
+\begin{align}
+\label{eq:red2}
+      \text{1st stage:}&\quad I_{it} = \pi_0 + \pi_1 \text{Year1}_{it} + \mu_i + \delta_t + \varepsilon_{it} \\
+        \text{2nd stage:}&\quad Y_{it} = \beta_0 + \beta_1 \widehat{I}_{it} + \gamma_i + \phi_t + \epsilon_{it} \notag
+\end{align}
+where Year1$_{it}$ is an indicator variable for whether the customer was assigned to receive the installation in the first year. Because customers randomized into the second installation year began receiving installations in September 2025, the post-treatment period of analysis is restricted to April to September 2025.
 
-% The second specification, which we call the \textbf{waitlist-installed} analysis, follows the empirical strategy from \Cref{eq:red2}, but further restricts the sample to customers who ultimately received an installation in either year. Compliance is mechanical in this sample, and the comparison is between earlier and later recipients. Because this conditions on a post-randomization outcome, the analysis requires that the probability of completing an installation conditional on eligibility does not differ systematically between program years. \textcolor{red}{We pre-specified that we would conduct this analysis only if conversion rates are within 10\% of the first-year baseline; we will be able to verify this condition once second-year installations are complete.}
+The second specification, which we call the \textbf{waitlist-installed} analysis, follows the empirical strategy from \Cref{eq:red2}, but further restricts the sample to customers who ultimately received an installation in either year. Compliance is mechanical in this sample, and the comparison is between earlier and later recipients. Because this conditions on a post-randomization outcome, the analysis requires that the probability of completing an installation conditional on eligibility does not differ systematically between program years. \textcolor{red}{We pre-specified that we would conduct this analysis only if conversion rates are within 10\% of the first-year baseline; we will be able to verify this condition once second-year installations are complete.}
 
-% The installed customers are the same individuals across all three specifications. What differs is the baseline group, and therefore the counterfactual, against which their outcomes are compared. In the main encouragement design, the baseline group is a broad pool of never-contacted customers, most of whom would not have engaged with the program regardless of encouragement. In the waitlist-eligible analysis, the baseline group consists of customers who actively sought out the program and were deemed eligible, but were randomly assigned to wait. In the waitlist-installed analysis, the comparison narrows further to customers who ultimately received the installation, just one year later.
+The installed customers are the same individuals across all three specifications. What differs is the baseline group, and therefore the counterfactual, against which their outcomes are compared. In the main encouragement design, the baseline group is a broad pool of never-contacted customers, most of whom would not have engaged with the program regardless of encouragement. In the waitlist-eligible analysis, the baseline group consists of customers who actively sought out the program and were deemed eligible, but were randomly assigned to wait. In the waitlist-installed analysis, the comparison narrows further to customers who ultimately received the installation, just one year later.
 
-% If the estimated treatment effects are stable across these increasingly sharp comparisons, this would suggest that the choice of counterfactual matters little for the magnitude of the effect, and that there is limited sorting on potential gains between those who take up the program and those who do not. Differences across specifications, by contrast, would point to meaningful heterogeneity between the types of customers captured by each baseline group.
+If the estimated treatment effects are stable across these increasingly sharp comparisons, this would suggest that the choice of counterfactual matters little for the magnitude of the effect, and that there is limited sorting on potential gains between those who take up the program and those who do not. Differences across specifications, by contrast, would point to meaningful heterogeneity between the types of customers captured by each baseline group.
 
-% \textcolor{red}{This section is a mess - come back and explain this graph / explain why red2 is interesting}
+\textcolor{red}{This section is a mess - come back and explain this graph / explain why red2 is interesting}
 
 
-% \subsubsection{Main results: waitlist design}
-% Effects are broadly consistent across the three specifications, as shown in \Cref{tab:iv_compare} and \Cref{fig:iv_compare}. Installation reduces monthly import consumption by 43--67 percent, monthly net imports by 120--143 percent, and monthly bills by 88--108 percent. The point estimates from the main RED are larger in absolute terms than those from the waitlist-eligible and waitlist-installed analyses.
+\subsubsection{Main results: waitlist design}
+Effects are broadly consistent across the three specifications, as shown in \Cref{tab:iv_compare} and \Cref{fig:iv_compare}. Installation reduces monthly import consumption by 43--67 percent, monthly net imports by 120--143 percent, and monthly bills by 88--108 percent. The point estimates from the main RED are larger in absolute terms than those from the waitlist-eligible and waitlist-installed analyses.
 
-% \begin{table}[!h]
-%     \centering
-%     \captionsetup{width=\textwidth,justification=centering}
-%     \caption{IV - ALL REDs}
-%      \resizebox{\textwidth}{!}{
-%     \begin{threeparttable}
-%        \input{tables/iv_compare}
-%         \begin{tablenotes}
-%             \item \textit{Note}: WIP
-%         \end{tablenotes}
-%     \end{threeparttable}
-%     }
-%     \label{tab:iv_compare}
-% \end{table}
+\begin{table}[!h]
+    \centering
+    \captionsetup{width=\textwidth,justification=centering}
+    \caption{IV - ALL REDs}
+     \resizebox{\textwidth}{!}{
+    \begin{threeparttable}
+       \input{tables/iv_compare}
+        \begin{tablenotes}
+            \item \textit{Note}: WIP
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:iv_compare}
+\end{table}
 
-% \begin{figure}[!h]
-%     \centering
-%         \caption{Compare REDs - IV results}
-%     \includegraphics[width=\linewidth]{figures/iv_compare.pdf}
-%     \label{fig:iv_compare}
-% \end{figure}
+\begin{figure}[!h]
+    \centering
+        \caption{Compare REDs - IV results}
+    \includegraphics[width=\linewidth]{figures/iv_compare.pdf}
+    \label{fig:iv_compare}
+\end{figure}
 
-% There could be several explanations for the difference in treatment effect magnitudes. \textcolor{red}{This actually totally contradicts what I wrote about why we're interested in these comparisons at the end of the previous section}. First, the waitlist baseline group is not a pure no-treatment counterfactual. Customers who completed the screening process but were deemed not installation-feasible were directed to alternative forms of support, including recommendations for insulation upgrades, boiler replacements, and energy efficiency advice. To the extent that these referrals reduced consumption among the waitlist baseline group, the waitlist estimates would understate the full effect of installation. This represents a mild violation of the exclusion restriction in the waitlist design, one that does not affect the main encouragement design, where the baseline group had no contact with the program whatsoever.
+There could be several explanations for the difference in treatment effect magnitudes. \textcolor{red}{This actually totally contradicts what I wrote about why we're interested in these comparisons at the end of the previous section}. First, the waitlist baseline group is not a pure no-treatment counterfactual. Customers who completed the screening process but were deemed not installation-feasible were directed to alternative forms of support, including recommendations for insulation upgrades, boiler replacements, and energy efficiency advice. To the extent that these referrals reduced consumption among the waitlist baseline group, the waitlist estimates would understate the full effect of installation. This represents a mild violation of the exclusion restriction in the waitlist design, one that does not affect the main encouragement design, where the baseline group had no contact with the program whatsoever.
 
-% Second, waitlisted customers knew they would eventually receive solar and battery at no cost, and this knowledge may have altered their energy use during the waiting period. If the waitlist baseline group's consumption was already partially shifted by anticipation of future installation, the estimated contrast between first-year and second-year recipients would be compressed relative to the main design.
+Second, waitlisted customers knew they would eventually receive solar and battery at no cost, and this knowledge may have altered their energy use during the waiting period. If the waitlist baseline group's consumption was already partially shifted by anticipation of future installation, the estimated contrast between first-year and second-year recipients would be compressed relative to the main design.
 
-% Third, the waitlist sample is positively selected on baseline consumption. As shown in Figure 1, customers who engaged with the program had higher pre-period usage than the never-contacted baseline group. Because solar panels generate a roughly fixed amount of electricity determined by roof characteristics, the same absolute reduction represents a smaller proportional effect when measured against the higher baseline of the waitlist baseline group than against the lower baseline of the never-contacted group.
+Third, the waitlist sample is positively selected on baseline consumption. As shown in Figure 1, customers who engaged with the program had higher pre-period usage than the never-contacted baseline group. Because solar panels generate a roughly fixed amount of electricity determined by roof characteristics, the same absolute reduction represents a smaller proportional effect when measured against the higher baseline of the waitlist baseline group than against the lower baseline of the never-contacted group.
 
 
 \end{document}
