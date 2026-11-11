@@ -1,0 +1,38 @@
+\begingroup
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+   \toprule
+   & \multicolumn{3}{c}{BJS imputation}
+   & \multicolumn{3}{c}{BJS imputation: NYT only}
+   & \multicolumn{3}{c}{TWFE DiD} \\
+   \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+   Outcome (annual) & \shortstack{Solar\\unweighted}
+   & \shortstack{Solar\\target dose}
+   & \shortstack{Solar+\\Battery}
+   & \shortstack{Solar\\unweighted}
+   & \shortstack{Solar\\target dose}
+   & \shortstack{Solar+\\Battery}
+   & \shortstack{Solar\\unweighted}
+   & \shortstack{Solar\\IPW-weighted}
+   & \shortstack{Solar+\\Battery} \\
+   \midrule
+   Bill (\pounds/year)
+      & -374.84 & -379.30 & -590.00 & -405.31 & -411.92 & -598.37 & -364.61 & -400.38 & -565.72 \\
+      & (27.73) & (27.49) & (20.66) & (39.15) & (38.14) & (24.02) & (34.41) & (49.04) & (19.29) \\
+   Net consumption (kWh/year)
+      & -2,225.90 & -2,289.70 & -2,678.20 & -2,420.44 & -2,477.74 & -2,741.21 & -2,084.77 & -2,240.95 & -2,563.25 \\
+      & (132.97) & (138.31) & (101.45) & (187.82) & (197.90) & (115.14) & (188.64) & (229.91) & (94.35) \\
+   Imported consumption (kWh/year)
+      & -773.00 & -753.00 & -1,189.40 & -855.29 & -832.23 & -1,172.76 & -771.25 & -892.48 & -1,160.97 \\
+      & (92.92) & (95.40) & (83.09) & (119.62) & (124.22) & (95.27) & (120.53) & (165.39) & (75.04) \\
+   Total cost (\pounds/year)
+      & -231.90 & -232.50 & -358.90 & -273.77 & -274.75 & -386.69 & -227.57 & -240.80 & -345.56 \\
+      & (20.49) & (20.72) & (22.79) & (27.93) & (28.19) & (25.07) & (27.57) & (38.74) & (20.86) \\
+   \bottomrule
+\end{tabular}
+}
+\par\endgroup

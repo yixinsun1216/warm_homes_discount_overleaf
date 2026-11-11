@@ -1,0 +1,19 @@
+\begingroup
+\setbox0=\hbox{\small
+
+\begin{tabular}{llllll}
+\toprule
+Specification & Group & Estimate & SE & 95\% CI & Basis\\
+\midrule
+Through origin & Solar only & -42.02 & 2.41 & {}[-46.74, -37.29] & Annual\\
+Through origin & Solar + battery & -62.59 & 2.01 & {}[-66.53, -58.65] & Annual\\
+Through origin & Battery minus solar & -20.57 & 3.43 & {}[-27.30, -13.84] & Annual\\
+\bottomrule
+\end{tabular}
+}
+\ifdim\wd0>\linewidth
+\resizebox{\linewidth}{!}{\box0}
+\else\makebox[\linewidth][c]{\box0}\fi
+\endgroup
+\par\vspace{0.15cm}
+{\scriptsize Units: GBP per panel per year for annual slopes. Annual slopes sum 12 within-calendar-month slopes. System size and battery status are realized characteristics; these are associations across systems. Household-pairs bootstrap SEs differ by more than 15 percent for some entries. See the appendix.}

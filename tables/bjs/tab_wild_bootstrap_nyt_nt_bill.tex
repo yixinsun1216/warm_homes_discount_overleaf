@@ -1,0 +1,23 @@
+\begingroup
+\setbox0=\hbox{\small
+
+\begin{tabular}{lllll}
+\toprule
+Group & Estimand & Analytic SE & Fixed-weight wild SE & Gap (\%)\\
+\midrule
+All & overall\_monthly & 1.50 & 1.53 & 2.4\\
+All & overall\_annual & 18.35 & 18.77 & 2.2\\
+Solar only & type\_annual & 22.21 & 22.44 & 1.0\\
+Solar + battery & type\_annual & 19.27 & 19.79 & 2.6\\
+Solar only & Through origin & 2.41 & 2.44 & 1.2\\
+Solar + battery & Through origin & 2.01 & 2.03 & 0.8\\
+Battery minus solar & Through origin & 3.43 & 3.45 & 0.4\\
+\bottomrule
+\end{tabular}
+}
+\ifdim\wd0>\linewidth
+\resizebox{\linewidth}{!}{\box0}
+\else\makebox[\linewidth][c]{\box0}\fi
+\endgroup
+\par\vspace{0.15cm}
+{\scriptsize 999 household Rademacher draws, with the untreated model refitted and aggregation weights held fixed. This checks conditional inference. It does not replace the pairs-bootstrap comparison.}

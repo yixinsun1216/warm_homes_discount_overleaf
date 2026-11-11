@@ -1,0 +1,15 @@
+\begingroup
+\setbox0=\hbox{\small
+
+\begin{tabular}{l}
+\toprule
+Assessment\\
+\midrule
+Near-lead joint test does not reject at 5\%; sensitivity not triggered.\\
+\bottomrule
+\end{tabular}
+}
+\ifdim\wd0>\linewidth
+\resizebox{\linewidth}{!}{\box0}
+\else\makebox[\linewidth][c]{\box0}\fi
+\endgroup

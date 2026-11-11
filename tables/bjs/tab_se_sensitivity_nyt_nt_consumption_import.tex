@@ -1,0 +1,22 @@
+\begingroup
+\setbox0=\hbox{\small
+
+\begin{tabular}{llll}
+\toprule
+Estimand & Estimate & Cohort x horizon SE & Type-only SE\\
+\midrule
+All Overall annual ATT & -1159.36 & 74.39 & 77.14\\
+Solar only Solar only & -736.31 & 88.00 & 123.47\\
+Solar + battery Solar + battery & -1190.03 & 78.52 & 81.95\\
+Solar only Through origin & -76.63 & 9.76 & 13.47\\
+Solar + battery Through origin & -130.11 & 8.74 & 9.12\\
+Battery minus solar Through origin & -53.48 & 13.40 & 15.81\\
+\bottomrule
+\end{tabular}
+}
+\ifdim\wd0>\linewidth
+\resizebox{\linewidth}{!}{\box0}
+\else\makebox[\linewidth][c]{\box0}\fi
+\endgroup
+\par\vspace{0.15cm}
+{\scriptsize Same point estimates and weights. Only the residual-recentering cells change. Type-only means use the household-clustering adjustment in BJS equation (8).}

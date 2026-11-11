@@ -1,0 +1,291 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usetheme[progressbar=frametitle]{metropolis}
+\metroset{block=fill}
+
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.96]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{threeparttable}
+\usepackage{xcolor}
+
+\definecolor{NavyBlue}{HTML}{262C42}
+\definecolor{AccentBlue}{HTML}{007F88}
+\definecolor{SoftGray}{HTML}{F2F3F5}
+
+\setbeamercolor{normal text}{fg=NavyBlue,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=NavyBlue}
+\setbeamercolor{progress bar}{fg=AccentBlue,bg=SoftGray}
+\setbeamercolor{itemize item}{fg=AccentBlue}
+\setbeamercolor{itemize subitem}{fg=AccentBlue}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frame numbering}[fraction]
+\setbeamertemplate{footline}[frame number]
+
+\newcommand{\exhibit}[1]{%
+  {\scriptsize\bfseries\color{AccentBlue}\MakeUppercase{#1}}\par\vspace{0.15cm}%
+}
+
+\newcommand{\resultnote}[1]{%
+  \vspace{0.1cm}
+  {\fontsize{5.7}{6.5}\selectfont\color{NavyBlue}#1}
+}
+
+\begin{document}
+
+% R saves all tables and figures before compilation. Each frame references a
+% standalone file directly, following slides_survey.tex. Slide prose lives here.
+
+\begin{frame}[plain]
+  \vfill
+  {\LARGE\bfseries Solar-panel count and home batteries\par}
+  \vspace{0.55cm}
+  {\color{AccentBlue}\rule{\linewidth}{0.6pt}}
+  \vspace{0.55cm}
+  {\normalsize Value of battery on top of solar - how to run the DiD?\par}
+  {\normalsize \today\par}
+  \vfill
+\end{frame}
+
+\begin{frame}{Current problems}
+  Current draft
+  \begin{itemize}
+    \item TWFE and its known issues
+    \begin{itemize}
+      \item Could opt for Callaway and Sant'anna and/or Borusyak et al. - need to think about how to implement these when we have multi-level treatment
+    \end{itemize}
+    \item Reweighting is based on panel count, which is obviously a post-treatment variable
+    \begin{itemize}
+      \item But panel count is surely the biggest determinant of effect size. 
+    \end{itemize}
+  \end{itemize}
+
+  New method: Use BJS imputation to estimate counterfactual outcomes for treated households, and specify weighting after estimation
+\end{frame}
+
+\begin{frame}{BJS imputation and annual aggregation}
+  \begin{enumerate}
+    \setlength{\itemsep}{0.15cm}
+    \item \textbf{Estimate untreated outcomes:} $Y_{it}(0)= \alpha_{i,s(t)}+\lambda_t+\varepsilon_{it}$
+    \begin{itemize}
+      \item $\alpha_{i,s(t)}$ are household-by-season fixed effects, where $s(t)$ is recurring DJF/MAM/JJA/SON; $\lambda_t$ are calendar-month fixed effects.
+    \end{itemize}
+    \item \textbf{Construct the counterfactual:} $\hat{Y}_{it}(0)=\hat{\alpha}_{i,s(t)}+\hat{\lambda}_t$
+    \item Aggregate the effects: Average the imputed household-month effects. 
+    \begin{itemize}
+      \item Annual effects constructed by summing the 12 month-of-year effects
+      \item Panel-count estimates constructed by averaging the imputed effects within each panel-count group
+      \item Aggregate panel-count estimates by solar-only versus solar+battery. The solar estimate is reweighted so that its panel-count dsitribution matches the solar-plus-battery distribution
+    \end{itemize}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Main control group: not-yet-treated + never-treated}
+  \begin{itemize}
+    \item Sample: phone-addressable households, regardless of complier status. Missing baseline quintiles exclude one installation household and one never-treated household.
+    \item Installed households contribute control observations before installation.
+    \item Phone-screen-addressable households with no recorded installation contribute never-treated controls throughout observed follow-up.
+    \item The never-treated group remains available after the installation rollout ends, while we continue to observe outcomes. Control support does not run out as the waitlist installs.
+    \item Robustness: repeat the analysis using only not-yet-treated controls. The final slide compares the per-panel bill estimates.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{To figure out}
+  \begin{itemize}
+    \item Would’ve expected that since solar can export, there would still be a gradient in slopes for bill effects. 
+    \begin{itemize}
+      \item Similarly net import gradient should be same for solar vs solar and battery.
+      \item Explanation could be that there's rebound
+    \end{itemize}
+    \item Main graph should probably be ATT by month of year? Or the existing graph that's by panel size
+  \end{itemize}
+\end{frame}
+
+\section{Descriptive stats}
+\begin{frame}{Installed panel groups by hardware}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_hist_panels.pdf}
+\end{frame}
+
+\begin{frame}{Untreated support: All four outcomes}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_support_untreated_nyt_nt_bill.pdf}
+\end{frame}
+
+
+\begin{frame}{Imputable treated support by panel group: All four outcomes}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_support_panel_groups_nyt_nt_bill.pdf}
+\end{frame}
+
+\section{BJS results}
+
+\begin{frame}{Imputed effects by panel group: Electricity bills}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_panels_nyt_nt_bill.pdf}
+\end{frame}
+
+\begin{frame}{Imputed effects by calendar month: Electricity bills}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_moy_nyt_nt_bill.pdf}
+\end{frame}
+
+\begin{frame}{Pre- and post-installation effects by panel group: Electricity bills}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_event_study_panel_groups_nyt_nt_bill.pdf}
+\end{frame}
+
+\begin{frame}{Assumption checks: Electricity bills}
+  \centering
+  \begin{minipage}{0.99\linewidth}
+    \centering
+    \input{tables/bjs_tab_pretrend_tests_nyt_nt_bill.tex}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{Annual ATT by panel group: Electricity bills}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_att_by_panels_nyt_nt_bill.pdf}
+\end{frame}
+
+\begin{frame}{Imputed effects by panel group: Net electricity consumption}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_panels_nyt_nt_consumption_net.pdf}
+\end{frame}
+
+\begin{frame}{Imputed effects by calendar month: Net electricity consumption}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_moy_nyt_nt_consumption_net.pdf}
+\end{frame}
+
+\begin{frame}{Pre- and post-installation effects by panel group: Net electricity consumption}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_event_study_panel_groups_nyt_nt_consumption_net.pdf}
+\end{frame}
+
+\begin{frame}{Annual ATT by panel group: Net electricity consumption}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_att_by_panels_nyt_nt_consumption_net.pdf}
+\end{frame}
+
+\begin{frame}{Imputed effects by panel group: Electricity imports}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_panels_nyt_nt_consumption_import.pdf}
+\end{frame}
+
+\begin{frame}{Imputed effects by calendar month: Electricity imports}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_moy_nyt_nt_consumption_import.pdf}
+\end{frame}
+
+\begin{frame}{Pre- and post-installation effects by panel group: Electricity imports}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_event_study_panel_groups_nyt_nt_consumption_import.pdf}
+\end{frame}
+
+\begin{frame}{Annual ATT by panel group: Electricity imports}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_att_by_panels_nyt_nt_consumption_import.pdf}
+\end{frame}
+
+\begin{frame}{Imputed effects by panel group: Retailer procurement cost}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_panels_nyt_nt_total_cost.pdf}
+\end{frame}
+
+\begin{frame}{Imputed effects by calendar month: Retailer procurement cost}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_moy_nyt_nt_total_cost.pdf}
+\end{frame}
+
+\begin{frame}{Pre- and post-installation effects by panel group: Retailer procurement cost}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_event_study_panel_groups_nyt_nt_total_cost.pdf}
+\end{frame}
+
+\begin{frame}{Annual ATT by panel group: Retailer procurement cost}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_att_by_panels_nyt_nt_total_cost.pdf}
+\end{frame}
+
+\begin{frame}{Annual BJS ATT by installed-panel group}
+  \centering
+  \begin{minipage}{0.99\linewidth}
+    \centering
+    \input{tables/bjs_tab_annual_att_by_group_nyt_nt.tex}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{Aggregate annual estimates: BJS and TWFE}
+  \centering
+  \begin{minipage}{0.99\linewidth}
+    \centering
+    \input{tables/bjs_twfe_aggregate_estimates.tex}
+  \end{minipage}
+  \resultnote{Annual estimates sum twelve month-of-year treatment effects; standard errors use their full covariance matrix. BJS target-dose columns reweight Solar panel-count groups to the Solar+Battery distribution. TWFE uses the full BJS sample: 845 installations and 916 never-treated controls.}
+\end{frame}
+
+\appendix
+
+\section{Sensitivity analyses}
+
+\begin{frame}{Residual-cell sensitivity: Electricity bills}
+  \centering
+  \begin{minipage}{0.96\linewidth}
+    \centering
+    \input{tables/bjs_tab_se_sensitivity_nyt_nt_bill.tex}
+  \end{minipage}
+\end{frame}
+
+
+\begin{frame}{Residual-cell sensitivity: Net electricity consumption}
+  \centering
+  \begin{minipage}{0.96\linewidth}
+    \centering
+    \input{tables/bjs_tab_se_sensitivity_nyt_nt_consumption_net.tex}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{Residual-cell sensitivity: Electricity imports}
+  \centering
+  \begin{minipage}{0.96\linewidth}
+    \centering
+    \input{tables/bjs_tab_se_sensitivity_nyt_nt_consumption_import.tex}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{Residual-cell sensitivity: Retailer procurement cost}
+  \centering
+  \begin{minipage}{0.96\linewidth}
+    \centering
+    \input{tables/bjs_tab_se_sensitivity_nyt_nt_total_cost.tex}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{Household bootstrap: Electricity bills}
+  \centering
+  \begin{minipage}{0.96\linewidth}
+    \centering
+    \input{tables/bjs_tab_bootstrap_nyt_nt_bill.tex}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{Fixed-weight wild bootstrap: Electricity bills}
+  \centering
+  \begin{minipage}{0.96\linewidth}
+    \centering
+    \input{tables/bjs_tab_wild_bootstrap_nyt_nt_bill.tex}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{Per-panel bill effects: control-group robustness}
+  \centering
+  \begin{minipage}{0.96\linewidth}
+    \centering
+    \input{tables/bjs_tab_control_robustness_comparison_bill.tex}
+  \end{minipage}
+\end{frame}
+
+\end{document}

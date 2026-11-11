@@ -1,0 +1,19 @@
+\begingroup
+\setbox0=\hbox{\small
+
+\begin{tabular}{lll}
+\toprule
+Group & Main: NYT + NT & Robustness: NYT only\\
+\midrule
+Solar only & -42.02 [-46.74, -37.29] & -48.49 [-54.96, -42.03]\\
+Solar + battery & -62.59 [-66.53, -58.65] & -63.77 [-68.27, -59.27]\\
+Battery minus solar & -20.57 [-27.30, -13.84] & -15.28 [-23.29, -7.27]\\
+\bottomrule
+\end{tabular}
+}
+\ifdim\wd0>\linewidth
+\resizebox{\linewidth}{!}{\box0}
+\else\makebox[\linewidth][c]{\box0}\fi
+\endgroup
+\par\vspace{0.15cm}
+{\scriptsize Through-origin slopes in pounds per panel per year. Brackets show household-clustered 95\% confidence intervals. NYT = not-yet-treated. NT = never-treated. Imputable treated rows: 7708 with NYT + NT and 6011 with NYT only. NYT-only excludes later months without untreated controls, so supported follow-up also differs. The battery-minus-solar row compares slopes across installed system types.}

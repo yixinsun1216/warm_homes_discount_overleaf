@@ -1,0 +1,19 @@
+\begingroup
+\setbox0=\hbox{\small
+
+\begin{tabular}{rrrl}
+\toprule
+Lead & Estimate & SE & p-value\\
+\midrule
+-1 & -0.568 & 1.484 & 0.702\\
+-2 & -1.057 & 1.236 & 0.392\\
+-3 & -0.398 & 1.121 & 0.722\\
+\bottomrule
+\end{tabular}
+}
+\ifdim\wd0>\linewidth
+\resizebox{\linewidth}{!}{\box0}
+\else\makebox[\linewidth][c]{\box0}\fi
+\endgroup
+\par\vspace{0.15cm}
+{\scriptsize Joint test of all three leads: p = 0.510. Monthly units: GBP.}

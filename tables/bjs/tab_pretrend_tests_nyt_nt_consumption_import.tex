@@ -1,0 +1,21 @@
+\begingroup
+\setbox0=\hbox{\small
+
+\begin{tabular}{lll}
+\toprule
+Test & p-value & Assessment\\
+\midrule
+Pooled leads jointly zero & 0.517 & Do not reject\\
+Solar-only leads jointly zero & 0.558 & Do not reject\\
+Battery leads jointly zero & 0.680 & Do not reject\\
+Lead paths equal across hardware & 0.838 & Do not reject\\
+Lead-window panel slope zero & 0.254 & Do not reject\\
+Panel slopes jointly zero by hardware & 0.136 & Do not reject\\
+Leads -1, -2, -3 jointly zero & 0.350 & Do not reject\\
+\bottomrule
+\end{tabular}
+}
+\ifdim\wd0>\linewidth
+\resizebox{\linewidth}{!}{\box0}
+\else\makebox[\linewidth][c]{\box0}\fi
+\endgroup

@@ -1,0 +1,19 @@
+\begingroup
+\setbox0=\hbox{\small
+
+\begin{tabular}{llllll}
+\toprule
+Specification & Group & Estimate & SE & 95\% CI & Basis\\
+\midrule
+Through origin & Solar only & -250.26 & 14.31 & {}[-278.31, -222.22] & Annual\\
+Through origin & Solar + battery & -294.20 & 10.48 & {}[-314.75, -273.66] & Annual\\
+Through origin & Battery minus solar & -43.94 & 18.44 & {}[-80.08, -7.80] & Annual\\
+\bottomrule
+\end{tabular}
+}
+\ifdim\wd0>\linewidth
+\resizebox{\linewidth}{!}{\box0}
+\else\makebox[\linewidth][c]{\box0}\fi
+\endgroup
+\par\vspace{0.15cm}
+{\scriptsize Units: kWh per panel per year for annual slopes. Annual slopes sum 12 within-calendar-month slopes. System size and battery status are realized characteristics; these are associations across systems.}

@@ -1,0 +1,25 @@
+\begingroup
+\setbox0=\hbox{\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3pt}
+
+\begin{tabular}{@{}p{0.27\linewidth}p{0.46\linewidth}p{0.075\linewidth}p{0.145\linewidth}@{}}
+\toprule
+Test & What it asks & p-value & Assessment\\
+\midrule
+Pooled leads jointly zero & Combining hardware groups, are all six monthly deviations zero? & 0.793 & Do not reject\\
+Solar-only leads jointly zero & Are all six solar-only monthly deviations zero? & 0.904 & Do not reject\\
+Battery leads jointly zero & Are all six solar+battery monthly deviations zero? & 0.805 & Do not reject\\
+Lead paths equal across hardware & Are the two hardware groups' deviations equal at every lead? & 0.862 & Do not reject\\
+Lead-window panel slope zero & Is the common panel-count gradient zero over months -6 to -1? & <0.001 & Reject at 5\%\\
+Panel slopes jointly zero by hardware & Are both hardware-specific panel-count gradients zero? & <0.001 & Reject at 5\%\\
+Leads -1, -2, -3 jointly zero & Are the three nearest monthly deviations zero in the six-lead model? & 0.588 & Do not reject\\
+\bottomrule
+\end{tabular}
+}
+\ifdim\wd0>\linewidth
+\resizebox{\linewidth}{!}{\box0}
+\else\makebox[\linewidth][c]{\box0}\fi
+\endgroup
+\par\vspace{0.15cm}
+{\scriptsize Zero means no adjusted deviation from periods earlier than six months before installation. Battery means solar+battery. Panel-count tests use continuous counts, not the panel-group paths. Nonrejection does not establish parallel trends.}

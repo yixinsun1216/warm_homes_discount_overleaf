@@ -1,0 +1,29 @@
+\begingroup
+\setbox0=\hbox{\small
+\renewcommand{\arraystretch}{0.9}
+
+\begin{tabular}{rrrrr}
+\toprule
+Month & Solar obs. & Battery obs. & Solar HH & Battery HH\\
+\midrule
+1 & 63 & 662 & 57 & 530\\
+2 & 76 & 798 & 67 & 597\\
+3 & 65 & 786 & 55 & 579\\
+4 & 52 & 674 & 45 & 525\\
+5 & 47 & 628 & 40 & 479\\
+6 & 42 & 583 & 33 & 434\\
+7 & 40 & 535 & 30 & 416\\
+8 & 25 & 401 & 22 & 367\\
+9 & 29 & 398 & 27 & 395\\
+10 & 35 & 442 & 33 & 439\\
+11 & 53 & 563 & 51 & 555\\
+12 & 59 & 652 & 54 & 579\\
+\bottomrule
+\end{tabular}
+}
+\ifdim\wd0>\linewidth
+\resizebox{\linewidth}{!}{\box0}
+\else\makebox[\linewidth][c]{\box0}\fi
+\endgroup
+\par\vspace{0.15cm}
+{\scriptsize Treated rows with prediction support: 7708 of 7708 (all four outcomes). HH = distinct households. Prediction requires household pre-period data and untreated controls in the same calendar month. Controls affect usable counts, not the treated roster.}

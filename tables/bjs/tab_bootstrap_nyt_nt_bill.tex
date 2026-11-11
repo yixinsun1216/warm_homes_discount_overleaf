@@ -1,0 +1,23 @@
+\begingroup
+\setbox0=\hbox{\small
+
+\begin{tabular}{llllll}
+\toprule
+Group & Estimand & Analytic SE & Pairs bootstrap SE & Gap (\%) & Within 15\%\\
+\midrule
+All & overall\_monthly & 1.50 & 1.52 & 1.5 & Yes\\
+All & overall\_annual & 18.35 & 18.61 & 1.4 & Yes\\
+Solar only & type\_annual & 22.21 & 29.90 & 25.7 & No\\
+Solar + battery & type\_annual & 19.27 & 19.53 & 1.3 & Yes\\
+Solar only & Through origin & 2.41 & 4.16 & 42.0 & No\\
+Solar + battery & Through origin & 2.01 & 1.94 & 3.8 & Yes\\
+Battery minus solar & Through origin & 3.43 & 4.42 & 22.3 & No\\
+\bottomrule
+\end{tabular}
+}
+\ifdim\wd0>\linewidth
+\resizebox{\linewidth}{!}{\box0}
+\else\makebox[\linewidth][c]{\box0}\fi
+\endgroup
+\par\vspace{0.15cm}
+{\scriptsize 200 household-pairs replications, stratified by hardware/never-treated status. The bootstrap refits the untreated model and recomputes aggregation weights.}
