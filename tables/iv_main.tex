@@ -1,24 +1,27 @@
-
 \begingroup
 \centering
-\begin{tabular}{lcccc}
+\begin{tabular}{lcccccccc}
    \tabularnewline \midrule \midrule
-   Dependent Variable         & Import kWh & Net kWh & Bill (£) & Procurement cost (£) \\
-   Model:                     & (1) & (2) & (3) & (4) \\
+    & \multicolumn{4}{c}{Adjusted IV} & \multicolumn{4}{c}{Unadjusted IV} \\
+   \cmidrule(lr){2-5} \cmidrule(lr){6-9}
+   Dependent Variable & Import kWh & Net kWh & Bill (£) & Procurement cost (£) & Import kWh & Net kWh & Bill (£) & Procurement cost (£) \\
+   Model: & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
    \midrule
    \emph{Variables} \\
-   Received Install           & -1,527.52$^{***}$ & -3,061.93$^{***}$ & -680.96$^{***}$ & -406.17$^{***}$ \\
-                              & (391.13) & (396.79) & (93.74) & (102.18) \\
-                              & [0.001] & [0.001] & [0.001] & [0.001] \\
+   Received Install & -1,208.83$^{*}$ & -2,781.74$^{***}$ & -610.07$^{***}$ & -298.87$^{*}$ & -1,527.52$^{***}$ & -3,061.93$^{***}$ & -680.96$^{***}$ & -406.17$^{***}$ \\
+    & (656.75) & (660.81) & (157.07) & (172.16) & (391.13) & (396.79) & (93.74) & (102.18) \\
+    &  &  &  &  & [0.001] & [0.001] & [0.001] & [0.001] \\
    \midrule
    \emph{Fixed-effects} \\
-   Household                  & Yes & Yes & Yes & Yes \\
-   Calendar month             & Yes & Yes & Yes & Yes \\
+   Household & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+   Calendar month & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
    \midrule
    \emph{Fit statistics} \\
-   Baseline mean              & 4,003.02 & 3,998.19 & 1,091.86 & 946.30 \\
-   Observations               & 768,333 & 768,333 & 768,333 & 768,333 \\
-   Min. monthly 1st-stage Wald & 58.26 & 58.26 & 58.26 & 58.26 \\
+   $\hat\gamma$ (monthly) & -1.49 & -1.49 & -0.27 & -0.30 & -- & -- & -- & -- \\
+    & (1.42) & (1.42) & (0.34) & (0.33) &  &  &  &  \\
+   Baseline mean & 4,287.08 & 4,286.98 & 1,173.72 & 1,013.51 & 4,003.02 & 3,998.19 & 1,091.86 & 946.30 \\
+   Observations & 759,653 & 759,653 & 759,653 & 759,653 & 768,333 & 768,333 & 768,333 & 768,333 \\
+   Min. monthly 1st-stage Wald & 16.68 & 16.68 & 16.68 & 16.68 & 58.26 & 58.26 & 58.26 & 58.26 \\
    \midrule \midrule
 \end{tabular}
 \par\endgroup
