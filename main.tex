@@ -257,7 +257,7 @@ That attrition is balanced across encouragement arms but differs by realized tre
 \noindent \textbf{Exclusion restriction:} Using encouragement as an instrument requires that being contacted affects electricity outcomes only through installation of solar and battery. The customer journey gives two plausible routes by which this assumption could fail. First, every encouraged household received communications that encouraged them to think about their energy use, whether or not they went on to install; households that did not want an installation, or could not obtain one, were nonetheless prompted to reconsider their consumption. Second, households that expressed interest but exited the process because their property was deemed infeasible were emailed about alternative forms of support, including insulation upgrades, boiler replacements, and energy-efficiency advice. Either route could change consumption among encouraged households that never received an installation, and would bias the IV estimate if left unaddressed. We test for and quantify this effect in \Cref{sec:exclusion_restriction}. 
 
 \section{Results}
-This section presents our main empirical findings. We begin by describing the instrumental variables specification used to estimate the causal effect of installation on household electricity outcomes. We then report aggregate treatment effects on electricity consumption and bills, followed by an analysis of how these effects vary across seasons. Next, we examine how installation reshaped intraday consumption profiles using half-hourly smart meter data. We conclude by documenting tariff switching behavior among installed customers.
+This section presents our main empirical findings. We begin by describing the instrumental variables specification used to estimate the causal effect of installation on monthly household electricity outcomes. We then report aggregated annual treatment effects on electricity consumption and bills, followed by an analysis of how these effects vary across seasons. Next, we examine how installation reshaped intraday consumption profiles using half-hourly smart meter data. We conclude by documenting tariff switching behavior among installed customers.
 
 \subsection{Empirical specification}
 To estimate the causal effect of installation on electricity consumption, we used an instrumental-variables approach that exploited randomized encouragement as an instrument for treatment take-up. Let $I_{it}$ denote an indicator for whether household $i$ had received the installation by time $t$, and let $E_{it}$ denote an indicator for whether the household had been encouraged to fill out a survey to start the ``customer journey" to obtain a free installation. $E_{it}$ is a time-varying indicator equal to one for ever-encouraged households in every month from the start of their cohort's installation exposure window -- 1 April 2025 for the first-year cohort and 1 April 2026 for the second -- and zero otherwise, so it is not absorbed by the household fixed effects.
@@ -395,6 +395,9 @@ the average of 9.12 panels per installing household mechanically recovers the bi
     }
     \label{tab:exclusion_design_comparison}
 \end{table}
+
+\subsection{Exclusion restriction violation}
+\label{sec:exclusion_restriction}
 
 \newpage
 \bibliographystyle{agsm}
