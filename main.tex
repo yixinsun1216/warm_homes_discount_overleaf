@@ -272,7 +272,7 @@ Because solar generation is strongly seasonal, we let the installation effect va
 where $\mu_i$ is household fixed effects and $\delta_t$ is calendar-month fixed effects. Because the month-of-year indicators are mutually exclusive, each interacted installation regressor is predicted essentially by its own-month instrument $E_{it}D_{it}^{m}$, so \Cref{eq:first_stage} is equivalent to twelve month-specific first stages that share the household and calendar-month fixed effects; we accordingly report first-stage strength month by month, summarizing it in \Cref{tab:iv_main} by the minimum of the twelve month-of-year Wald statistics. The second stage is
 \begin{align}
 \label{eq:second_stage}
-    Y_{it} \;=\; \sum_{m=1}^{12}\beta_{m}\,\widehat{I_{it}D_{it}^{m}} \;+\; \gamma_i \;+\; \phi_t \;+\; \epsilon_{it},
+    Y_{it} \;=\; \sum_{m=1}^{12}\beta_{m}\,\widehat{I_{it}D_{it}^{m}} \;+\; \pi_i \;+\; \phi_t \;+\; \epsilon_{it},
 \end{align}
 where $Y_{it}$ is the outcome of interest and $\widehat{I_{it}D_{it}^{m}}$ is the predicted value of the $m$-th interacted installation regressor. Each coefficient $\beta_m$ is the local average treatment effect of installation in month-of-year $m$. The annual effect reported in \Cref{tab:iv_main} is the sum of these twelve jointly estimated coefficients, $\beta^{\mathrm{ann}}=\sum_{m=1}^{12}\beta_m$, which assigns equal weight to each calendar month; its standard error is formed from the full household-clustered covariance matrix of the twelve estimates, $\widehat{\operatorname{Var}}(\hat\beta^{\mathrm{ann}})=\boldsymbol{\iota}'\widehat{\mathbf{V}}\boldsymbol{\iota}$ where $\boldsymbol{\iota}$ is a $12\times 1$ vector of ones.
 
@@ -302,7 +302,7 @@ Among never-installed households, encouragement is associated with a £0.27 (0.3
 where $\pi$ is the monthly first-stage coefficient. Annualized, this implies a bias of roughly £72. Left unaddressed, a direct effect of this size would lead the IV estimate to meaningfully overstate bill savings from installation.
 
 \subsection{Accounting for possible exclusion restriction violation}
-
+\label{ssec:exclusion_fix}
 To allow for exclusion restriction violations, we augment the second stage with a direct effect of encouragement,
 \begin{equation}
 \label{eq:direct_effect}
@@ -323,21 +323,24 @@ to gauge the size of the potential bias. Among households that never received an
 Uncertainty in $\hat\gamma$ propagates to the adjusted estimate. We use the local-to-zero approximation of \citet{conley_plausibly_2012}, under which
 \begin{equation}
 \label{eq:ltz}
-    \hat\beta^{\mathrm{ann}}(\hat\gamma) \;\overset{a}{\sim}\; \mathcal{N}\!\Big(\beta^{\mathrm{ann}},\; \widehat{V}_{\mathrm{IV}} + A^{2}\,\widehat{\operatorname{Var}}(\hat\gamma)\Big),
-    \qquad A=\frac{\partial\hat\beta^{\mathrm{ann}}}{\partial\gamma},
+    \hat\beta^{\mathrm{ann}}(\hat\gamma) \;\overset{a}{\sim}\;
+    \mathcal{N}\!\left(\beta^{\mathrm{ann}},\;
+    \widehat{V}_{\mathrm{IV}} +
+    \left(\frac{\partial\hat\beta^{\mathrm{ann}}}{\partial\gamma}\right)^{\!2}
+    \widehat{\operatorname{Var}}(\hat\gamma)\right).
 \end{equation}
-where $\widehat{V}_{\mathrm{IV}}$ is the household-clustered variance of the annual effect estimated on $Y^{*}_{it}$. Because two-stage least squares is linear in the outcome, $\hat\beta^{\mathrm{ann}}(\gamma)=\hat\beta^{\mathrm{ann}}_{Y}-\gamma\,\hat\beta^{\mathrm{ann}}_{E}$, where $\hat\beta^{\mathrm{ann}}_{E}$ is the same IV specification estimated with $E_{it}$ itself as the outcome, so $A=-\hat\beta^{\mathrm{ann}}_{E}$ is computed exactly rather than approximated. 
+where $\widehat{V}_{\mathrm{IV}}$ is the household-clustered variance of the annual effect estimated on $Y^{*}_{it}$, treating $\gamma$ as known. The second captures the additional uncertainty from estimating $\gamma$: the sampling variance of $\hat\gamma$, $\widehat{\operatorname{Var}}(\hat\gamma)$, scaled by the squared sensitivity
+of the adjusted estimate to $\gamma$. 
 
 \paragraph{Alternative estimators.} We complement the adjusted IV with two estimators that address the exclusion restriction in different ways.
 
-First, we restrict the sample to encouraged households and exploit the randomized installation year as the instrument, estimating \Cref{eq:second_stage} within this sample. Because every household in the sample was encouraged, any direct effect of encouragement
-that is common to both cohorts is differenced out. This does not remove direct effects that differ by cohort. As discussed in \Cref{ssec:iv_validity}, first-year households screened out of the program could be referred to insulation and heating upgrades that were no longer
-available to second-year households, so any residual direct effect is likely larger in the first-year cohort. If so, this estimator would overstate savings from installation, though by less than the unadjusted IV.
+First, we restrict the sample to interested households, those who completed the screening
+form, and use the randomized installation year as the instrument, estimating
+\Cref{eq:second_stage} within this sample.  Every household in the sample was contacted and screened, so any direct effect of encouragement
+common to both cohorts is differenced out. However, this estimator does not remove direct effects that differ by cohort, for example if follow-up support or communication after screening differed between first- and second-year households. Any such differences, however, would be scaled up by a much smaller factor than in the unadjusted IV, because take-up among
+interested households is far higher than in the full sample.
 
-Second, we estimate a difference-in-differences specification using only households that received an installation, with not-yet-installed households serving as the comparison group. Because all households in this sample were encouraged before they were installed, a
-direct effect of encouragement that is stable over time is absorbed by the household fixed effects and the comparison with not-yet-installed households. The design identifies the average effect of installation for installers, rather than a LATE, and relies on parallel
-trends across installation dates. We use the imputation estimator of \citet{Borusyak2024}, which avoids the biases of two-way fixed effects estimators under
-staggered treatment timing and heterogeneous effects.
+Second, we estimate a difference-in-differences specification using only households that received an installation, with not-yet-installed households serving as the comparison group. Because all households in this sample were encouraged before they were installed, a direct effect of encouragement that is stable over time is absorbed by the household fixed effects and the comparison with not-yet-installed households. The design identifies the average effect of installation for installers, rather than a LATE, and relies on parallel trends across installation dates. We use the imputation estimator of \citet{Borusyak2024}, which avoids the biases of two-way fixed effects estimators under staggered treatment timing and heterogeneous effects.
 
 
 \section{Results}
@@ -358,11 +361,9 @@ We begin with \Cref{fig:desc_consumption}, which shows raw monthly electricity c
      \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Monthly net electricity consumption (imports minus exports, kWh) for never-contacted controls, encouraged non-installers, first-year installers, and second-year installers, plotted from August 2024 to July 2026. The shaded gray bands indicate the first-year installation period (December 2024--March 2025) and the second-year installation period (September 2025--April 2026). Shaded ribbons denote 95\% confidence intervals.}
 \end{figure}
 
-Our causal estimation strategy validates this descriptive result, that solar and battery installation substantially reduced household grid consumption and electricity bills. \Cref{tab:iv_main} presents annual estimates formed by summing the twelve jointly estimated month-of-year effects from \Cref{eq:second_stage}, using encouragement assignment as an instrument for installation.\footnote{We annualize by summing the twelve month-of-year effects rather than scaling a single pooled coefficient so that each calendar month enters the annual total exactly once. Because solar generation is strongly seasonal and observation-weeks are not distributed evenly across calendar months in our panel, a pooled estimate would implicitly weight each month by its frequency in the sample rather than by its occurrence in a representative year}
+Our causal estimation strategy validates this descriptive result, that solar and battery installation substantially reduced household grid consumption and electricity bills. \Cref{tab:iv_main} presents annual estimates formed by summing the twelve jointly estimated month-of-year effects from \Cref{eq:second_stage}, using encouragement assignment as an instrument for installation.\footnote{We annualize by summing the twelve month-of-year effects rather than scaling a single pooled coefficient so that each calendar month enters the annual total exactly once. Because solar generation is strongly seasonal and observation-weeks are not distributed evenly across calendar months in our panel, a pooled estimate would implicitly weight each month by its frequency in the sample rather than by its occurrence in a representative year}. Our main estimates, in Columns (1)--(4), relax the exclusion restriction by subtracting an estimated direct effect of encouragement from each outcome before estimating \Cref{eq:second_stage}, as described in \Cref{ssec:exclusion_fix}. 
 
-Our main estimates, in Columns (1)--(4), relax the exclusion restriction by subtracting an estimated direct effect of encouragement from each outcome before estimating \Cref{eq:second_stage} \citep{conley_plausibly_2012}. We estimate this direct effect, $\hat\gamma$, from households that never received an installation, for whom encouragement cannot operate through installation \citep{van_kippersluis_beyond_2018}. Among these households, encouragement reduced monthly imports by 1.49 kWh and monthly bills by £0.27, and none of these estimates was statistically different from zero (\Cref{tab:exclusion_zero_test}). Because the first stage is small, however, the IV scales any direct effect by roughly $12/\hat\pi$ when annualizing. The adjustment therefore lowers the annual estimates by about 430 kWh for imports and net imports and £76 for bills relative to the unadjusted estimates in Columns (5)--(8).
-
-Installation reduced annual imported electricity by \csname annual_import_reduction\endcsname{} kWh (column 1), a \csname annual_import_pct\endcsname\% decline relative to the annual baseline mean. When accounting for exports, annual net grid imports fell by \csname annual_net_consumption_reduction\endcsname{} kWh (column 2), implying a \csname annual_net_consumption_pct\endcsname\% reduction in net imports. These consumption reductions translated into an annual electricity-bill reduction of £\csname annual_bill_reduction\endcsname{} (column 3), approximately \csname annual_bill_pct\endcsname\% relative to the annual baseline mean. Annual procurement cost fell by £\csname annual_procurement_cost_reduction\endcsname{} (column 4), approximately \csname annual_procurement_cost_pct\endcsname\% relative to its annual baseline mean. The smaller proportional reduction in bills compared with net imports reflected asymmetric pricing: households paid retail rates for imports but received lower compensation for exports. Accounting for uncertainty in $\hat\gamma$ widens the standard errors, so the import and procurement-cost effects are significant only at the 10\% level, while the net-import and bill effects remain significant at the 1\% level. To account for multiple testing across these four outcomes, we reported Romano--Wolf stepdown-adjusted p-values, which controlled the family-wise error rate while accounting for dependence across the tests \citep{romano_exact_2005,romano_stepwise_2005,romano_efficient_2016}. These treat $\hat\gamma$ as known, and were below 0.05 for all four outcomes.
+Installation reduced annual imported electricity by \csname annual_import_reduction\endcsname{} kWh (\Cref{tab:iv_main}, column 1), a \csname annual_import_pct\endcsname\% decline relative to the annual baseline mean. When accounting for exports, annual net grid imports fell by \csname annual_net_consumption_reduction\endcsname{} kWh (column 2), implying a \csname annual_net_consumption_pct\endcsname\% reduction in net imports. These consumption reductions translated into an annual electricity-bill reduction of £\csname annual_bill_reduction\endcsname{} (column 3), approximately \csname annual_bill_pct\endcsname\% relative to the annual baseline mean. Annual procurement cost fell by £\csname annual_procurement_cost_reduction\endcsname{} (column 4), approximately \csname annual_procurement_cost_pct\endcsname\% relative to its annual baseline mean. The smaller proportional reduction in bills compared with net imports reflected asymmetric pricing: households paid retail rates for imports but received lower compensation for exports. To account for multiple testing across these four outcomes, we reported Romano--Wolf stepdown-adjusted p-values, which controlled the family-wise error rate while accounting for dependence across the tests \citep{romano_exact_2005,romano_stepwise_2005,romano_efficient_2016}. These treat $\hat\gamma$ as known, and were below 0.05 for all four outcomes.
 
 The reduction in net imports implied an annual emissions saving of 587 kgCO$_2$e (0.587 tonnes) per installed household. Over an assumed 15-year system lifespan, the installations lead to a cumulative reduction of 3.3 tonnes. We calculate these savings using DESNZ’s annual long-run marginal, consumption-based emissions factors for domestic electricity over the 15-year horizon, beginning with 0.211 kgCO$_2$e/kWh in 2025 \citep{department_for_energy_security_and_net_zero_green_2023}.\footnote{\Cref{tab:first_stage_cohort} gives the results from the first stage. \Cref{tab:itt_cohort} reports the corresponding ITT estimates.}
 
@@ -382,13 +383,24 @@ The reduction in net imports implied an annual emissions saving of 587 kgCO$_2$e
     \label{tab:iv_main}
 \end{table}
 
-\paragraph{Robustness:} We additionally report robustness checks in \Cref{tab:iv_robustness}, each of which applies the same exclusion-restriction adjustment as our main estimates. Columns (1)--(4) estimated a conventional pooled monthly specification using the administrative billing panel, without equally weighting all months. Annualizing these estimates would yield effects that were somewhat larger in absolute magnitude than those from our main specification but broadly comparable (£732 compared with £610 in \Cref{tab:iv_main}). 
+\paragraph{Robustness:} As described in
+\Cref{ssec:exclusion_fix}, we also estimate two alternative specifications that address
+the exclusion restriction differently. To compare them on a common sample, we restrict the
+data to March 2024--August 2025, before second-year installations began in September 2025.
+This restriction is required by the waitlist IV, which instruments installation with the
+randomized installation year among interested households and so has identifying variation
+only while first-year households could be installed and second-year households could not.
+
+\Cref{tab:exclusion_design_comparison} shows that the three approaches give broadly similar
+estimates. Installation reduces monthly bills by £83.60 under the adjusted IV and £77.53
+under the waitlist IV. The difference-in-differences estimate of \citet{Borusyak2024} is
+somewhat smaller, at £65.44, which may reflect that it estimates the effect for installers
+rather than compliers. All three are smaller than the unadjusted IV estimate of £89.33, and
+the same pattern holds for imports, net consumption, and procurement cost.
+
+We report additional robustness checks in \Cref{tab:iv_robustness}, each of which applies the same exclusion-restriction adjustment as our main estimates. Columns (1)--(4) estimated a conventional pooled monthly specification using the administrative billing panel, without equally weighting all months. Annualizing these estimates would yield effects that were somewhat larger in absolute magnitude than those from our main specification but broadly comparable (£732 compared with £610 in \Cref{tab:iv_main}). 
 
 We also addressed measurement error in the traditional-meter data. Because traditional meters are read only every few months, the billing system distributes each period's total consumption across the intervening days, smoothing out day-to-day and seasonal variation that our estimates rely on. For customers with a smart meter at baseline, we reconstructed import and net imports directly from half-hourly readings, which are free of this interpolation. Because these outcomes come from a different data source, we re-estimated the direct effect of encouragement on the never-installed smart-meter households. Columns (5)--(8) report the resulting monthly and annual estimates, which are close to our main results: annual imports fell by 1,226 kWh and net imports by 2,527 kWh, compared with 1,209 kWh and 2,782 kWh in \Cref{tab:iv_main}.
-
-We also considered the generalizability of our estimates. Our experimental sample consists of low-income and vulnerable households whose housing characteristics differ from those of the wider population. For example, mean property value in the WHD sample was £289,867, approximately 18\% lower than the mean of £352,046 among owner-occupied households in England and Wales (Panel A, \Cref{tab:national_reweighting_balance}). We therefore reweighted the experimental sample to match the wider owner-occupied population in terms of property value, floor space, and baseline annual electricity consumption.\footnote{We construct entropy weights that match the 25-cell joint distribution formed by property-value and floor-space quintiles in WhenFresh, as well as eight baseline-EAC bands derived from the \href{https://www.gov.uk/government/collections/national-energy-efficiency-data-framework-need}{DESNZ National Energy Efficiency Data-Framework (NEED)} distribution. We then apply these household-level weights to the annual IV specification. The resulting estimates standardize the experimental IV effects to the observable characteristics of owner-occupied households in England and Wales; interpreting them as effects for that population requires sufficient common support and assumes that these characteristics capture the relevant heterogeneity in treatment effects and compliance.} For each reweighted specification, we re-estimated the direct effect of encouragement on never-installed households using the same weights, so that the adjustment refers to the same reweighted population. The reweighted estimates were nearly identical to the main estimates, with a bill impact of £610 in both cases (Columns (5)--(8), \Cref{tab:reweighting_robustness}, which repeats the main estimates in Columns (1)--(4) for comparison), although the reweighted import and procurement-cost effects were less precisely estimated and not statistically significant.
-
-We also ask whether our estimates represent the impacts one would expect for a typical eligible WHD customer, rather than just households that chose to install. Installed households had higher property values, larger floor space, and higher baseline consumption than the frame, by 0.15 to 0.18 target standard deviations. Because weighted two-stage least squares weights each covariate-specific local average treatment effect by the covariate-specific compliance probability $\pi(X)$, we weighted by $1/\pi(X)$ to replace that complier-weighted average with the frame average of the covariate-specific effects.\footnote{We estimate $\pi(X)$ from a linear first stage with encouragement-by-characteristic interactions; property value and baseline EAC both shift it, floor space does not. Fitted compliance scores are strictly positive for every household, ranging from 0.014 to 0.339, so no trimming is required, and the resulting weights range from 0.09 to 2.10 with an effective sample size of 35,330. Because sample and target are the same household-level roster here, an entropy step calibrates three means, three variances, and three covariances of the characteristics directly rather than the binned marginal shares the England-and-Wales target requires. Encouragement was randomized and no characteristic predicts it, so we treat the instrument-variance factor as constant; its realized spread is 0.238 to 0.249.} This reweighted estimate yielded smaller effects, with bill impacts of £557 a year compared with £610 in our main specification (Columns (9)--(12) of \Cref{tab:reweighting_robustness}).
 
 Finally, we also estimated an alternative specification in which the endogenous regressor is the number of panels installed rather than an indicator for treatment, again instrumented with the randomized encouragement.  \Cref{tab:iv_panel_count} reports the results.\footnote{We note that a linear specification seems appropriate here. We checked this by examining realized panel count among the 708 encouraged households with a documented installation, and estimate household and calendar-month fixed-effects before-and-after models separately for systems with 3–6, 7–10, 11–14 and 15–20 panels. The results show a linear reduction in bill effects (\Cref{fig:installed_panel_count_comparison}).} The adjusted installation effect corresponded to 135.25 kWh of
 annual imported electricity, 310.53 kWh of net imports, £68.15 of electricity bills, and £33.37 of procurement costs per installed panel.\footnote{Because we do not randomize the number of panels, these estimates should be read as a per-panel
@@ -417,37 +429,6 @@ the average of 9.12 panels per installing household mechanically recovers the bi
 
 
 
-\begin{table}[!h]
-    \centering
-    \captionsetup{width=\textwidth,justification=centering}
-    \caption{Direct effects of encouragement among households that never received an installation}
-    \vspace{-.7cm}
-     \resizebox{\textwidth}{!}{
-    \begin{threeparttable}
-       \input{tables/exclusion_zero_test}
-        \begin{tablenotes}
-            \item \scriptsize \textit{Note}: This table reports reduced-form estimates of the effect of encouragement on monthly electricity outcomes among households that never received an installation. Each cell is the coefficient on $E_{it}$ from a regression of the outcome on encouragement with household and calendar-month fixed effects. Because these households have no installation, the first stage is zero in this sample and any non-zero coefficient measures an effect of encouragement that does not run through installation \citep{van_kippersluis_beyond_2018}. Columns (1)--(4) pool both installation-year cohorts and supply the $\hat\gamma$ used in Columns (1)--(4) of \Cref{tab:iv_main}. Columns (5)--(8) restrict to the first-year cohort (SY14) and Columns (9)--(12) to the second-year cohort (SY15). $E_{it}$ switches on 1 April 2025 for the first-year cohort and 1 April 2026 for the second-year cohort, so the second-year cohort contributes only a few post-encouragement months. Conditioning on never receiving an installation is a post-randomization restriction: it removes compliers from the encouraged arm but only always-takers from the never-encouraged arm. All columns use months from March 2024 onward and exclude the cohort-specific installation periods. Procurement cost is the retailer's unit-rate and standing-cost procurement measure. These are monthly effects and are not annualized. The dependent variable mean is computed over the estimation sample. Standard errors are clustered at the household level and reported in parentheses.
-        \end{tablenotes}
-    \end{threeparttable}
-    }
-    \label{tab:exclusion_zero_test}
-\end{table}
-
-\begin{table}[!h]
-    \centering
-    \captionsetup{width=\textwidth,justification=centering}
-    \caption{Comparison of monthly installation effects across identification strategies, March 2024--August 2025}
-    \vspace{-.7cm}
-     \resizebox{.8\textwidth}{!}{
-    \begin{threeparttable}
-       \input{tables/exclusion_design_comparison}
-        \begin{tablenotes}
-            \item \scriptsize \textit{Note}: This table compares monthly effects of installation across four identification strategies over a common window from March 2024 to August 2025, before the second-year installations began. Column (1) reports the encouragement IV on $Y_{it}-\hat\gamma E_{it}$ for all households, with $\hat\gamma$ taken from Columns (1)--(4) of \Cref{tab:exclusion_zero_test} and standard errors from the local-to-zero approximation of \citet{conley_plausibly_2012}. Column (2) reports the waitlist IV, which restricts to phone-addressable households and instruments installation with random assignment to the first installation year; because every household in this sample was encouraged, a common direct effect of encouragement differences out. Column (3) reports the overall monthly average treatment effect on the treated from the imputation difference-in-differences estimator of \citet{borusyak_revisiting_2024}, estimated on installed phone-addressable households with not-yet-treated and never-treated phone-addressable households as controls and household-by-season and calendar-month fixed effects; it requires no exclusion restriction but targets a different estimand. Column (4) reports the encouragement IV imposing the exclusion restriction ($\gamma=0$). Columns (1), (2), and (4) include household and calendar-month fixed effects. Second-year households were not encouraged before September 2025, so in Columns (1) and (4) they contribute only to the comparison group. Post-encouragement months in this window are April--August 2025 only, so the twelve month-of-year effects used in \Cref{tab:iv_main} are not identified and all columns report monthly rather than annual effects. Baseline means reflect average monthly outcomes among interested-but-ineligible customers in the window. Each column uses the same sample for all four outcomes, so observations are reported once; for Column (3) they include the untreated rows used to impute untreated outcomes. Standard errors are clustered at the household level and reported in parentheses.
-        \end{tablenotes}
-    \end{threeparttable}
-    }
-    \label{tab:exclusion_design_comparison}
-\end{table}
 
 \subsection{Exclusion restriction violation}
 \label{sec:exclusion_restriction}
@@ -523,11 +504,31 @@ the average of 9.12 panels per installing household mechanically recovers the bi
     \label{tab:attrition_covariates}
 \end{table}
 
+
+
+
+\begin{table}[!h]
+    \centering
+    \captionsetup{width=.7\textwidth,justification=centering}
+    \caption{Direct effects of encouragement among never-installed households}
+    \vspace{-.4cm}
+     \resizebox{.6\textwidth}{!}{
+    \begin{threeparttable}
+       \input{tables/exclusion_zero_test}
+        \begin{tablenotes}
+            \item \footnotesize \textit{Note}: This table reports reduced-form estimates of the effect of encouragement on monthly electricity outcomes among households that never received an installation. Each cell is the coefficient on $E_{it}$ from a regression of the outcome on encouragement with household and calendar-month fixed effects. Because these households have no installation, the first stage is zero in this sample and any non-zero coefficient measures an effect of encouragement that does not run through installation \citep{van_kippersluis_beyond_2018}. Columns (1)--(4) pool both installation-year cohorts and supply the $\hat\gamma$ used in Columns (1)--(4) of \Cref{tab:iv_main}. Columns (5)--(8) restrict to the first-year cohort (SY14) and Columns (9)--(12) to the second-year cohort (SY15). $E_{it}$ switches on 1 April 2025 for the first-year cohort and 1 April 2026 for the second-year cohort, so the second-year cohort contributes only a few post-encouragement months. Conditioning on never receiving an installation is a post-randomization restriction: it removes compliers from the encouraged arm but only always-takers from the never-encouraged arm. All columns use months from March 2024 onward and exclude the cohort-specific installation periods. Procurement cost is the retailer's unit-rate and standing-cost procurement measure. These are monthly effects and are not annualized. The dependent variable mean is computed over the estimation sample. Standard errors are clustered at the household level and reported in parentheses.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:exclusion_zero_test}
+\end{table}
+
+
 \begin{table}[!h]
     \centering
     \captionsetup{width=\textwidth,justification=centering}
     \caption{Variance decomposition of monthly bills among installations}
-    \resizebox{.7\textwidth}{!}{
+    \resizebox{.6\textwidth}{!}{
     \begin{threeparttable}
        \input{tables/bill_variance_decomposition}
         \begin{tablenotes}
@@ -552,21 +553,6 @@ the average of 9.12 panels per installing household mechanically recovers the bi
     \end{threeparttable}
     }
     \label{tab:installation_selection_levels}
-\end{table}
-
-\clearpage
-\begin{table}[!h]
-    \caption{Covariate Balance Before and After National Reweighting}
-    \centering
-     \resizebox{.9\textwidth}{!}{
-    \begin{threeparttable}
-       \input{tables/national_reweighting_balance}
-        \begin{tablenotes}
-            \item \scriptsize \textit{Note}: This table compares the WHD analysis sample with the target population of owner-occupied households in England and Wales before and after applying the national entropy weights. The \textit{Mean (WHD)} column reports unweighted sample means in the pre-weighting panel and entropy-weighted sample means in the post-weighting panel. Property-value and floor-space targets are calculated from 8,389,386 known owner-occupied WhenFresh properties in England and Wales with non-missing values for both characteristics. The electricity-consumption target is calculated from the \href{https://www.gov.uk/government/collections/national-energy-efficiency-data-framework-need}{DESNZ NEED 2024} owner-occupied distribution of 14,779,838 households. Standardized mean differences are the WHD-minus-target difference in means divided by the target-population standard deviation.  The entropy weights match the 25-cell joint distribution of property-value and floor-space quintiles and the eight baseline-EAC bands. 
-        \end{tablenotes}
-    \end{threeparttable}
-    }
-    \label{tab:national_reweighting_balance}
 \end{table}
 
 \clearpage
@@ -601,6 +587,23 @@ the average of 9.12 panels per installing household mechanically recovers the bi
     \label{tab:itt_cohort}
 \end{table}
 
+
+\begin{table}[!h]
+    \centering
+    \captionsetup{width=\textwidth,justification=centering}
+    \caption{Comparison of monthly installation effects across identification strategies, March 2024--August 2025}
+    \vspace{-.7cm}
+     \resizebox{.8\textwidth}{!}{
+    \begin{threeparttable}
+       \input{tables/exclusion_design_comparison}
+        \begin{tablenotes}
+            \item \scriptsize \textit{Note}: This table compares monthly effects of installation across four identification strategies over a common window from March 2024 to August 2025, before the second-year installations began. Column (1) reports the encouragement IV on $Y_{it}-\hat\gamma E_{it}$ for all households, with $\hat\gamma$ taken from Columns (1)--(4) of \Cref{tab:exclusion_zero_test} and standard errors from the local-to-zero approximation of \citet{conley_plausibly_2012}. Column (2) reports the waitlist IV, which restricts to phone-addressable households and instruments installation with random assignment to the first installation year; because every household in this sample was encouraged, a common direct effect of encouragement differences out. Column (3) reports the overall monthly average treatment effect on the treated from the imputation difference-in-differences estimator of \citet{Borusyak2024}, estimated on installed phone-addressable households with not-yet-treated and never-treated phone-addressable households as controls and household-by-season and calendar-month fixed effects; it requires no exclusion restriction but targets a different estimand. Column (4) reports the encouragement IV imposing the exclusion restriction ($\gamma=0$). Columns (1), (2), and (4) include household and calendar-month fixed effects. Second-year households were not encouraged before September 2025, so in Columns (1) and (4) they contribute only to the comparison group. Post-encouragement months in this window are April--August 2025 only, so the twelve month-of-year effects used in \Cref{tab:iv_main} are not identified and all columns report monthly rather than annual effects. Baseline means reflect average monthly outcomes among interested-but-ineligible customers in the window. Each column uses the same sample for all four outcomes, so observations are reported once; for Column (3) they include the untreated rows used to impute untreated outcomes. Standard errors are clustered at the household level and reported in parentheses.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:exclusion_design_comparison}
+\end{table}
+
 \clearpage
 \begin{table}[!h]
     \centering
@@ -610,30 +613,15 @@ the average of 9.12 panels per installing household mechanically recovers the bi
     \begin{threeparttable}
        \input{tables/iv_robustness}
         \begin{tablenotes}
-            \item \scriptsize \textit{Note}: This table reports IV estimates of the effect of solar and battery installation on electricity outcomes. All estimates relax the exclusion restriction as in Columns (1)--(4) of \Cref{tab:iv_main}: each specification is estimated on $Y_{it}-\hat\gamma E_{it}$, where $\hat\gamma$ is the monthly direct effect of encouragement among households in that specification's sample that never received an installation, and standard errors use the local-to-zero approximation of \citet{conley_plausibly_2012}. Columns (1)--(4) use the billing-panel $\hat\gamma$ from \Cref{tab:iv_main}; Columns (5)--(8) re-estimate $\hat\gamma$ from the half-hourly outcomes of never-installed households with a smart meter at baseline. Columns (1)--(4) report unweighted monthly estimates using the billing panel; procurement cost in column (4) is the retailer's unit-rate and standing-cost procurement measure. Columns (5)--(6) report unweighted monthly estimates using half-hourly consumption data for customers with a smart meter at baseline, aggregated to the monthly level. Columns (7)--(8) report annual smart-meter estimates formed by summing the twelve jointly estimated month-of-year IV coefficients. The smart-meter file does not contain bill or procurement-cost outcomes. All specifications include household and calendar-month fixed effects and exclude the cohort-specific installation periods. Annual standard errors use the full covariance matrix of the monthly estimates. Standard errors are clustered at the household level and reported in parentheses. All columns use months from March 2024 onward. Baseline means reflect average outcomes among interested-but-ineligible customers, whose pre-installation consumption profiles are comparable to those of installed households. The pooled monthly Wald row reports the first-stage statistic on the encouragement instrument; the annual Wald row reports the minimum of the twelve month-specific first-stage Wald statistics. Reweighted specifications are reported separately in \Cref{tab:reweighting_robustness}.
+            \item \small \textit{Note}: This table reports IV estimates of the effect of solar and battery installation on electricity outcomes. All estimates relax the exclusion restriction as in Columns (1)--(4) of \Cref{tab:iv_main}: each specification is estimated on $Y_{it}-\hat\gamma E_{it}$, where $\hat\gamma$ is the monthly direct effect of encouragement among households in that specification's sample that never received an installation, and standard errors use the local-to-zero approximation of \citet{conley_plausibly_2012}. Columns (1)--(4) use the billing-panel $\hat\gamma$ from \Cref{tab:iv_main}; Columns (5)--(8) re-estimate $\hat\gamma$ from the half-hourly outcomes of never-installed households with a smart meter at baseline. Columns (1)--(4) report unweighted monthly estimates using the billing panel; procurement cost in column (4) is the retailer's unit-rate and standing-cost procurement measure. Columns (5)--(6) report unweighted monthly estimates using half-hourly consumption data for customers with a smart meter at baseline, aggregated to the monthly level. Columns (7)--(8) report annual smart-meter estimates formed by summing the twelve jointly estimated month-of-year IV coefficients. The smart-meter file does not contain bill or procurement-cost outcomes. All specifications include household and calendar-month fixed effects and exclude the cohort-specific installation periods. Annual standard errors use the full covariance matrix of the monthly estimates. Standard errors are clustered at the household level and reported in parentheses. All columns use months from March 2024 onward. Baseline means reflect average outcomes among interested-but-ineligible customers, whose pre-installation consumption profiles are comparable to those of installed households. The pooled monthly Wald row reports the first-stage statistic on the encouragement instrument; the annual Wald row reports the minimum of the twelve month-specific first-stage Wald statistics.
         \end{tablenotes}
     \end{threeparttable}
     }
     \label{tab:iv_robustness}
 \end{table}
 
-\clearpage
-\begin{landscape}
-\begin{table}[p]
-    \centering
-    \captionsetup{width=\linewidth,justification=centering}
-    \caption{Robustness - Reweighted effect of solar and battery installation on annual electricity outcomes}
-     \resizebox{.95\linewidth}{!}{
-    \begin{threeparttable}
-       \input{tables/reweighting_robustness}
-        \begin{tablenotes}
-            \item \textit{Note}: This table reports annual IV estimates alongside the same estimates standardized to two target populations. All estimates relax the exclusion restriction as in Columns (1)--(4) of \Cref{tab:iv_main}: each specification is estimated on $Y_{it}-\hat\gamma E_{it}$, where $\hat\gamma$ is the monthly direct effect of encouragement among households in that specification's sample, weighted with that specification's weights that never received an installation, and standard errors use the local-to-zero approximation of \citet{conley_plausibly_2012}. Columns (1)--(4) repeat the main adjusted annual estimates from Columns (1)--(4) of \Cref{tab:iv_main} as a reference. Columns (5)--(8) reweight to the owner-occupied population of England and Wales using exact entropy weights matching the 25-cell joint distribution of WhenFresh property-value and floor-space quintiles and eight DESNZ NEED baseline-EAC bands. Only binned marginal shares are matchable for that target, because its property and consumption margins come from datasets that cannot be linked at the household level. Columns (9)--(12) reweight to the WHD sample of 38,821 households. Sample and target are the same roster there, so the weights instead calibrate three means, three variances, and three covariances of the characteristics directly. Columns (9)--(12) additionally weight by the inverse of the covariate-specific compliance probability $\pi(X)$, estimated from a linear first stage with encouragement-by-characteristic interactions. Because weighted two-stage least squares weights each covariate-specific local average treatment effect by $\pi(X)$, inverting it replaces the complier-weighted average with the frame average of those effects. All specifications include household and calendar-month fixed effects and exclude the cohort-specific installation periods. Annual standard errors use the full covariance matrix of the twelve jointly estimated monthly effects and are clustered at the household level. Baseline means use the same weights as the corresponding estimates. The Wald row reports the minimum of the twelve month-specific first-stage Wald statistics.
-        \end{tablenotes}
-    \end{threeparttable}
-    }
-    \label{tab:reweighting_robustness}
-\end{table}
-\end{landscape}
+
+
 \clearpage
 
 \begin{table}[!h]
