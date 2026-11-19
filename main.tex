@@ -429,10 +429,6 @@ the average of 9.12 panels per installing household mechanically recovers the bi
 
 
 
-
-\subsection{Exclusion restriction violation}
-\label{sec:exclusion_restriction}
-
 \newpage
 \bibliographystyle{agsm}
 \bibliography{references}   
@@ -590,14 +586,14 @@ the average of 9.12 panels per installing household mechanically recovers the bi
 
 \begin{table}[!h]
     \centering
-    \captionsetup{width=\textwidth,justification=centering}
+    \captionsetup{width=.7\textwidth,justification=centering}
     \caption{Comparison of monthly installation effects across identification strategies, March 2024--August 2025}
-    \vspace{-.7cm}
-     \resizebox{.8\textwidth}{!}{
+    \vspace{-.5cm}
+     \resizebox{.7\textwidth}{!}{
     \begin{threeparttable}
        \input{tables/exclusion_design_comparison}
         \begin{tablenotes}
-            \item \scriptsize \textit{Note}: This table compares monthly effects of installation across four identification strategies over a common window from March 2024 to August 2025, before the second-year installations began. Column (1) reports the encouragement IV on $Y_{it}-\hat\gamma E_{it}$ for all households, with $\hat\gamma$ taken from Columns (1)--(4) of \Cref{tab:exclusion_zero_test} and standard errors from the local-to-zero approximation of \citet{conley_plausibly_2012}. Column (2) reports the waitlist IV, which restricts to phone-addressable households and instruments installation with random assignment to the first installation year; because every household in this sample was encouraged, a common direct effect of encouragement differences out. Column (3) reports the overall monthly average treatment effect on the treated from the imputation difference-in-differences estimator of \citet{Borusyak2024}, estimated on installed phone-addressable households with not-yet-treated and never-treated phone-addressable households as controls and household-by-season and calendar-month fixed effects; it requires no exclusion restriction but targets a different estimand. Column (4) reports the encouragement IV imposing the exclusion restriction ($\gamma=0$). Columns (1), (2), and (4) include household and calendar-month fixed effects. Second-year households were not encouraged before September 2025, so in Columns (1) and (4) they contribute only to the comparison group. Post-encouragement months in this window are April--August 2025 only, so the twelve month-of-year effects used in \Cref{tab:iv_main} are not identified and all columns report monthly rather than annual effects. Baseline means reflect average monthly outcomes among interested-but-ineligible customers in the window. Each column uses the same sample for all four outcomes, so observations are reported once; for Column (3) they include the untreated rows used to impute untreated outcomes. Standard errors are clustered at the household level and reported in parentheses.
+            \item \footnotesize \textit{Note}: This table compares monthly effects of installation across four identification strategies over a common window from March 2024 to August 2025, before the second-year installations began. Column (1) reports the encouragement IV on $Y_{it}-\hat\gamma E_{it}$ for all households, with $\hat\gamma$ taken from Columns (1)--(4) of \Cref{tab:exclusion_zero_test} and standard errors from the local-to-zero approximation of \citet{conley_plausibly_2012}. Column (2) reports the waitlist IV, which restricts to phone-addressable households and instruments installation with random assignment to the first installation year; because every household in this sample was encouraged, a common direct effect of encouragement differences out. Column (3) reports the overall monthly average treatment effect on the treated from the imputation difference-in-differences estimator of \citet{Borusyak2024}, estimated on installed phone-addressable households with not-yet-treated and never-treated phone-addressable households as controls and household-by-season and calendar-month fixed effects; it requires no exclusion restriction but targets a different estimand. Column (4) reports the encouragement IV imposing the exclusion restriction ($\gamma=0$). Columns (1), (2), and (4) include household and calendar-month fixed effects. Second-year households were not encouraged before September 2025, so in Columns (1) and (4) they contribute only to the comparison group. Post-encouragement months in this window are April--August 2025 only, so the twelve month-of-year effects used in \Cref{tab:iv_main} are not identified and all columns report monthly rather than annual effects. Baseline means reflect average monthly outcomes among interested-but-ineligible customers in the window. Each column uses the same sample for all four outcomes, so observations are reported once; for Column (3) they include the untreated rows used to impute untreated outcomes. Standard errors are clustered at the household level and reported in parentheses.
         \end{tablenotes}
     \end{threeparttable}
     }
