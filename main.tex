@@ -234,7 +234,7 @@ The average installation cost was £11,303, comprising £7,582 for solar install
 \subsection{Timeline and data}
 The first set of encouragement emails were sent sequentially to randomly assigned batches, beginning in September 2024 and continuing until the budget was projected to be fully allocated. Households who proceeded through screening and eligibility were then installed on a schedule determined by their randomly assigned year: first-year installations occurred between December 2024 and March 2025, and second-year installations between September 2025 and March 2026.
 
-Our main analysis uses households' daily electricity consumption data, which we have aggregated to the calendar-month level. We made this decision because empirically, households with traditional meters tend to report their meter readings monthly and many of the households signing up for the technology (37\%) did not have smart meters before the technology was installed  (\Cref{fig:traditional_meter_frequency}). Calendar-month aggregation therefore aligns the outcome more closely with the dominant measurement cycle, minimizing measurement error. We retain an account-month only when every contributing daily billing observation is based on data from an actual meter reading, rather than one imputed by the supplier for billing purposes. For customers with smart meters, we also have half-hourly consumption data. We combine this consumption data with customer characteristics drawn from supplier records (e.g., baseline consumption, meter type, EPC rating, tariff, and tenure).   
+Our main analysis uses households' daily electricity consumption data from March 2024 to September 2026, which we have aggregated to the calendar-month level. We made this decision because empirically, households with traditional meters tend to report their meter readings monthly and many of the households signing up for the technology (37\%) did not have smart meters before the technology was installed  (\Cref{fig:traditional_meter_frequency}). Calendar-month aggregation therefore aligns the outcome more closely with the dominant measurement cycle, minimizing measurement error. We retain an account-month only when every contributing daily billing observation is based on data from an actual meter reading, rather than one imputed by the supplier for billing purposes. For customers with smart meters, we also have half-hourly consumption data. We combine this consumption data with customer characteristics drawn from supplier records (e.g., baseline consumption, meter type, EPC rating, tariff, and tenure).   
 
 % Additionally, we conducted two post-installation surveys to bring in supplementary data. First, we surveyed people who did not install, in order to elicit willingness-to-pay among both the Warm Home Discount sample and the general population of our retail partner's customers. This was used in our welfare analysis, and further details can be found in \Cref{app:wtp_survey}. Second, we surveyed people who received an installation, to understand their post-installation experience; details can be found in \Cref{app:post_install_survey}.
 
@@ -254,10 +254,12 @@ That attrition is balanced across encouragement arms but differs by realized tre
 
 \noindent \textbf{Pre-analysis plan:} This study was pre-registered through the AEA RCT Registry, as AEARCTR-0014148. 
 
-\noindent \textbf{Exclusion restriction:} Using encouragement as an instrument requires that being contacted affects electricity outcomes only through installation of solar and battery. The customer journey gives two plausible routes by which this assumption could fail. First, every encouraged household received communications that encouraged them to think about their energy use, whether or not they went on to install; households that did not want an installation, or could not obtain one, were nonetheless prompted to reconsider their consumption. Second, households that expressed interest but exited the process because their property was deemed infeasible were emailed about alternative forms of support, including insulation upgrades, boiler replacements, and energy-efficiency advice. Either route could change consumption among encouraged households that never received an installation, and would bias the IV estimate if left unaddressed. We test for and quantify this effect in \Cref{sec:exclusion_restriction}. 
 
 \section{Empirical strategy}
-We begin by describing the instrumental variables specification used to estimate the causal effect of installation on monthly household electricity outcomes. We discuss threats to identification through the exclusion restriction violation, and present our way of dealing with it. 
+We begin by describing the instrumental variables specification used to estimate the causal
+effect of installation on monthly household electricity outcomes. We then discuss the main
+threat to identification, a possible violation of the exclusion restriction, and describe
+how we address it.
 
 \subsection{Instrumenting for installation with encouragement}
 To estimate the causal effect of installation on electricity consumption, we used an instrumental-variables approach that exploited randomized encouragement as an instrument for treatment take-up. Let $I_{it}$ denote an indicator for whether household $i$ had received the installation by time $t$, and let $E_{it}$ denote an indicator for whether the household had been encouraged to fill out a survey to start the ``customer journey" to obtain a free installation. $E_{it}$ is a time-varying indicator equal to one for ever-encouraged households in every month from the start of their cohort's installation exposure window -- 1 April 2025 for the first-year cohort and 1 April 2026 for the second -- and zero otherwise, so it is not absorbed by the household fixed effects.
@@ -278,15 +280,65 @@ $Y_{it}$ is one of our four main outcome variables: net electricity consumption 
 
 As we pre-specified, we excluded the rollout period entirely, removing all customer-month observations from the cohort-specific installation windows. This exclusion was designed to preserve the exogeneity of treatment timing. During the rollout period, installations occurred at different times across customers, and the timing itself may have been endogenous; for example, customers who were more eager or better positioned to benefit from the installation may have self-selected into early treatment.
 
-
-\subsection{Accounting for threats to identification}
-This approach is valid under the standard instrumental variables (IV) assumptions of relevance, independence, exclusion, and monotonicity \citep{Imbens1994,Angrist1996}.
+\subsection{Instrument validity} 
+\label{ssec:iv_validity}
+This empirical approach is valid under the standard instrumental variables (IV) assumptions of relevance, independence, exclusion, and monotonicity \citep{Imbens1994,Angrist1996}.
 Under these conditions, the IV estimates identify a local average treatment effect (LATE): the causal effect of installation for compliers, that is, customers who install solar and battery if encouraged but would not have done so otherwise.
 
 Three of these assumptions are well supported in our setting. Relevance requires that encouragement increases installation; we confirm this with a strong first stage
-(discussed in \Cref{ssec:main_results}). Independence requires that encouragement is unrelated to potential outcomes; this follows from the randomized batch order described in \Cref{sec:design}, and is supported by the balance tests in \Cref{tab:balance}. Monotonicity requires that no customer is less likely to install because they were encouraged. This is plausible given the nature of the intervention: encouragement offered a free installation and imposed no obligation, so it is difficult to see how it could deter a customer who would otherwise have installed. 
+(\Cref{tab:first_stage_cohort}). Independence requires that encouragement is unrelated to potential outcomes; this follows from the randomized batch order described in \Cref{sec:design}, and is supported by the balance tests in \Cref{tab:balance}. Monotonicity requires that no customer is less likely to install because they were encouraged. This is plausible given the nature of the intervention: encouragement offered a free installation and imposed no obligation, so it is difficult to see how it could deter a customer who would otherwise have installed. 
 
-The remaining assumption, exclusion, requires that encouragement affects electricity outcomes only through installation. This is the assumption most open to question in our setting. 
+The remaining exclusion restriction assumption requires that encouragement affects electricity outcomes only through installation. The customer journey gives two plausible routes by which this assumption could fail. First, every encouraged household received communications that encouraged them to think about their energy use, whether or not they went on to install; households that did not want an installation, or could not obtain one, were nonetheless prompted to reconsider their consumption. Second, households that expressed interest but exited the process because their property was deemed infeasible were emailed about alternative forms of support, including insulation upgrades, boiler replacements, and energy-efficiency advice. Either route could change consumption among encouraged households that never received an installation, and would bias the IV estimate if left unaddressed.
+
+We next test for a violation of the exclusion restriction. Among households that never received an installation, encouragement cannot affect outcomes through installation, so the first stage is zero \citep{van_kippersluis_beyond_2018}. Restricting the sample to these households, however, is a post-randomization selection: it removes compliers from the
+encouraged arm but not from the never-encouraged arm, which still contains households that would have installed had they been offered. Because installers differ systematically from non-installers, the two arms are no longer balanced. We therefore estimate $\gamma$ with household and calendar-month fixed effects, a difference-in-differences comparison that absorbs time-invariant differences between the arms. 
+
+Among never-installed households, encouragement is associated with a £0.27 (0.3\%) reduction in monthly bills, although the estimate is imprecise (\Cref{tab:exclusion_zero_test}). Even a small direct effect matters here because take-up was low: only about 4.54\% of encouraged households received an installation
+(\Cref{tab:first_stage_cohort}). Because the IV estimate scales the reduced form by the inverse of the first stage, any direct effect of encouragement is magnified by the same factor. Approximately,
+\begin{equation}
+\text{Bias} \approx \frac{\gamma}{\pi} = \frac{-0.27}{0.045} \approx -\text{£}6.0
+\text{ per month},
+\end{equation}
+where $\pi$ is the monthly first-stage coefficient. Annualized, this implies a bias of roughly £72. Left unaddressed, a direct effect of this size would lead the IV estimate to meaningfully overstate bill savings from installation.
+
+\subsection{Accounting for possible exclusion restriction violation}
+
+To allow for exclusion restriction violations, we augment the second stage with a direct effect of encouragement,
+\begin{equation}
+\label{eq:direct_effect}
+    Y_{it} \;=\; \sum_{m=1}^{12}\beta_m\,\big(I_{it}D_{it}^{m}\big) \;+\; \gamma\,E_{it} \;+\; \mu_i \;+\; \delta_t \;+\; u_{it},
+\end{equation}
+where $\gamma$ is the monthly effect of encouragement on the outcome that does not operate through installation. The standard IV estimator imposes $\gamma=0$. If instead $\gamma\neq 0$, two-stage least squares attributes the direct effect to installation. Because the resulting bias scales with $\gamma$ divided by the first stage, a small first stage amplifies even a modest direct effect.
+
+Following \citet{conley_plausibly_2012}, we treat $\gamma$ as an unknown parameter to be estimated rather than assumed to be zero. Given an estimate $\hat\gamma$, we subtract the implied direct effect from the outcome and estimate \Cref{eq:second_stage} on
+\begin{equation}
+\label{eq:adjusted_outcome}
+    Y^{*}_{it} \;=\; Y_{it} - \hat\gamma\,E_{it},
+\end{equation}
+using the same first stage, fixed effects, and annualization as the unadjusted specification. The annual effect $\hat\beta^{\mathrm{ann}}(\hat\gamma)=\sum_{m}\hat\beta_m(\hat\gamma)$ is our main estimate.
+
+To estimate $\gamma$, we use the zero-first-stage approach of \citet{van_kippersluis_beyond_2018}, the same estimate reported in \Cref{ssec:iv_validity}
+to gauge the size of the potential bias. Among households that never received an installation, encouragement cannot affect outcomes through installation, so the difference-in-differences coefficient on encouragement in this sample identifies its direct effect.
+
+Uncertainty in $\hat\gamma$ propagates to the adjusted estimate. We use the local-to-zero approximation of \citet{conley_plausibly_2012}, under which
+\begin{equation}
+\label{eq:ltz}
+    \hat\beta^{\mathrm{ann}}(\hat\gamma) \;\overset{a}{\sim}\; \mathcal{N}\!\Big(\beta^{\mathrm{ann}},\; \widehat{V}_{\mathrm{IV}} + A^{2}\,\widehat{\operatorname{Var}}(\hat\gamma)\Big),
+    \qquad A=\frac{\partial\hat\beta^{\mathrm{ann}}}{\partial\gamma},
+\end{equation}
+where $\widehat{V}_{\mathrm{IV}}$ is the household-clustered variance of the annual effect estimated on $Y^{*}_{it}$. Because two-stage least squares is linear in the outcome, $\hat\beta^{\mathrm{ann}}(\gamma)=\hat\beta^{\mathrm{ann}}_{Y}-\gamma\,\hat\beta^{\mathrm{ann}}_{E}$, where $\hat\beta^{\mathrm{ann}}_{E}$ is the same IV specification estimated with $E_{it}$ itself as the outcome, so $A=-\hat\beta^{\mathrm{ann}}_{E}$ is computed exactly rather than approximated. 
+
+\paragraph{Alternative estimators.} We complement the adjusted IV with two estimators that address the exclusion restriction in different ways.
+
+First, we restrict the sample to encouraged households and exploit the randomized installation year as the instrument, estimating \Cref{eq:second_stage} within this sample. Because every household in the sample was encouraged, any direct effect of encouragement
+that is common to both cohorts is differenced out. This does not remove direct effects that differ by cohort. As discussed in \Cref{ssec:iv_validity}, first-year households screened out of the program could be referred to insulation and heating upgrades that were no longer
+available to second-year households, so any residual direct effect is likely larger in the first-year cohort. If so, this estimator would overstate savings from installation, though by less than the unadjusted IV.
+
+Second, we estimate a difference-in-differences specification using only households that received an installation, with not-yet-installed households serving as the comparison group. Because all households in this sample were encouraged before they were installed, a
+direct effect of encouragement that is stable over time is absorbed by the household fixed effects and the comparison with not-yet-installed households. The design identifies the average effect of installation for installers, rather than a LATE, and relies on parallel
+trends across installation dates. We use the imputation estimator of \citet{Borusyak2024}, which avoids the biases of two-way fixed effects estimators under
+staggered treatment timing and heterogeneous effects.
+
 
 \section{Results}
 This section presents our main empirical findings. We begin by reporting treatment effects on electricity consumption and bills, followed by an analysis of how these effects vary across seasons. Next, we examine how installation reshaped intraday consumption profiles using half-hourly smart meter data. We conclude by documenting tariff switching behavior among installed customers.
