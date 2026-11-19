@@ -407,7 +407,7 @@ annual imported electricity, 310.53 kWh of net imports, £68.15 of electricity b
 normalization of the bundled installation LATE rather than as the effect of adding a panel while holding battery receipt and other installation consequences fixed. Multiplying these figures by
 the average of 9.12 panels per installing household mechanically recovers the binary specification's household-level effect, which is the sense in which the two specifications summarize the same experimental variation.}
 
-\paragraph{Seasonality:} Treatment effects differed substantially by season. \Cref{fig:monthly_bill_effects} reports estimates from a specification that interacted installation status with month-of-year indicators, allowing the treatment effect to vary flexibly across the calendar year. The effects were negative throughout and largest in summer, peaking at approximately -£94 in July. \Cref{fig:monthly_bill_compare} translates these estimates into levels by adding the month-specific treatment effects from \Cref{fig:monthly_bill_effects} to the observed mean monthly bills of the comparison group, giving an implied time path of bills for an installed customer. Installed households' implied bills fell close to zero in summer months before recovering toward the non-installed group's level in winter as solar output diminished. We observed a similar seasonal pattern in import and net imports, as shown in \Cref{fig:monthly_import} and \Cref{fig:monthly_net}.
+\paragraph{Seasonality:} Treatment effects differed substantially by season. \Cref{fig:monthly_bill_effects} reports estimates from a specification that interacted installation status with month-of-year indicators, allowing the treatment effect to vary flexibly across the calendar year. The effects were negative throughout and largest in summer, peaking at approximately -£95 in July. \Cref{fig:monthly_bill_compare} translates these estimates into levels by adding the month-specific treatment effects from \Cref{fig:monthly_bill_effects} to the observed mean monthly bills of the comparison group, giving an implied time path of bills for an installed customer. Installed households' implied bills fell close to zero in summer months before recovering toward the non-installed group's level in winter as solar output diminished. We observed a similar seasonal pattern in import and net imports, as shown in \Cref{fig:monthly_import} and \Cref{fig:monthly_net}.
 
 \begin{figure}[!h]
   \centering
@@ -424,7 +424,7 @@ the average of 9.12 panels per installing household mechanically recovers the bi
     \caption{Implied monthly bills}
         \label{fig:monthly_bill_compare}
   \end{subfigure}
-  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on monthly electricity bills (£), from a specification interacting installation status with month-of-year indicators. Confidence intervals are shown at the 95\% level. Panel (b) plots implied monthly bills with installation alongside observed mean monthly bills for the comparison group. The ``With installation'' series is constructed by adding the month-specific treatment effects from panel (a) to the comparison-group mean in each month. Shaded ribbons denote 95\% confidence intervals. The corresponding estimates, household-clustered standard errors, and Romano--Wolf adjusted p-values are reported in \Cref{tab:monthly-outcomes-rw}.}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on monthly electricity bills (\pounds), from a specification interacting installation status with month-of-year indicators. Estimates adjust for the exclusion restriction: each month-of-year IV is estimated on the outcome minus $\hat\gamma$ times the encouragement indicator, where $\hat\gamma$ is the estimated effect of encouragement among never-installed households (\Cref{ssec:exclusion_fix}). Confidence intervals are 95\% local-to-zero intervals that incorporate sampling uncertainty in $\hat\gamma$. Panel (b) plots implied monthly bills for installed customers alongside observed mean monthly bills for the baseline comparison group. The ``With installation'' series is constructed by adding the adjusted month-specific effects from panel (a) to the baseline-group mean in each month. Shaded ribbons denote the same 95\% confidence intervals. The corresponding estimates, standard errors, and Romano--Wolf adjusted p-values are reported in \Cref{tab:monthly-outcomes-rw}.}
 \end{figure}
 
 
@@ -649,11 +649,20 @@ the average of 9.12 panels per installing household mechanically recovers the bi
         \textit{Notes:} Each coefficient is the month-of-year IV estimate of
         the effect of installation for the indicated outcome, as graphed in
         \Cref{fig:monthly_bill,fig:monthly_import,fig:monthly_net,fig:monthly-procurement-cost}.
-        Household-clustered standard errors are in parentheses. Romano--Wolf
-        adjusted p-values for the joint family of all 48 month-by-outcome
-        coefficients are in square brackets. $^{*}p<0.10$,
-        $^{**}p<0.05$, and $^{***}p<0.01$ refer to source-model p-values.
-        All specifications include household and calendar-month fixed effects.
+        Estimates adjust for the exclusion restriction: each month-of-year IV is
+        estimated on the outcome minus $\hat\gamma$ times the encouragement
+        indicator, where $\hat\gamma$ is the estimated effect of encouragement
+        among never-installed households (\Cref{ssec:exclusion_fix}), and the
+        twelve monthly coefficients for each outcome sum to the adjusted annual
+        estimate in \Cref{tab:iv_main}. Local-to-zero standard errors, which
+        incorporate sampling uncertainty in $\hat\gamma$, are in parentheses.
+        Romano--Wolf adjusted p-values for the joint family of all 48
+        month-by-outcome coefficients are in square brackets; they are computed
+        by a max-$|t|$ stepdown that accounts for correlation across months and
+        outcomes, including through the common $\hat\gamma$. $^{*}p<0.10$,
+        $^{**}p<0.05$, and $^{***}p<0.01$ refer to unadjusted local-to-zero
+        p-values. The sample begins in March 2024. All specifications include
+        household and calendar-month fixed effects.
     \end{minipage}
 \end{table}
 
@@ -776,6 +785,60 @@ the average of 9.12 panels per installing household mechanically recovers the bi
   \label{fig:traditional_meter_frequency}
   \includegraphics[width=.6\linewidth]{figures/traditional_meter_frequency.pdf}
   \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} This figure shows the distribution of the median number of days between consecutive valid meter readings for 18,547 account--MPAN pairs with meter type N. The sample includes distinct readings recorded from 2016 onward. Each account--MPAN pair is assigned to a bin according to its median reading interval; the vertical axis reports the share of pairs in each bin.}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+\caption{Impact on electricity import by month of the year}
+\label{fig:monthly_import}
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/iv_import_moy.pdf}
+    \caption{Month-of-year IV estimates}
+    \label{fig:monthly_import_effects}
+  \end{subfigure}
+    \hspace{.2em}
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/monthly_import_causal_compare.pdf}
+    \caption{Implied monthly import consumption}
+    \label{fig:monthly_import_compare}
+  \end{subfigure}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on monthly import consumption (kWh), from a specification interacting installation status with month-of-year indicators. Estimates adjust for the exclusion restriction: each month-of-year IV is estimated on the outcome minus $\hat\gamma$ times the encouragement indicator, where $\hat\gamma$ is the estimated effect of encouragement among never-installed households (\Cref{ssec:exclusion_fix}). Confidence intervals are 95\% local-to-zero intervals that incorporate sampling uncertainty in $\hat\gamma$. Panel (b) plots implied monthly import consumption for installed customers alongside observed mean monthly import consumption for the baseline comparison group. The ``With installation'' series is constructed by adding the adjusted month-specific effects from panel (a) to the baseline-group mean in each month. Shaded ribbons denote the same 95\% confidence intervals. The corresponding estimates, standard errors, and Romano--Wolf adjusted p-values are reported in \Cref{tab:monthly-outcomes-rw}.}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+\caption{Impact on net imports by month of the year}
+\label{fig:monthly_net}
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/iv_net_moy.pdf}
+    \caption{Month-of-year IV estimates}
+    \label{fig:monthly_net_effect}
+  \end{subfigure}
+    \hspace{.2em}
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/monthly_net_causal_compare.pdf}
+    \caption{Implied monthly net imports}
+    \label{fig:monthly_net_compare}
+  \end{subfigure}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on monthly net imports (import minus export, kWh), from a specification interacting installation status with month-of-year indicators. Estimates adjust for the exclusion restriction: each month-of-year IV is estimated on the outcome minus $\hat\gamma$ times the encouragement indicator, where $\hat\gamma$ is the estimated effect of encouragement among never-installed households (\Cref{ssec:exclusion_fix}). Confidence intervals are 95\% local-to-zero intervals that incorporate sampling uncertainty in $\hat\gamma$. Panel (b) plots implied monthly net imports for installed customers alongside observed mean monthly net imports for the baseline comparison group. The ``With installation'' series is constructed by adding the adjusted month-specific effects from panel (a) to the baseline-group mean in each month. Shaded ribbons denote the same 95\% confidence intervals. The corresponding estimates, standard errors, and Romano--Wolf adjusted p-values are reported in \Cref{tab:monthly-outcomes-rw}.}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+\caption{Impact on procurement cost by month of the year}
+\label{fig:monthly-procurement-cost}
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/iv_total_cost_moy.pdf}
+    \caption{Month-of-year IV estimates}
+    \label{fig:monthly_procurement_cost_effects}
+  \end{subfigure}
+    \hspace{.2em}
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/monthly_total_cost_causal_compare.pdf}
+    \caption{Implied monthly procurement cost}
+    \label{fig:monthly_procurement_cost_compare}
+  \end{subfigure}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on monthly procurement cost (\pounds), from a specification interacting installation status with month-of-year indicators. Estimates adjust for the exclusion restriction: each month-of-year IV is estimated on the outcome minus $\hat\gamma$ times the encouragement indicator, where $\hat\gamma$ is the estimated effect of encouragement among never-installed households (\Cref{ssec:exclusion_fix}). Confidence intervals are 95\% local-to-zero intervals that incorporate sampling uncertainty in $\hat\gamma$. Panel (b) plots implied monthly procurement cost for installed customers alongside observed mean monthly procurement cost for the baseline comparison group. The ``With installation'' series is constructed by adding the adjusted month-specific effects from panel (a) to the baseline-group mean in each month. Shaded ribbons denote the same 95\% confidence intervals. The corresponding estimates, standard errors, and Romano--Wolf adjusted p-values are reported in \Cref{tab:monthly-outcomes-rw}.}
 \end{figure}
 
 
