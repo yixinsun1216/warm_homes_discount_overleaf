@@ -122,16 +122,6 @@
 
 \section{BJS results}
 
-\begin{frame}{Imputed effects by panel group: Electricity bills}
-  \centering
-  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_panels_nyt_nt_bill.pdf}
-\end{frame}
-
-\begin{frame}{Imputed effects by calendar month: Electricity bills}
-  \centering
-  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_moy_nyt_nt_bill.pdf}
-\end{frame}
-
 \begin{frame}{Pre- and post-installation effects by panel group: Electricity bills}
   \centering
   \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_event_study_panel_groups_nyt_nt_bill.pdf}
@@ -145,19 +135,21 @@
   \end{minipage}
 \end{frame}
 
+\begin{frame}{Month-of-year effects, solar only: Electricity bills}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.70\textheight,keepaspectratio]{figures/bjs_fig_moy_panel_groups_solar_nyt_nt_bill.pdf}
+  \par\resultnote{Mean imputed household-month effect by calendar month and installed-panel group; the twelve points sum to the annual ATT on the next slides. Bands: pointwise 95\% CIs from household-clustered SEs with $t$ critical values (households $-$ 1 df), ignoring imputation error; some cells hold only 3--6 households.}
+\end{frame}
+
+\begin{frame}{Month-of-year effects, solar + battery: Electricity bills}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.70\textheight,keepaspectratio]{figures/bjs_fig_moy_panel_groups_battery_nyt_nt_bill.pdf}
+  \par\resultnote{Mean imputed household-month effect by calendar month and installed-panel group; the twelve points sum to the annual ATT on the next slides. Bands: pointwise 95\% CIs from household-clustered SEs with $t$ critical values (households $-$ 1 df), ignoring imputation error; some cells hold only 3--6 households.}
+\end{frame}
+
 \begin{frame}{Annual ATT by panel group: Electricity bills}
   \centering
   \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_att_by_panels_nyt_nt_bill.pdf}
-\end{frame}
-
-\begin{frame}{Imputed effects by panel group: Net electricity consumption}
-  \centering
-  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_panels_nyt_nt_consumption_net.pdf}
-\end{frame}
-
-\begin{frame}{Imputed effects by calendar month: Net electricity consumption}
-  \centering
-  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_moy_nyt_nt_consumption_net.pdf}
 \end{frame}
 
 \begin{frame}{Pre- and post-installation effects by panel group: Net electricity consumption}
@@ -165,19 +157,21 @@
   \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_event_study_panel_groups_nyt_nt_consumption_net.pdf}
 \end{frame}
 
+\begin{frame}{Month-of-year effects, solar only: Net electricity consumption}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.70\textheight,keepaspectratio]{figures/bjs_fig_moy_panel_groups_solar_nyt_nt_consumption_net.pdf}
+  \par\resultnote{Mean imputed household-month effect by calendar month and installed-panel group; the twelve points sum to the annual ATT on the next slides. Bands: pointwise 95\% CIs from household-clustered SEs with $t$ critical values (households $-$ 1 df), ignoring imputation error; some cells hold only 3--6 households.}
+\end{frame}
+
+\begin{frame}{Month-of-year effects, solar + battery: Net electricity consumption}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.70\textheight,keepaspectratio]{figures/bjs_fig_moy_panel_groups_battery_nyt_nt_consumption_net.pdf}
+  \par\resultnote{Mean imputed household-month effect by calendar month and installed-panel group; the twelve points sum to the annual ATT on the next slides. Bands: pointwise 95\% CIs from household-clustered SEs with $t$ critical values (households $-$ 1 df), ignoring imputation error; some cells hold only 3--6 households.}
+\end{frame}
+
 \begin{frame}{Annual ATT by panel group: Net electricity consumption}
   \centering
   \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_att_by_panels_nyt_nt_consumption_net.pdf}
-\end{frame}
-
-\begin{frame}{Imputed effects by panel group: Electricity imports}
-  \centering
-  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_panels_nyt_nt_consumption_import.pdf}
-\end{frame}
-
-\begin{frame}{Imputed effects by calendar month: Electricity imports}
-  \centering
-  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_moy_nyt_nt_consumption_import.pdf}
 \end{frame}
 
 \begin{frame}{Pre- and post-installation effects by panel group: Electricity imports}
@@ -185,24 +179,38 @@
   \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_event_study_panel_groups_nyt_nt_consumption_import.pdf}
 \end{frame}
 
+\begin{frame}{Month-of-year effects, solar only: Electricity imports}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.70\textheight,keepaspectratio]{figures/bjs_fig_moy_panel_groups_solar_nyt_nt_consumption_import.pdf}
+  \par\resultnote{Mean imputed household-month effect by calendar month and installed-panel group; the twelve points sum to the annual ATT on the next slides. Bands: pointwise 95\% CIs from household-clustered SEs with $t$ critical values (households $-$ 1 df), ignoring imputation error; some cells hold only 3--6 households.}
+\end{frame}
+
+\begin{frame}{Month-of-year effects, solar + battery: Electricity imports}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.70\textheight,keepaspectratio]{figures/bjs_fig_moy_panel_groups_battery_nyt_nt_consumption_import.pdf}
+  \par\resultnote{Mean imputed household-month effect by calendar month and installed-panel group; the twelve points sum to the annual ATT on the next slides. Bands: pointwise 95\% CIs from household-clustered SEs with $t$ critical values (households $-$ 1 df), ignoring imputation error; some cells hold only 3--6 households.}
+\end{frame}
+
 \begin{frame}{Annual ATT by panel group: Electricity imports}
   \centering
   \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_att_by_panels_nyt_nt_consumption_import.pdf}
 \end{frame}
 
-\begin{frame}{Imputed effects by panel group: Retailer procurement cost}
-  \centering
-  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_panels_nyt_nt_total_cost.pdf}
-\end{frame}
-
-\begin{frame}{Imputed effects by calendar month: Retailer procurement cost}
-  \centering
-  \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_tau_by_moy_nyt_nt_total_cost.pdf}
-\end{frame}
-
 \begin{frame}{Pre- and post-installation effects by panel group: Retailer procurement cost}
   \centering
   \includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{figures/bjs_fig_event_study_panel_groups_nyt_nt_total_cost.pdf}
+\end{frame}
+
+\begin{frame}{Month-of-year effects, solar only: Retailer procurement cost}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.70\textheight,keepaspectratio]{figures/bjs_fig_moy_panel_groups_solar_nyt_nt_total_cost.pdf}
+  \par\resultnote{Mean imputed household-month effect by calendar month and installed-panel group; the twelve points sum to the annual ATT on the next slides. Bands: pointwise 95\% CIs from household-clustered SEs with $t$ critical values (households $-$ 1 df), ignoring imputation error; some cells hold only 3--6 households.}
+\end{frame}
+
+\begin{frame}{Month-of-year effects, solar + battery: Retailer procurement cost}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.70\textheight,keepaspectratio]{figures/bjs_fig_moy_panel_groups_battery_nyt_nt_total_cost.pdf}
+  \par\resultnote{Mean imputed household-month effect by calendar month and installed-panel group; the twelve points sum to the annual ATT on the next slides. Bands: pointwise 95\% CIs from household-clustered SEs with $t$ critical values (households $-$ 1 df), ignoring imputation error; some cells hold only 3--6 households.}
 \end{frame}
 
 \begin{frame}{Annual ATT by panel group: Retailer procurement cost}
@@ -225,67 +233,6 @@
     \input{tables/bjs_twfe_aggregate_estimates.tex}
   \end{minipage}
   \resultnote{Annual estimates sum twelve month-of-year treatment effects; standard errors use their full covariance matrix. BJS target-dose columns reweight Solar panel-count groups to the Solar+Battery distribution. TWFE uses the full BJS sample: 845 installations and 916 never-treated controls.}
-\end{frame}
-
-\appendix
-
-\section{Sensitivity analyses}
-
-\begin{frame}{Residual-cell sensitivity: Electricity bills}
-  \centering
-  \begin{minipage}{0.96\linewidth}
-    \centering
-    \input{tables/bjs_tab_se_sensitivity_nyt_nt_bill.tex}
-  \end{minipage}
-\end{frame}
-
-
-\begin{frame}{Residual-cell sensitivity: Net electricity consumption}
-  \centering
-  \begin{minipage}{0.96\linewidth}
-    \centering
-    \input{tables/bjs_tab_se_sensitivity_nyt_nt_consumption_net.tex}
-  \end{minipage}
-\end{frame}
-
-\begin{frame}{Residual-cell sensitivity: Electricity imports}
-  \centering
-  \begin{minipage}{0.96\linewidth}
-    \centering
-    \input{tables/bjs_tab_se_sensitivity_nyt_nt_consumption_import.tex}
-  \end{minipage}
-\end{frame}
-
-\begin{frame}{Residual-cell sensitivity: Retailer procurement cost}
-  \centering
-  \begin{minipage}{0.96\linewidth}
-    \centering
-    \input{tables/bjs_tab_se_sensitivity_nyt_nt_total_cost.tex}
-  \end{minipage}
-\end{frame}
-
-\begin{frame}{Household bootstrap: Electricity bills}
-  \centering
-  \begin{minipage}{0.96\linewidth}
-    \centering
-    \input{tables/bjs_tab_bootstrap_nyt_nt_bill.tex}
-  \end{minipage}
-\end{frame}
-
-\begin{frame}{Fixed-weight wild bootstrap: Electricity bills}
-  \centering
-  \begin{minipage}{0.96\linewidth}
-    \centering
-    \input{tables/bjs_tab_wild_bootstrap_nyt_nt_bill.tex}
-  \end{minipage}
-\end{frame}
-
-\begin{frame}{Per-panel bill effects: control-group robustness}
-  \centering
-  \begin{minipage}{0.96\linewidth}
-    \centering
-    \input{tables/bjs_tab_control_robustness_comparison_bill.tex}
-  \end{minipage}
 \end{frame}
 
 \end{document}

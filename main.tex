@@ -428,6 +428,112 @@ the average of 9.12 panels per installing household mechanically recovers the bi
 \end{figure}
 
 
+\section{Value of battery in addition to solar}
+\label{sec:battery}
+
+A central question for subsidy design is whether battery storage adds value beyond solar panels alone. Without storage, a household exports any generation it does not consume as it is produced and relies on the grid overnight and during the evening peak. A battery can store daytime surplus for later use and lets the household respond to time-of-use prices. Few studies separately measure the contribution of storage against a credible counterfactual. In this section, we compare the effects of solar-only and solar-plus-battery installations within groups of households that received the same number of panels.
+
+\paragraph{Source of variation.} Every installation in the program was designed to include both technologies. A subset of households received solar panels without a battery because of property-level constraints outside their control (\Cref{sec:design}). The battery manufacturer's guidelines prohibited placement in direct sunlight, which ruled out properties where only a south-facing wall was available, and UK electrical installation regulations imposed placement requirements that some properties could not satisfy. Of the 811 installed households in our estimation sample, 83 (10.2 percent) received solar only and 728 received solar plus a battery.
+
+Because battery feasibility depends on property characteristics, the two groups differ at baseline (\Cref{tab:bjs_balance_hardware}). Solar-only households live in less valuable properties (\pounds271,963 versus \pounds321,352), have lower estimated annual consumption (3,663 versus 4,205 kWh), paid lower monthly bills before installation (\pounds94.71 versus \pounds106.01), and live in less energy-efficient homes. They also received fewer panels (8.30 versus 9.26; \Cref{fig:bjs_hist_panels}). A joint test rejects equality of the pre-installation characteristics ($p = 0.022$). The difference in panel counts is the most consequential for this comparison, because generation scales with the number of panels. A raw comparison of the two groups would therefore attribute some of the effect of larger systems to the battery.
+
+\subsection{Empirical strategy}
+\label{ssec:battery_strategy}
+
+\paragraph{Why not two-way fixed effects.} A natural approach regresses outcomes on hardware-specific post-installation indicators with household and calendar-month fixed effects. Two features of our setting make this two-way fixed effects (TWFE) estimator unreliable. First, installation is staggered from July 2024 to March 2026, and the effect of installation varies sharply with the calendar month and plausibly with time since installation. In this setting, the TWFE estimator uses already-installed households as controls for later installers, and it averages group-specific effects with weights that need not be positive \citep{goodman-bacon_difference--differences_2021, de_chaisemartin_two-way_2020, sun_estimating_2021, callaway_difference--differences_2021, Borusyak2024}. Second, solar-only households received systematically smaller systems. Panel count is a realized characteristic of the installation, so it cannot enter the untreated-outcome model as a control. Reweighting solar-only households toward the solar-plus-battery covariate profile within a TWFE regression inherits the weighting problems above.
+
+\paragraph{Imputation estimator.} We instead use the imputation estimator of \citet{Borusyak2024} (BJS). Let $\Omega_0$ denote the untreated household-months: all months of never-installed households and the pre-installation months of installed households. Let $\Omega_1$ denote the installed household-months, including the month of installation. The estimator proceeds in three steps. First, we estimate a model of untreated outcomes using only observations in $\Omega_0$:
+\begin{equation}
+\label{eq:bjs_untreated}
+    Y_{it} = \alpha_{i,s(t)} + \lambda_t + \varepsilon_{it}, \qquad (i,t)\in\Omega_0,
+\end{equation}
+where $\alpha_{i,s(t)}$ are household-by-season fixed effects, $s(t)$ indexes the meteorological season of month $t$ (December--February, March--May, June--August, September--November), and $\lambda_t$ are calendar-month fixed effects. Household-by-season effects allow each household's untreated consumption to follow its own seasonal profile, for example because of electric heating. Second, for each installed observation we impute the untreated outcome and the household-month treatment effect:
+\begin{equation}
+\label{eq:bjs_tau}
+    \hat\tau_{it} = Y_{it} - \hat\alpha_{i,s(t)} - \hat\lambda_t, \qquad (i,t)\in\Omega_1.
+\end{equation}
+Third, we average the imputed effects. Let $h\in\{S, SB\}$ denote hardware (solar only or solar plus battery), $g$ one of four installed-panel groups (fewer than 6, 6--8, 9--11, and more than 11 panels), and $m(t)$ the calendar month of year. The annual effect for hardware $h$ in panel group $g$ is
+\begin{equation}
+\label{eq:bjs_annual}
+    \hat\tau^{\mathrm{ann}}_{h,g} = \sum_{m=1}^{12}\frac{1}{N_{h,g,m}}\sum_{(i,t)\in\Omega_1:\,h_i=h,\,g_i=g,\,m(t)=m}\hat\tau_{it},
+\end{equation}
+where $N_{h,g,m}$ is the number of installed observations in the cell. As in \Cref{tab:iv_main}, summing the twelve month-of-year means gives every calendar month equal weight, whatever the timing of installations.
+
+\paragraph{Holding panel count fixed.} Because the panel-group effects are estimated separately, we can choose the aggregation weights after estimation. Let $w_g$ denote the share of solar-plus-battery households in panel group $g$. We evaluate both hardware types at this common panel mix:
+\begin{equation}
+\label{eq:bjs_increment}
+    \hat\tau^{\mathrm{ann}}_{h} = \sum_{g} w_g\,\hat\tau^{\mathrm{ann}}_{h,g},
+    \qquad
+    \hat\Delta = \hat\tau^{\mathrm{ann}}_{SB} - \hat\tau^{\mathrm{ann}}_{S}
+    = \sum_{g} w_g\left(\hat\tau^{\mathrm{ann}}_{SB,g} - \hat\tau^{\mathrm{ann}}_{S,g}\right).
+\end{equation}
+We call $\hat\Delta$ the battery increment. It compares solar-plus-battery and solar-only households with the same distribution of system sizes, so differences in panel count do not enter the comparison. Every estimand is a linear combination of the imputed effects, so we compute standard errors with the conservative variance estimator of \citet{Borusyak2024}, clustered by household. This estimator accounts for estimation error in the imputed untreated outcomes and recenters residuals within installation-cohort-by-event-time cells. We treat the shares $w_g$ as fixed.
+
+\paragraph{Sample.} The sample contains the 845 installed households that reached the phone-screening stage and, as never-treated controls, the 916 households that also reached that stage but did not receive an installation. We restrict controls to households that progressed this far in the program so that they resemble installers more closely than the full randomization frame does. We use the monthly billing panel from June 2023 to August 2026, restricted to months in which every daily reading is actual. All four outcomes have the same usable sample: 60,289 household-months, of which 7,697 are installed months from 811 households with at least one post-installation month. Every hardware-by-panel-group cell is observed in all twelve calendar months (\Cref{fig:bjs_support_panel_groups}), so each annual effect in \Cref{eq:bjs_annual} is defined without extrapolation across months. Three solar-plus-battery households lack a recorded panel count and enter only the unstandardized hardware effects.
+
+\paragraph{Identifying assumptions.} The imputation estimator requires two assumptions. The first is parallel trends: absent installation, each household's outcome equals its household-by-season level plus a calendar-month effect common to all households in the sample. The second is no anticipation: outcomes before installation are unaffected by the coming installation. Installation timing largely reflects random assignment to the first or second program year and installer scheduling, rather than household choice of a particular month. Following \citet{Borusyak2024}, we test both assumptions separately from estimation. We regress untreated outcomes on indicators for each of the six months before installation, with the fixed effects in \Cref{eq:bjs_untreated}, so the lead coefficients measure deviations relative to earlier untreated months. For bills, we do not reject that the six leads are jointly zero for solar-only households ($p = 0.90$) or for solar-plus-battery households ($p = 0.81$), nor that the two lead paths are equal ($p = 0.86$). We do reject that the pre-installation deviation is unrelated to panel count ($p < 0.001$). Each additional panel is associated with a \pounds0.70 lower monthly bill over the six months before installation, or about \pounds8 per year. That is about one-eighth of the post-installation gradient across panel counts among solar-plus-battery households.\footnote{The post-installation gradient is the annual through-origin slope of the imputed effects on panel count, which is \pounds63.80 per panel per year for solar-plus-battery households and \pounds41.56 for solar-only households. For net imports, the pre-installation panel-count deviation is not distinguishable from zero ($p = 0.61$).} Nonrejection of the remaining tests does not establish parallel trends \citep{roth_pretest_2022}.
+
+\paragraph{Interpretation.} Neither the battery nor the number of panels was randomly assigned. The battery increment therefore measures the difference between the installation effects of solar-plus-battery and solar-only households with the same panel mix. It equals the causal effect of adding a battery only if, within each panel group, solar-only households would have gained as much from solar as solar-plus-battery households did. The balance table suggests caution: solar-only households differ in consumption, property value, and energy efficiency, and we hold only panel count fixed. The increment also includes any behavior the battery enables, such as switching to a time-of-use or export tariff.
+
+\subsection{Results}
+\label{ssec:battery_results}
+
+\Cref{fig:bjs_battery_bill} reports the effects on monthly bills. \Cref{fig:bjs_battery_bill_es_solar,fig:bjs_battery_bill_es_battery} plot effects by month relative to installation for each panel group. Before installation, the coefficients for most groups are small relative to the post-installation effects. The exceptions are small solar-plus-battery systems, whose bills drift upward by up to \pounds9 a month in the months before installation, and the solar-only groups, whose thinner cells produce deviations of up to \pounds20 a month in either direction. After installation, effects grow over the first six months for every group. This growth partly reflects the calendar: most installations took place between September and March, so the months after installation run into spring and summer. For this reason, our annual estimates in \Cref{fig:bjs_battery_bill_annual_solar,fig:bjs_battery_bill_annual_battery} sum month-of-year effects rather than averaging over event time.
+
+The two hardware types differ most in how effects scale with system size. Among solar-plus-battery households, the annual bill reduction rises with the number of panels, from \pounds290 for systems with fewer than 6 panels to \pounds902 for systems with more than 11 (\Cref{fig:bjs_battery_bill_annual_battery}). Among solar-only households, it ranges from \pounds343 to \pounds424 with no monotone pattern (\Cref{fig:bjs_battery_bill_annual_solar}). At the smallest system sizes, solar-only households save slightly more than solar-plus-battery households. The month-of-year effects behind these annual estimates are in \Cref{fig:bjs_moy_bill}, and the analogous figures for net imports, imports, and procurement cost are in \Cref{fig:bjs_battery_net,fig:bjs_battery_import,fig:bjs_battery_cost}.
+
+Evaluated at the solar-plus-battery panel mix, solar-only installation reduces annual bills by \pounds373.65 (s.e.\ 24.72) and solar-plus-battery installation by \pounds597.74 (20.41), a battery increment of \pounds224.09 (32.18), or 18.6 percent of the annual bill of never-installed households (\Cref{tab:bjs_aggregate}, Columns 3--5). The battery increment is 497 kWh (117) for annual imports, 389 kWh (166) for net imports, and \pounds136.80 (29.70) for procurement cost. Standardizing the panel mix barely moves the solar-only bill effect (\pounds374.84 unweighted), because solar-only bill effects do not vary systematically with panel count. It moves the solar-only net-import effect from 2,226 to 2,329 kWh. Panel-group estimates for all four outcomes are in \Cref{tab:bjs_annual_att_by_group}.
+
+Two comparisons in \Cref{tab:bjs_aggregate} show how the battery increment depends on the specification. First, using only not-yet-installed households as controls gives a bill increment of \pounds177.58 (35.40) and a net-import increment of 34 kWh (200), so the net-import increment is sensitive to the control group. Without never-installed households, the later calendar months have no untreated observations, and the solar-only effects are identified from fewer households. Second, the IPW-weighted TWFE estimates imply a bill increment of \pounds165.34, smaller than the BJS estimate.
+
+The BJS estimates differ from the LATEs in \Cref{tab:iv_main} in both target and assumptions. They average over all installers rather than compliers, and they rely on parallel trends across installation dates rather than on randomized encouragement. We therefore continue to treat the LATEs as our estimates of the overall effect of installation, and we use the imputation estimator only to compare hardware types at a common system size.
+
+\begin{table}[!h]
+    \caption{Baseline characteristics of solar-only and solar-plus-battery households}
+    \centering
+    \resizebox{.85\textwidth}{!}{
+    \begin{threeparttable}
+        \input{tables/bjs_paper_balance_hardware}
+        \begin{tablenotes}
+            \item \scriptsize \textit{Note}: This table compares the 811 installed households with at least one post-installation month in the imputation sample. The first two columns report means, with standard deviations in brackets. The Difference column reports the solar-only minus solar-plus-battery difference from a regression of each characteristic on a solar-only indicator, with heteroskedasticity-robust standard errors in parentheses. N is the number of households with nonmissing values. Property value and energy rating are taken from the first nonmissing record for each account. Energy rating codes Energy Performance Certificate bands A to G as 1 to 7. Baseline imports sum imported electricity in March and April 2024. The pre-installation monthly bill averages all observed months before the installation month. The joint tests regress the solar-only indicator on all listed characteristics, with and without panel count, in households with complete data and report the $p$-value of the robust Wald test. *** $p<0.01$, ** $p<0.05$, * $p<0.1$.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:bjs_balance_hardware}
+\end{table}
+
+\begin{figure}[!h]
+  \centering
+  \caption{Impact of solar-only and solar-plus-battery installation on bills, by installed-panel group}
+  \label{fig:bjs_battery_bill}
+  \begin{subfigure}[b]{0.64\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_bill_es_solar.pdf}
+    \caption{Solar only: monthly effect by event time}
+    \label{fig:bjs_battery_bill_es_solar}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.32\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_bill_annual_solar.pdf}
+    \caption{Solar only: annual}
+    \label{fig:bjs_battery_bill_annual_solar}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}[b]{0.64\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_bill_es_battery.pdf}
+    \caption{Solar + battery: monthly effect by event time}
+    \label{fig:bjs_battery_bill_es_battery}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.32\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_bill_annual_battery.pdf}
+    \caption{Solar + battery: annual}
+    \label{fig:bjs_battery_bill_annual_battery}
+  \end{subfigure}
+  \par\smallskip
+  \includegraphics[width=.55\linewidth]{figures/bjs_paper_fig_battery_legend.pdf}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} This figure reports imputation estimates \citep{Borusyak2024} of the effect of installation on electricity bills, separately by installed hardware and installed-panel group. The untreated-outcome model includes household-by-season and calendar-month fixed effects and is estimated on never-installed and not-yet-installed household-months. Panels (a) and (c) plot monthly effects by month relative to installation. Pre-installation points are coefficients on lead indicators from a regression of untreated outcomes with the same fixed effects, relative to months more than six months before installation. Post-installation points are means of imputed household-month effects, where month 0 is the installation month. Event time and calendar month are correlated, because most installations took place between September and March. Panels (b) and (d) report annual effects, which sum the twelve month-of-year means of the imputed effects (\Cref{eq:bjs_annual}). Household counts for each group are in \Cref{tab:bjs_annual_att_by_group}. Shaded bands and bars denote 95 percent confidence intervals. Panels (a) and (c) use household-clustered standard errors on the plotted means. Panels (b) and (d) use the conservative imputation variance estimator of \citet{Borusyak2024}, clustered by household.}
+\end{figure}
+
 
 \newpage
 \bibliographystyle{agsm}
@@ -775,6 +881,34 @@ the average of 9.12 panels per installing household mechanically recovers the bi
     \label{tab:iv_financial_health}
 \end{table}
 
+\begin{table}[!h]
+    \caption{Annual imputation estimates by installed hardware and installed-panel group}
+    \centering
+    \resizebox{.9\textwidth}{!}{
+    \begin{threeparttable}
+        \input{tables/bjs_paper_annual_att_by_group}
+        \begin{tablenotes}
+            \item \scriptsize \textit{Note}: This table reports annual imputation estimates \citep{Borusyak2024} of the effect of installation, by installed hardware and installed-panel group (\Cref{eq:bjs_annual}). The untreated-outcome model includes household-by-season and calendar-month fixed effects and is estimated on never-installed and not-yet-installed household-months of phone-addressable households. Each annual effect sums the twelve month-of-year means of the imputed household-month effects. The ``Solar + battery panel mix'' rows weight the four panel-group effects by the share of solar-plus-battery households in each group (17.1, 33.9, 20.1, and 28.8 percent; \Cref{eq:bjs_increment}). Panel C reports the difference between the two panel-mix rows. Three solar-plus-battery households without a recorded panel count are excluded. Procurement cost is the retailer's unit-rate and standing-cost procurement measure. Standard errors, in parentheses, use the conservative imputation variance estimator of \citet{Borusyak2024}, clustered by household.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:bjs_annual_att_by_group}
+\end{table}
+
+\begin{table}[!h]
+    \caption{Aggregate annual effects of solar-only and solar-plus-battery installation: imputation and TWFE estimates}
+    \centering
+    \resizebox{\textwidth}{!}{
+    \begin{threeparttable}
+        \input{tables/bjs_paper_aggregate_estimates}
+        \begin{tablenotes}
+            \item \scriptsize \textit{Note}: This table reports annual effects of installation by installed hardware. Column (1) reports the annual mean outcome among never-installed phone-addressable households, formed by averaging outcomes within each calendar month of year and summing the twelve means, as the annual effects are. Columns (2)--(8) report imputation estimates \citep{Borusyak2024} with household-by-season and calendar-month fixed effects in the untreated-outcome model. Columns (2)--(5) use never-installed and not-yet-installed household-months as controls; Columns (6)--(8) use only not-yet-installed household-months, so installed months after the last installation have no untreated comparison and are excluded. Columns (2) and (6) average over all solar-only households. Columns (3) and (7) weight solar-only panel-group effects by the solar-plus-battery panel-group shares, and Columns (4) and (8) apply the same shares to solar-plus-battery panel-group effects (\Cref{eq:bjs_increment}). Column (5) equals Column (4) minus Column (3). Columns (9)--(11) report TWFE estimates from a regression of each outcome on hardware-specific post-installation indicators interacted with month-of-year indicators, with household and calendar-month fixed effects, on the same sample of 845 installed and 916 never-installed households. Column (10) weights solar-only households by the density ratio from a logit of solar-plus-battery status on property value, baseline estimated annual consumption, and panel count; missing property value and consumption are set to installed-sample medians. Annual TWFE effects sum the twelve month-of-year coefficients. Standard errors, in parentheses, are clustered by household; for the imputation estimates they use the conservative variance estimator of \citet{Borusyak2024}, and for TWFE they account for the covariance among the twelve monthly coefficients.
+        \end{tablenotes}
+    \end{threeparttable}
+    }
+    \label{tab:bjs_aggregate}
+\end{table}
+
 \section{Figures}
 
 \begin{figure}[!h]
@@ -837,6 +971,184 @@ the average of 9.12 panels per installing household mechanically recovers the bi
     \label{fig:monthly_procurement_cost_compare}
   \end{subfigure}
   \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on monthly procurement cost (\pounds), from a specification interacting installation status with month-of-year indicators. Estimates adjust for the exclusion restriction: each month-of-year IV is estimated on the outcome minus $\hat\gamma$ times the encouragement indicator, where $\hat\gamma$ is the estimated effect of encouragement among never-installed households (\Cref{ssec:exclusion_fix}). Confidence intervals are 95\% local-to-zero intervals that incorporate sampling uncertainty in $\hat\gamma$. Panel (b) plots implied monthly procurement cost for installed customers alongside observed mean monthly procurement cost for the baseline comparison group. The ``With installation'' series is constructed by adding the adjusted month-specific effects from panel (a) to the baseline-group mean in each month. Shaded ribbons denote the same 95\% confidence intervals. The corresponding estimates, standard errors, and Romano--Wolf adjusted p-values are reported in \Cref{tab:monthly-outcomes-rw}.}
+\end{figure}
+
+
+
+\begin{figure}[!h]
+  \centering
+  \caption{Installed-panel groups by installed hardware}
+  \label{fig:bjs_hist_panels}
+  \includegraphics[width=.8\linewidth]{figures/bjs_paper_fig_hist_panels.pdf}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} This figure shows the distribution of installed-panel groups among the 808 installed households in the imputation sample with a recorded panel count, separately for solar-only and solar-plus-battery installations. Bars report the share of households in each group; labels report the number of households. Panel counts of 0 and 33 are recoded to missing.}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+  \caption{Installed households with imputed effects, by installed-panel group and month of year}
+  \label{fig:bjs_support_panel_groups}
+  \includegraphics[width=\linewidth]{figures/bjs_fig_support_panel_groups_nyt_nt_bill.pdf}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Each cell reports the number of distinct installed households with an imputed treatment effect in that calendar month of year and installed-panel group. Shading uses a logarithmic scale. The usable samples are identical for all four outcomes, so the figure applies to bills, net imports, imports, and procurement cost. The thinnest cells are solar-only systems with more than 11 panels in July and August, with three households each.}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+  \caption{Impact of solar-only and solar-plus-battery installation on net imports, by installed-panel group}
+  \label{fig:bjs_battery_net}
+  \begin{subfigure}[b]{0.64\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_consumption_net_es_solar.pdf}
+    \caption{Solar only: monthly effect by event time}
+    \label{fig:bjs_battery_net_es_solar}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.32\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_consumption_net_annual_solar.pdf}
+    \caption{Solar only: annual}
+    \label{fig:bjs_battery_net_annual_solar}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}[b]{0.64\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_consumption_net_es_battery.pdf}
+    \caption{Solar + battery: monthly effect by event time}
+    \label{fig:bjs_battery_net_es_battery}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.32\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_consumption_net_annual_battery.pdf}
+    \caption{Solar + battery: annual}
+    \label{fig:bjs_battery_net_annual_battery}
+  \end{subfigure}
+  \par\smallskip
+  \includegraphics[width=.55\linewidth]{figures/bjs_paper_fig_battery_legend.pdf}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} This figure is analogous to \Cref{fig:bjs_battery_bill}, with net imports (kWh) as the outcome. Net imports are imports minus exports.}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+  \caption{Impact of solar-only and solar-plus-battery installation on imports, by installed-panel group}
+  \label{fig:bjs_battery_import}
+  \begin{subfigure}[b]{0.64\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_consumption_import_es_solar.pdf}
+    \caption{Solar only: monthly effect by event time}
+    \label{fig:bjs_battery_import_es_solar}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.32\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_consumption_import_annual_solar.pdf}
+    \caption{Solar only: annual}
+    \label{fig:bjs_battery_import_annual_solar}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}[b]{0.64\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_consumption_import_es_battery.pdf}
+    \caption{Solar + battery: monthly effect by event time}
+    \label{fig:bjs_battery_import_es_battery}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.32\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_consumption_import_annual_battery.pdf}
+    \caption{Solar + battery: annual}
+    \label{fig:bjs_battery_import_annual_battery}
+  \end{subfigure}
+  \par\smallskip
+  \includegraphics[width=.55\linewidth]{figures/bjs_paper_fig_battery_legend.pdf}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} This figure is analogous to \Cref{fig:bjs_battery_bill}, with imports (kWh) as the outcome.}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+  \caption{Impact of solar-only and solar-plus-battery installation on procurement cost, by installed-panel group}
+  \label{fig:bjs_battery_cost}
+  \begin{subfigure}[b]{0.64\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_total_cost_es_solar.pdf}
+    \caption{Solar only: monthly effect by event time}
+    \label{fig:bjs_battery_cost_es_solar}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.32\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_total_cost_annual_solar.pdf}
+    \caption{Solar only: annual}
+    \label{fig:bjs_battery_cost_annual_solar}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}[b]{0.64\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_total_cost_es_battery.pdf}
+    \caption{Solar + battery: monthly effect by event time}
+    \label{fig:bjs_battery_cost_es_battery}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.32\linewidth}
+    \includegraphics[width=\linewidth]{figures/bjs_paper_fig_battery_total_cost_annual_battery.pdf}
+    \caption{Solar + battery: annual}
+    \label{fig:bjs_battery_cost_annual_battery}
+  \end{subfigure}
+  \par\smallskip
+  \includegraphics[width=.55\linewidth]{figures/bjs_paper_fig_battery_legend.pdf}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} This figure is analogous to \Cref{fig:bjs_battery_bill}, with procurement cost (\pounds) as the outcome. Procurement cost is the retailer's unit-rate and standing-cost procurement measure.}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+  \caption{Month-of-year effects on bills, by installed hardware and installed-panel group}
+  \label{fig:bjs_moy_bill}
+  \begin{subfigure}[b]{0.8\textwidth}
+    \includegraphics[width=\linewidth]{figures/bjs_fig_moy_panel_groups_solar_nyt_nt_bill.pdf}
+    \caption{Solar only}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}[b]{0.8\textwidth}
+    \includegraphics[width=\linewidth]{figures/bjs_fig_moy_panel_groups_battery_nyt_nt_bill.pdf}
+    \caption{Solar plus battery}
+  \end{subfigure}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Each point is the mean imputed household-month effect of installation on monthly bills (\pounds) in that calendar month of year and installed-panel group \citep{Borusyak2024}. The twelve points for each group sum to the annual effect in \Cref{tab:bjs_annual_att_by_group}. Both panels share a vertical axis. Shaded bands are pointwise 95 percent confidence intervals from household-clustered standard errors on the plotted means, with $t$ critical values on households minus one degrees of freedom; they omit estimation error in the imputed untreated outcomes. Some solar-only cells contain three to six households (\Cref{fig:bjs_support_panel_groups}).}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+  \caption{Month-of-year effects on net imports, by installed hardware and installed-panel group}
+  \label{fig:bjs_moy_net}
+  \begin{subfigure}[b]{0.8\textwidth}
+    \includegraphics[width=\linewidth]{figures/bjs_fig_moy_panel_groups_solar_nyt_nt_consumption_net.pdf}
+    \caption{Solar only}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}[b]{0.8\textwidth}
+    \includegraphics[width=\linewidth]{figures/bjs_fig_moy_panel_groups_battery_nyt_nt_consumption_net.pdf}
+    \caption{Solar plus battery}
+  \end{subfigure}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Each point is the mean imputed household-month effect of installation on monthly net imports (kWh) in that calendar month of year and installed-panel group \citep{Borusyak2024}. The twelve points for each group sum to the annual effect in \Cref{tab:bjs_annual_att_by_group}. Both panels share a vertical axis. Shaded bands are pointwise 95 percent confidence intervals from household-clustered standard errors on the plotted means, with $t$ critical values on households minus one degrees of freedom; they omit estimation error in the imputed untreated outcomes. Some solar-only cells contain three to six households (\Cref{fig:bjs_support_panel_groups}).}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+  \caption{Month-of-year effects on imports, by installed hardware and installed-panel group}
+  \label{fig:bjs_moy_import}
+  \begin{subfigure}[b]{0.8\textwidth}
+    \includegraphics[width=\linewidth]{figures/bjs_fig_moy_panel_groups_solar_nyt_nt_consumption_import.pdf}
+    \caption{Solar only}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}[b]{0.8\textwidth}
+    \includegraphics[width=\linewidth]{figures/bjs_fig_moy_panel_groups_battery_nyt_nt_consumption_import.pdf}
+    \caption{Solar plus battery}
+  \end{subfigure}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Each point is the mean imputed household-month effect of installation on monthly imports (kWh) in that calendar month of year and installed-panel group \citep{Borusyak2024}. The twelve points for each group sum to the annual effect in \Cref{tab:bjs_annual_att_by_group}. Both panels share a vertical axis. Shaded bands are pointwise 95 percent confidence intervals from household-clustered standard errors on the plotted means, with $t$ critical values on households minus one degrees of freedom; they omit estimation error in the imputed untreated outcomes. Some solar-only cells contain three to six households (\Cref{fig:bjs_support_panel_groups}).}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+  \caption{Month-of-year effects on procurement cost, by installed hardware and installed-panel group}
+  \label{fig:bjs_moy_cost}
+  \begin{subfigure}[b]{0.8\textwidth}
+    \includegraphics[width=\linewidth]{figures/bjs_fig_moy_panel_groups_solar_nyt_nt_total_cost.pdf}
+    \caption{Solar only}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}[b]{0.8\textwidth}
+    \includegraphics[width=\linewidth]{figures/bjs_fig_moy_panel_groups_battery_nyt_nt_total_cost.pdf}
+    \caption{Solar plus battery}
+  \end{subfigure}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Each point is the mean imputed household-month effect of installation on monthly procurement cost (\pounds) in that calendar month of year and installed-panel group \citep{Borusyak2024}. The twelve points for each group sum to the annual effect in \Cref{tab:bjs_annual_att_by_group}. Both panels share a vertical axis. Shaded bands are pointwise 95 percent confidence intervals from household-clustered standard errors on the plotted means, with $t$ critical values on households minus one degrees of freedom; they omit estimation error in the imputed untreated outcomes. Some solar-only cells contain three to six households (\Cref{fig:bjs_support_panel_groups}).}
 \end{figure}
 
 
