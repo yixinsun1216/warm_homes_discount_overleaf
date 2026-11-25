@@ -1,0 +1,288 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usetheme[progressbar=frametitle]{metropolis}
+\metroset{block=fill}
+
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.96]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{threeparttable}
+\usepackage{xcolor}
+
+\definecolor{NavyBlue}{HTML}{262C42}
+\definecolor{AccentBlue}{HTML}{007F88}
+\definecolor{SoftGray}{HTML}{F2F3F5}
+
+\setbeamercolor{normal text}{fg=NavyBlue,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=NavyBlue}
+\setbeamercolor{progress bar}{fg=AccentBlue,bg=SoftGray}
+\setbeamercolor{itemize item}{fg=AccentBlue}
+\setbeamercolor{itemize subitem}{fg=AccentBlue}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frame numbering}[fraction]
+\setbeamertemplate{footline}[frame number]
+
+\newcommand{\exhibit}[1]{%
+  {\scriptsize\bfseries\color{AccentBlue}\MakeUppercase{#1}}\par\vspace{0.15cm}%
+}
+
+\newcommand{\resultnote}[1]{%
+  \vspace{0.1cm}
+  {\fontsize{5.7}{6.5}\selectfont\color{NavyBlue}#1}
+}
+
+
+\usepackage{amsmath,amssymb}
+\newcommand{\GBP}{\ifmmode\text{\pounds}\else\pounds\fi}
+\setbeamercolor{button}{bg=AccentBlue,fg=white}
+\newcommand{\slidenote}[1]{\par\vspace{0.15cm}{\fontsize{7}{8}\selectfont #1\par}}
+\begin{document}
+
+\begin{frame}[plain]
+  \vfill
+  {\LARGE\bfseries Encouragement and the exclusion restriction\par}
+  \vspace{0.55cm}
+  {\color{AccentBlue}\rule{\linewidth}{0.6pt}}
+  \vspace{0.55cm}
+  {\normalsize Direct effects, a possible adjustment, and updated evidence\par}
+  {\normalsize 23 November 2026\par}
+  \vfill
+\end{frame}
+
+\begin{frame}{Potential exclusion restriction violation}
+  \relax
+  Using encouragement as an instrument assumes that contact affects electricity outcomes only through installation.
+  \begin{itemize}
+    \setlength{\itemsep}{0.22cm}
+    \item The invitation may prompt households to reconsider energy use, including those who never install.
+    \item Households whose properties were unsuitable received information about other support, including insulation, boiler replacement, and energy advice.
+  \end{itemize}
+  A direct effect of contact would enter the reduced form and be attributed to installation.
+  \slidenote{A plausible channel is a threat to identification. It does not establish that the exclusion restriction fails.}
+\end{frame}
+
+\begin{frame}[label=adjustment]{Debiasing the encouragement IV}
+  \relax
+  \begin{enumerate}
+    \setlength{\itemsep}{0.24cm}
+    \item Estimate the effect of encouragement among households that never received an installation. Their installation first stage is zero.
+    \item Subtract that estimated direct effect from each household's outcome, then run the same IV.
+    \item Allow the standard errors to reflect uncertainty in the estimated direct effect.
+  \end{enumerate}
+  \medskip
+  This requires parallel untreated trends in the selected never-installed sample and a direct effect that transfers to the main IV sample.
+  \medskip
+  \hyperlink{method-model}{\beamerbutton{Full method and assumptions}}
+  \slidenote{Conley, Hansen and Rossi (2012), \textit{Plausibly Exogenous}; van Kippersluis and Rietveld (2018), \textit{Beyond plausibly exogenous}.}
+\end{frame}
+
+\begin{frame}[label=early-comparison]{Comparison over a common early window}
+  \relax
+  \exhibit{Monthly effects, March 2024--August 2025}
+  \centering
+  {\small\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{lcccc}
+  \toprule
+  & Adjusted IV & Waitlist & BJS DiD & Unadjusted IV \\
+  \midrule
+  Imports (kWh) & \shortstack{$-141.12$\\$(48.98)$} & \shortstack{$-142.57$\\$(13.33)$} & \shortstack{$-145.43$\\$(8.10)$} & \shortstack{$-191.30$\\$(34.58)$} \\
+  Net imports (kWh) & \shortstack{$-386.97$\\$(50.44)$} & \shortstack{$-382.23$\\$(17.23)$} & \shortstack{$-387.10$\\$(12.83)$} & \shortstack{$-437.37$\\$(36.56)$} \\
+  Bills (\GBP) & \shortstack{$-78.66$\\$(11.76)$} & \shortstack{$-77.62$\\$(3.63)$} & \shortstack{$-79.09$\\$(2.53)$} & \shortstack{$-89.79$\\$(8.42)$} \\
+  Procurement (\GBP) & \shortstack{$-47.05$\\$(9.59)$} & \shortstack{$-47.57$\\$(2.95)$} & \shortstack{$-47.70$\\$(2.03)$} & \shortstack{$-56.32$\\$(6.84)$} \\
+  \midrule
+  Observations & 581,688 & 27,320 & 30,389 & 581,688 \\
+  \bottomrule
+  \end{tabular}}
+  \slidenote{Common March-2024--August-2025 window, before second-year installations. Effects are monthly; samples and estimands differ. Household-clustered SEs in parentheses; adjusted IV uses local-to-zero SEs.}
+  \hyperlink{designs}{\beamerbutton{Designs and assumptions}}\quad\hyperlink{full-comparison}{\beamerbutton{Full comparison table}}
+\end{frame}
+
+\begin{frame}{What the early-window comparison tells us}
+  \relax
+  \begin{itemize}
+    \setlength{\itemsep}{0.25cm}
+    \item Monthly bill effects: adjusted IV $-\GBP78.66$, waitlist $-\GBP77.62$, BJS $-\GBP79.09$, unadjusted IV $-\GBP89.79$.
+    \item The adjusted IV is closer to the waitlist and BJS estimates for each outcome.
+    \item This agreement is a cross-check. Waitlist IV targets a different complier group; BJS targets installed households and requires parallel trends.
+  \end{itemize}
+  \medskip
+  The early-window bill direct effect is $-\GBP0.52$ per month (SE $\GBP0.38$). It is imprecise.
+\end{frame}
+
+\begin{frame}[label=update]{Three additional months of data}
+  \relax
+  \exhibit{Three additional months after June 2026}
+  Relative to the June-2026 analysis, July--September add a further quarter of follow-up. Some usable October records also enter the current extract.
+  \medskip
+  \begin{center}
+  \begin{tabular}{lcc}
+  \toprule
+  Never-installed bill effect & Estimate & SE \\
+  \midrule
+  Previous full sample & $-\GBP0.27$ & $\GBP0.34$ \\
+  Updated full sample & $-\GBP0.15$ & $\GBP0.35$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  The updated estimate is close to zero. Its approximate 95\% interval is $[-\GBP0.84,\,\GBP0.54]$ per month, so it does not establish absence of bias.
+  \slidenote{Previous full-sample values: Overleaf af1d7b8, referenced by root commit e5c0739. The early-window comparison on the preceding slides ends in August 2025 and is a separate exercise. The update also revises existing billing records, so differences between vintages cannot be attributed solely to added months.}
+  \hyperlink{zero-test}{\beamerbutton{All outcomes and bias amplification}}
+\end{frame}
+
+\begin{frame}[label=annual-results]{Updated annual effects: adjusted and unadjusted IV}
+  \relax
+  \centering
+  {\small\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{12pt}
+  \begin{tabular}{lcc}
+  \toprule
+  Annual effect & Adjusted IV & Unadjusted IV \\
+  \midrule
+  Imports (kWh) & \shortstack{$-1,240.73$\\$(676.58)$} & \shortstack{$-1,509.88$\\$(523.76)$} \\
+  Net imports (kWh) & \shortstack{$-2,830.19$\\$(680.38)$} & \shortstack{$-3,106.51$\\$(528.53)$} \\
+  Bills (\GBP) & \shortstack{$-618.53$\\$(161.21)$} & \shortstack{$-661.80$\\$(125.46)$} \\
+  Procurement (\GBP) & \shortstack{$-301.54$\\$(175.14)$} & \shortstack{$-371.40$\\$(145.58)$} \\
+  \bottomrule
+  \end{tabular}}
+  \slidenote{From iv\_main: 764,939 observations, household and calendar-month FE, cohort rollout periods excluded. Parentheses: SEs, including direct-effect uncertainty for adjusted IV.}
+  \medskip
+  {\small BJS solar + battery: imports $-1,223.91$ kWh, net imports $-2,797.83$ kWh, bills $-\GBP621.37$, procurement cost $-\GBP377.29$.}
+  \slidenote{BJS targets an ATT among phone-addressable households, with household-by-season FE. IV targets an encouragement LATE.}
+  \hyperlink{bjs-aggregate}{\beamerbutton{BJS and TWFE by hardware}}\quad\hyperlink{full-annual}{\beamerbutton{Full iv\_main table}}
+\end{frame}
+
+\appendix
+\section{Appendix}
+
+\begin{frame}[label=method-model]{Debiasing method: model and identification}
+  \relax
+  Allow a constant monthly direct effect of encouragement:
+  \[
+  Y_{it}=\sum_{m=1}^{12}\beta_m I_{it}D_t^m+\gamma E_{it}
+       +\mu_i+\delta_t+u_{it}.
+  \]
+  \begin{itemize}
+    \item $I_{it}$: installation indicator. $E_{it}$: encouragement exposure. $D_t^m$: month-of-year indicator.
+    \item Instruments: the twelve $E_{it}D_t^m$ interactions. Household and calendar-month fixed effects enter both stages.
+    \item Standard IV imposes $\gamma=0$. Estimating an unrestricted $\gamma$ alongside the twelve treatment effects requires extra identifying information.
+  \end{itemize}
+  Annual effect: $\beta^{\mathrm{ann}}=\sum_m\beta_m$, with covariance-aware inference.
+  \medskip
+  \hyperlink{adjustment}{\beamerbutton{Back to main slides}}
+  \hyperlink{method-gamma}{\beamerbutton{Estimating the direct effect}}
+\end{frame}
+
+\begin{frame}[label=method-gamma]{Debiasing method: estimating the direct effect}
+  \relax
+  In the never-installed sample, estimate
+  \[
+  Y_{it}=\gamma E_{it}+\mu_i+\delta_t+v_{it}.
+  \]
+  \begin{itemize}
+    \setlength{\itemsep}{0.15cm}
+    \item No installation means a zero first stage, following van Kippersluis and Rietveld (2018).
+    \item Conditioning on eventual non-installation is post-randomization selection. It removes compliers from the encouraged arm and changes the arms' composition.
+    \item Household fixed effects absorb fixed differences. Identification still requires parallel untreated trends and no differential time-varying shocks in this selected sample.
+    \item Applying $\hat\gamma$ to the main IV assumes the direct effect transfers across samples and is constant across months and cohorts.
+  \end{itemize}
+  \hyperlink{method-inference}{\beamerbutton{Adjustment and inference}}
+  \hyperlink{adjustment}{\beamerbutton{Back to main slides}}
+\end{frame}
+
+\begin{frame}[label=method-inference]{Debiasing method: adjustment and uncertainty}
+  \relax
+  Following Conley, Hansen and Rossi (2012), form
+  \[
+     Y^*_{it}=Y_{it}-\hat\gamma E_{it}.
+  \]
+  Re-estimate the same twelve-instrument IV on $Y^*_{it}$ and sum its twelve month-of-year coefficients.
+  \[
+    \widehat V_{\mathrm{LTZ}}=
+    \widehat V_{\mathrm{IV},\,\gamma\ \mathrm{known}}
+       +A^2\widehat{\operatorname{Var}}(\hat\gamma),
+    \qquad A=\frac{\partial\hat\beta^{\mathrm{ann}}}{\partial\gamma}.
+  \]
+  \begin{itemize}
+    \item The estimate is linear in $\gamma$. The code computes $A$ exactly by shifting $\gamma$ by one.
+    \item The implementation uses the local-to-zero variance convention, omitting a covariance term between the IV and $\hat\gamma$, which share households.
+    \item Updated adjusted Romano--Wolf tests use joint Gaussian stepdown draws including cross-outcome uncertainty in $\hat\gamma$.
+  \end{itemize}
+  \hyperlink{adjustment}{\beamerbutton{Back to main slides}}
+\end{frame}
+
+\begin{frame}[label=designs]{Comparison designs and their assumptions}
+  \relax
+  {\small
+  \textbf{Adjusted encouragement IV.} Full randomized frame. Estimate $\gamma$ on never-installed households in the same early window. Requires parallel untreated trends in that selected sample and transfer of the direct effect.\par\medskip
+  \textbf{Waitlist IV.} Phone-addressable households. Instrument installation with randomized year. Common contact effects difference out, but effects that differ by cohort can remain. Requires the waitlist IV assumptions.\par\medskip
+  \textbf{BJS DiD.} Installed phone-addressable households, with not-yet-installed and never-installed phone-addressable controls. Household-by-season and calendar-month FE. Exclude installed rollout months from effect averages. Requires parallel untreated trends.\par\medskip
+  \textbf{Unadjusted encouragement IV.} Same sample as adjusted IV. Imposes the exclusion restriction, $\gamma=0$.\par}
+  \medskip
+  \hyperlink{annual-results}{\beamerbutton{Annual results}}
+  \hyperlink{adjustment}{\beamerbutton{Back to main slides}}
+\end{frame}
+
+\begin{frame}[label=zero-test]{Updated zero-first-stage test and implied bias}
+  \relax
+  \centering
+  \resizebox*{!}{0.43\textheight}{\input{exhibits_exclusion_restriction/exclusion_zero_test.tex}}
+  \slidenote{Never-installed households, March 2024 onward, excluding cohort rollout periods. Household and calendar-month fixed effects; household-clustered SEs. Encouragement exposure begins April 2025 for SY14 and April 2026 for SY15.}
+  \medskip
+  {\small A small first stage amplifies a direct effect: approximately $\mathrm{Bias}\simeq\gamma/\pi$. With $\gamma=-\GBP0.15$ and $\pi\simeq0.042$, this is about $-\GBP3.6$ per month. The exact annual adjustment in the main model is $\GBP43.27$.}
+  \medskip
+  \hyperlink{update}{\beamerbutton{Back to data update}}
+\end{frame}
+
+\begin{frame}[label=bjs-aggregate]{Annual effects by hardware: imputation and TWFE}
+  \relax
+  \exhibit{Aggregate annual effects of solar-only and solar-plus-battery installation}
+  \centering
+  \resizebox*{!}{0.40\textheight}{\input{exhibits_exclusion_restriction/bjs_paper_aggregate_estimates.tex}}
+  \slidenote{BJS columns use never-installed and not-yet-installed phone-addressable controls, household-by-season and calendar-month fixed effects, and exclude installed rollout months from effect averages. S+B mix applies solar-plus-battery panel-group shares to both hardware groups. Battery increment is column (4) minus (3). TWFE uses household and calendar-month fixed effects and retains installed rollout months. IPW weights solar-only households using property value, baseline consumption, and panel count. These hardware comparisons require additional assumptions because hardware and panel count were not randomized.}
+  \medskip
+  \hyperlink{annual-results}{\beamerbutton{Back to main annual effects}}
+\end{frame}
+
+
+\begin{frame}[label=full-comparison]{Common early window: full comparison table}
+  \relax
+  \centering
+  \resizebox*{!}{0.78\textheight}{\input{exhibits_exclusion_restriction/exclusion_design_comparison.tex}}
+  \par\hyperlink{early-comparison}{\beamerbutton{Back to early-window comparison}}
+\end{frame}
+
+\begin{frame}[label=full-annual]{Adjusted and unadjusted IV: full main table}
+  \relax
+  \centering
+  \resizebox{\linewidth}{!}{\input{exhibits_exclusion_restriction/iv_main.tex}}
+  \slidenote{Original eight-column iv\_main table. Adjusted columns use local-to-zero SEs and Gaussian stepdown p-values including direct-effect uncertainty. Unadjusted updated Romano--Wolf values were unavailable in the saved comparison table and appear as dashes.}
+  \par\hyperlink{annual-results}{\beamerbutton{Back to main annual effects}}
+\end{frame}
+
+
+\begin{frame}{Other exclusion-adjusted specifications}
+  \relax
+  \small
+  {\small
+  \begin{tabular}{lrrrr}
+  \toprule
+  & Imports & Net imports & Bills & Procurement \\
+  & kWh & kWh & \GBP & \GBP \\
+  \midrule
+  Billing, monthly & $-118.49$ & $-293.83$ & $-61.55$ & $-34.40$ \\
+  Smart meter, monthly & $-129.95$ & $-292.29$ & -- & -- \\
+  Smart meter, annual & $-1,225.95$ & $-2,526.52$ & -- & -- \\
+  Per panel, annual & $-138.84$ & $-316.02$ & $-69.12$ & $-33.68$ \\
+  \bottomrule
+  \end{tabular}}
+  \medskip
+  \begin{itemize}
+    \item Smart-meter robustness uses baseline smart-meter households and complete monthly totals from half-hourly data. It re-estimates $\gamma$ on never-installed households in that sample.
+    \item The panel-dose IV uses the billing-sample $\gamma$ and local-to-zero SEs. It normalizes the bundled-installation LATE by panel exposure.
+    \item Seasonal estimates apply the same adjustment to each month of year. Annual effects sum the twelve coefficients.
+  \end{itemize}
+  \hyperlink{annual-results}{\beamerbutton{Back to main annual effects}}
+\end{frame}
+
+\end{document}

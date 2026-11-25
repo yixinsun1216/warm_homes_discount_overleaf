@@ -1,8 +1,8 @@
-Sample: 476 encouraged solar-plus-battery households with a recorded installation, a baseline smart meter, and half-hourly observations both before and after installation. Cohort rollout windows and weeks from 01 July 2026 onward are excluded.
-Post-installation household-weeks by import tariff: Non-solar import = 13,868 household-weeks across 374 households; TOU =  4,270 household-weeks across 129 households; Managed control =  1,857 household-weeks across 45 households.
+Sample: 477 encouraged solar-plus-battery households with a recorded installation, a baseline smart meter, and half-hourly observations both before and after installation. Cohort rollout windows and weeks from 01 November 2026 onward are excluded.
+Post-installation household-weeks by import tariff: Non-solar import = 18,903 household-weeks across 376 households; TOU =  5,862 household-weeks across 129 households; Managed control =  2,484 household-weeks across 45 households.
 Specification: for each of the 48 half-hours separately, half-hourly kWh on three post-installation indicators, one per current import tariff, with household and week fixed effects and standard errors clustered on household. Tariff type varies at the household-week level, so a household that switches tariffs contributes to each series in the weeks it is on that tariff. Export half-hours with no recorded outflow are set to zero on the balanced household-week-half-hour grid.
-Mean tariff-peak (16:00-19:00) import effect by tariff: Non-solar import = -0.246; TOU = -0.259; Managed control = -0.278.
-Mean tariff-peak (16:00-19:00) export effect by tariff: Non-solar import = 0.193; TOU = 0.339; Managed control = 0.591.
-Mean system-peak (16:00-20:00) import effect by tariff: Non-solar import = -0.235; TOU = -0.245; Managed control = -0.254.
-Mean system-peak (16:00-20:00) export effect by tariff: Non-solar import = 0.151; TOU = 0.261; Managed control = 0.450.
+Mean tariff-peak (16:00-19:00) import effect by tariff: Non-solar import = -0.246; TOU = -0.258; Managed control = -0.270.
+Mean tariff-peak (16:00-19:00) export effect by tariff: Non-solar import = 0.184; TOU = 0.315; Managed control = 0.553.
+Mean system-peak (16:00-20:00) import effect by tariff: Non-solar import = -0.235; TOU = -0.244; Managed control = -0.248.
+Mean system-peak (16:00-20:00) export effect by tariff: Non-solar import = 0.144; TOU = 0.241; Managed control = 0.421.
 These are descriptive associations, not causal effects of tariffs. Current import tariff is a post-treatment choice, so each series combines the tariff schedule with selection into switching, and no instrument identifies tariff-specific installation effects because encouragement does not predict which tariff a household chooses.

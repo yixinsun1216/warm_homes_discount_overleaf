@@ -1,0 +1,25 @@
+\begin{tabular}{lcccccccc}
+   \tabularnewline \midrule \midrule
+    & \multicolumn{4}{c}{Adjusted IV} & \multicolumn{4}{c}{Unadjusted IV} \\
+   \cmidrule(lr){2-5} \cmidrule(lr){6-9}
+   Dependent Variable & Import kWh & Net kWh & Bill (£) & Procurement cost (£) & Import kWh & Net kWh & Bill (£) & Procurement cost (£) \\
+   Model: & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+   \midrule
+   \emph{Variables} \\
+   Received Install & -1,240.73$^{*}$ & -2,830.19$^{***}$ & -618.53$^{***}$ & -301.54$^{*}$ & -1,509.88$^{***}$ & -3,106.51$^{***}$ & -661.80$^{***}$ & -371.40$^{**}$ \\
+    & (676.58) & (680.38) & (161.21) & (175.14) & (523.76) & (528.53) & (125.46) & (145.58) \\
+    & [0.107] & [$<$0.001] & [$<$0.001] & [0.107] & [--] & [--] & [--] & [--] \\
+   \midrule
+   \emph{Fixed-effects} \\
+   Household & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+   Calendar month & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+   \midrule
+   \emph{Fit statistics} \\
+   $\hat\gamma$ (monthly) & -0.93 & -0.96 & -0.15 & -0.24 & -- & -- & -- & -- \\
+    & (1.49) & (1.49) & (0.35) & (0.34) &  &  &  &  \\
+   Baseline mean & 4,289.21 & 4,289.10 & 1,174.47 & 1,018.11 & 4,289.21 & 4,289.10 & 1,174.47 & 1,018.11 \\
+   Observations & 764,939 & 764,939 & 764,939 & 764,939 & 764,939 & 764,939 & 764,939 & 764,939 \\
+   Min. monthly 1st-stage Wald & 15.15 & 15.15 & 15.15 & 15.15 & 15.15 & 15.15 & 15.15 & 15.15 \\
+   \midrule \midrule
+\end{tabular}
+
