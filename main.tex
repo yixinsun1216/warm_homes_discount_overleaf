@@ -573,7 +573,7 @@ where $N_{h,g,m}$ is the number of installed observations in the cell. As in \Cr
 
 \paragraph{Interpretation.} Neither the battery nor the number of panels was randomly assigned. The battery increment therefore measures the difference between the installation effects of solar-plus-battery and solar-only households with the same panel mix. The increment equals the causal effect of a battery only if, holding panel count fixed, the effect of solar alone would have been the same in both groups, so that solar-only households save what solar-plus-battery households would have saved without their battery. The balance table suggests caution, as the solar-only households differ in consumption, property value, and energy efficiency. The incremental value of the battery also includes any behavior the battery enables, such as switching to a time-of-use or export tariff.
 
-\subsection{BJS results}
+\subsection{Results: additional value of battery}
 \label{ssec:battery_results}
 
 After installation, bills drop sharply across all groups (\Cref{fig:bjs_battery_bill_es_solar,fig:bjs_battery_bill_es_battery}). This growth partly reflects seasonality, as most installations took place between September and March, so the months after installation run into spring and summer. To account for heterogeneity by seasonality, our annual estimates in \Cref{fig:bjs_battery_bill_annual_solar,fig:bjs_battery_bill_annual_battery} aggregate month-of-year effects rather than averaging over event time. We see similar patterns for imports, net imports, and procurement costs (\Cref{fig:bjs_battery_import}, \Cref{fig:bjs_battery_net}, \Cref{fig:bjs_battery_cost}).
@@ -583,9 +583,6 @@ The two hardware types differ most in how effects scale with system size. Among 
 Evaluated at the solar-plus-battery panel mix, solar-only installation reduces annual bills by \pounds371.36 (s.e.\ 23.95) and solar-plus-battery installation by \pounds621.37 (24.09), a battery increment of \pounds250.01 (34.56), or 20.8 percent of the annual bill of never-installed households (\Cref{tab:bjs_aggregate}, Columns 3--5). The battery increment is 509 kWh (127) for annual imports, 368 kWh (162) for net imports, and \pounds152.21 (36.07) for procurement cost. Standardizing the panel mix barely moves the solar-only bill effect (\pounds382.87 unweighted), because solar-only bill effects do not vary systematically with panel count. It moves the solar-only net-import effect from 2,331 to 2,430 kWh. Panel-group estimates for all four outcomes are in \Cref{tab:bjs_annual_att_by_group}.
 
 The IPW-weighted TWFE estimates in \Cref{tab:bjs_aggregate} imply a bill increment of \pounds173.97, smaller than the BJS estimate.
-
-% REVIEW F06: The approximately 3.2-times result applies to peak import reductions. Net-import reductions have a different ratio, and neither ratio establishes that all system or welfare benefits triple.
-For baseline-smart-meter households, we also estimated the 16:00--19:00 peak outcome directly using the weekly BJS imputation design (\Cref{tab:bjs_intraday_peak}). At the solar-plus-battery panel mix, the estimated peak-import reduction was 0.127 kW for solar only and 0.405 kW for solar plus battery, approximately 3.2 times as large. The battery increment was 0.278 kW (s.e.\ 0.038). The corresponding net-import reductions were 0.296 and 0.727 kW. These hardware contrasts require the additional identifying assumptions described above; the ratio of point estimates does not measure a ratio of total system benefits.
 
 The BJS estimates differ from the LATEs in \Cref{tab:iv_main} in both target and assumptions. They average over all installers rather than compliers, and they rely on parallel trends across installation dates rather than on randomized encouragement. We therefore continue to treat the LATEs as our estimates of the overall effect of installation, and we use the imputation estimator only to compare hardware types at a common system size.
 
@@ -624,6 +621,62 @@ The BJS estimates differ from the LATEs in \Cref{tab:iv_main} in both target and
 
 % REVIEW F08: This existing author note proposes hardware-specific rebound and tariff explanations. The aggregate rebound calculation does not test those mechanisms.
 \textcolor{red}{Flat gradient for effects from solar-only with imports and net imports for - can be explained if rebound is larger for solar only customers and increasing with array size. For bills, it can just be that households are on better tariffs }
+
+\subsection{Results: value of battery for intraday impacts}
+\label{ssec:battery_intraday}
+
+For baseline-smart-meter households, \Cref{fig:bjs_intraday_hardware} compares the estimated half-hourly import and export effects of solar only and solar plus battery at the same panel-count mix. \Cref{fig:bjs_intraday_panels} shows the corresponding hourly effects by panel group. We estimate the 16:00--19:00 peak outcome directly using the weekly BJS imputation design (\Cref{tab:bjs_intraday_peak}).
+
+% REVIEW F06: The approximately 3.2-times result applies to peak import reductions. Net-import reductions have a different ratio, and neither ratio establishes that all system or welfare benefits triple.
+At the solar-plus-battery panel mix, the estimated peak-import reduction was 0.127 kW for solar only and 0.405 kW for solar plus battery, approximately 3.2 times as large. The battery increment was 0.278 kW (s.e.\ 0.038). The corresponding net-import reductions were 0.296 and 0.727 kW. These hardware contrasts require the additional identifying assumptions described above; the ratio of point estimates does not measure a ratio of total system benefits.
+
+\begin{figure}[!htbp]
+  \centering
+  \caption{Intraday effects of installation, by hardware}
+  \label{fig:bjs_intraday_hardware}
+  \begin{subfigure}[b]{0.8\textwidth}
+    \centering
+    \caption{Imports}
+    \includegraphics[width=\linewidth]{figures/bjs_intraday_hardware_import.pdf}
+  \end{subfigure}
+  \par\smallskip
+  \begin{subfigure}[b]{0.8\textwidth}
+    \centering
+    \caption{Exports}
+    \includegraphics[width=\linewidth]{figures/bjs_intraday_hardware_export.pdf}
+  \end{subfigure}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} The figure reports BJS imputation estimates of installation effects on mean electricity imports and exports in kWh per half-hour. Solar-only effects are standardized to the panel-count distribution of solar-plus-battery installers. The baseline-smart-meter, phone-addressable sample includes never-installed and not-yet-installed controls and requires complete weekly import profiles. The untreated-outcome model includes household-by-season and calendar-week fixed effects. Post-installation rollout weeks are excluded from the averages, and the twelve month-of-year means receive equal weight. Missing exports on the import-profile spine are set to zero. Shaded ribbons are pointwise 95\% intervals, clustered by household and recentered by hardware and panel group. The gray band marks the 16:00--19:00 peak. Hardware and panel count were not randomized; a causal interpretation of the hardware comparison requires the additional assumptions described in the text.}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \caption{Intraday effects of installation, by hardware and panel count}
+  \label{fig:bjs_intraday_panels}
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \caption{Imports: solar only}
+    \includegraphics[width=\linewidth]{figures/bjs_intraday_import_solar.pdf}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \caption{Imports: solar + battery}
+    \includegraphics[width=\linewidth]{figures/bjs_intraday_import_battery.pdf}
+  \end{subfigure}
+  \par\smallskip
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \caption{Exports: solar only}
+    \includegraphics[width=\linewidth]{figures/bjs_intraday_export_solar.pdf}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \caption{Exports: solar + battery}
+    \includegraphics[width=\linewidth]{figures/bjs_intraday_export_battery.pdf}
+  \end{subfigure}
+  \par\smallskip
+  \includegraphics[width=.6\linewidth]{figures/bjs_intraday_panel_legend.pdf}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} The figure reports BJS imputation estimates of installation effects on average hourly imports and exports in kW, separately by hardware and installed-panel group. Each hourly outcome sums the two mean half-hourly kWh observations. The sample, untreated-outcome model, month-of-year weighting, export zero-filling, rollout exclusion, confidence intervals, and peak window follow \Cref{fig:bjs_intraday_hardware}. The panel groups contain 22, 24, 11, and 13 solar-only households and 99, 180, 114, and 171 solar-plus-battery households, in ascending panel-count order. Hardware and panel count were not randomized.}
+\end{figure}
 
 \section{Welfare analysis}
 \label{sec:welfare}
