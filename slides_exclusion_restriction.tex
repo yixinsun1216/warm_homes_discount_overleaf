@@ -152,6 +152,156 @@
   \hyperlink{bjs-aggregate}{\beamerbutton{BJS and TWFE by hardware}}\quad\hyperlink{full-annual}{\beamerbutton{Full iv\_main table}}
 \end{frame}
 
+
+\section{The value of battery storage}
+
+\begin{frame}{BJS imputation: estimating installation effects}
+  \relax
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{0.13cm}
+    \item Among phone-addressable households, use never-installed and not-yet-installed observations to estimate untreated outcomes:
+  \end{itemize}
+  \vspace{-0.15cm}
+  \[
+    Y_{it}(0)=\alpha_{i,s(t)}+\lambda_t+\varepsilon_{it},
+    \qquad \widehat\tau_{it}=Y_{it}-\widehat Y_{it}(0).
+  \]
+  \begin{itemize}
+    \setlength{\itemsep}{0.13cm}
+    \item Household-by-season and calendar-month fixed effects allow household-specific seasonal patterns and common month shocks.
+    \item Average imputed effects by hardware, panel group and month of year; sum the 12 monthly averages for an annual effect.
+    \item Exclude installed observations in the cohort rollout windows from effect averages; retain untreated observations in those windows for the first stage.
+  \end{itemize}
+  \slidenote{Borusyak, Jaravel and Spiess (2024). Identification of installation effects requires parallel untreated trends and no anticipation. The intraday analysis uses calendar-week rather than calendar-month fixed effects.}
+\end{frame}
+
+\begin{frame}{Comparing solar and solar plus battery}
+  \relax
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{0.16cm}
+    \item Solar-only households received fewer panels on average. Estimate effects separately in four installed-panel groups: $<6$, 6--8, 9--11 and $>11$.
+    \item Average both sets of panel-group effects using the solar-plus-battery group shares; subtract solar-only from solar-plus-battery effects at this common mix.
+  \end{itemize}
+  \vspace{-0.15cm}
+  \[
+    \widehat\Delta=\sum_g w_g\bigl(\widehat\tau_{SB,g}-\widehat\tau_{S,g}\bigr),
+    \quad w_g=\text{solar-plus-battery share in group }g.
+  \]
+  \begin{itemize}
+    \setlength{\itemsep}{0.16cm}
+    \item Hardware and panel count were not randomized. The increment is causal only if solar-only effects would be the same across hardware groups, conditional on panel group and under the BJS assumptions.
+    \item Panel groups standardize system size coarsely; households can still differ within groups and in other characteristics.
+  \end{itemize}
+  \slidenote{Monthly billing sample: 58 solar-only and 577 solar-plus-battery households contribute installed observations outside rollout. Panel counts are observed for 633. Pre-installation bill deviations are associated with panel count ($p<0.001$).}
+\end{frame}
+
+\begin{frame}{Bill effects by time since installation}
+  \relax
+  \centering
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \centering\textbf{Solar only}\par
+      \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figures/bjs_paper_fig_battery_bill_es_solar.pdf}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering\textbf{Solar + battery}\par
+      \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figures/bjs_paper_fig_battery_bill_es_battery.pdf}
+    \end{column}
+  \end{columns}
+  \includegraphics[width=0.53\linewidth,height=0.07\textheight,keepaspectratio]{figures/bjs_paper_fig_battery_legend.pdf}
+  \slidenote{Panel groups are defined by the number of installed panels. Pre-installation points are lead coefficients relative to earlier untreated months; post-installation points are means of imputed effects. Event time and season are correlated. Shaded bands are 95\% household-clustered intervals.}
+\end{frame}
+
+\begin{frame}{Annual bill effects by panel count}
+  \relax
+  \centering
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \centering\textbf{Solar only}\par
+      \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{figures/bjs_paper_fig_battery_bill_annual_solar.pdf}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering\textbf{Solar + battery}\par
+      \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{figures/bjs_paper_fig_battery_bill_annual_battery.pdf}
+    \end{column}
+  \end{columns}
+  \slidenote{Each annual effect sums 12 month-of-year averages of imputed effects. Bars show 95\% intervals using the household-clustered BJS variance estimator. Hardware and panel count were not randomized.}
+\end{frame}
+
+\begin{frame}[label=bjs-aggregate]{Annual effects by hardware: imputation and TWFE}
+  \relax
+  \exhibit{Aggregate annual effects of solar-only and solar-plus-battery installation}
+  \centering
+  \resizebox*{!}{0.40\textheight}{\input{exhibits_exclusion_restriction/bjs_paper_aggregate_estimates.tex}}
+  \slidenote{BJS columns use never-installed and not-yet-installed phone-addressable controls, household-by-season and calendar-month fixed effects, and exclude installed rollout months from effect averages. S+B mix applies solar-plus-battery panel-group shares to both hardware groups. Battery increment is column (4) minus (3). TWFE uses household and calendar-month fixed effects and retains installed rollout months. IPW weights solar-only households using property value, baseline consumption, and panel count. These hardware comparisons require additional assumptions because hardware and panel count were not randomized.}
+  \medskip
+  \hyperlink{annual-results}{\beamerbutton{Back to main annual effects}}
+\end{frame}
+
+\begin{frame}{Intraday effects at a common panel mix}
+  \relax
+  \centering
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \centering\textbf{Imports}\par
+      \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figures/bjs_intraday_hardware_import.pdf}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering\textbf{Exports}\par
+      \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figures/bjs_intraday_hardware_export.pdf}
+    \end{column}
+  \end{columns}
+  \slidenote{Mean kWh per half-hour, with both hardware estimates evaluated at the solar-plus-battery panel mix in the baseline-smart-meter sample. Missing exports on complete import-profile weeks are set to zero. Ribbons: pointwise 95\% household-clustered intervals. Peak is 16:00--20:00; shading extends slightly beyond it for display.}
+\end{frame}
+
+\begin{frame}{Intraday import effects by panel count}
+  \relax
+  \centering
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \centering\textbf{Solar only}\par
+      \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figures/bjs_intraday_import_solar.pdf}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering\textbf{Solar + battery}\par
+      \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figures/bjs_intraday_import_battery.pdf}
+    \end{column}
+  \end{columns}
+  \includegraphics[width=0.58\linewidth,height=0.07\textheight,keepaspectratio]{figures/bjs_intraday_panel_legend.pdf}
+  \slidenote{Average hourly effects in kW, by installed-panel group. Baseline-smart-meter, phone-addressable sample; 12 month-of-year effects are equally weighted. Ribbons: pointwise 95\% household-clustered intervals. The gray band highlights the 16:00--20:00 peak.}
+\end{frame}
+
+\begin{frame}{Intraday export effects by panel count}
+  \relax
+  \centering
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \centering\textbf{Solar only}\par
+      \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figures/bjs_intraday_export_solar.pdf}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering\textbf{Solar + battery}\par
+      \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figures/bjs_intraday_export_battery.pdf}
+    \end{column}
+  \end{columns}
+  \includegraphics[width=0.58\linewidth,height=0.07\textheight,keepaspectratio]{figures/bjs_intraday_panel_legend.pdf}
+  \slidenote{Average hourly effects in kW, by installed-panel group. Missing exports on complete import-profile weeks are set to zero. Ribbons: pointwise 95\% household-clustered intervals. The gray band highlights the 16:00--20:00 peak.}
+\end{frame}
+
+\begin{frame}{What the battery comparison shows}
+  \relax
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{0.23cm}
+    \item At the solar-plus-battery panel mix, the estimated annual bill effects are $-\GBP371.36$ for solar only and $-\GBP621.37$ for solar plus battery: a difference of $-\GBP250.01$ (SE $\GBP34.56$).
+    \item The corresponding difference in annual import effects is $-508.50$ kWh (SE 126.75). Both hardware effects and the increment refer to installed households.
+    \item In the baseline-smart-meter sample, the 16:00--20:00 peak-import effects are $-0.108$ kW and $-0.379$ kW; the difference is $-0.271$ kW (SE 0.037).
+  \end{itemize}
+  \slidenote{These are comparisons of estimated installation effects at a common panel mix, not randomized battery effects. The monthly and intraday estimates use different samples and panel-mix shares.}
+\end{frame}
+
 \appendix
 \section{Appendix}
 
@@ -234,15 +384,7 @@
   \hyperlink{update}{\beamerbutton{Back to data update}}
 \end{frame}
 
-\begin{frame}[label=bjs-aggregate]{Annual effects by hardware: imputation and TWFE}
-  \relax
-  \exhibit{Aggregate annual effects of solar-only and solar-plus-battery installation}
-  \centering
-  \resizebox*{!}{0.40\textheight}{\input{exhibits_exclusion_restriction/bjs_paper_aggregate_estimates.tex}}
-  \slidenote{BJS columns use never-installed and not-yet-installed phone-addressable controls, household-by-season and calendar-month fixed effects, and exclude installed rollout months from effect averages. S+B mix applies solar-plus-battery panel-group shares to both hardware groups. Battery increment is column (4) minus (3). TWFE uses household and calendar-month fixed effects and retains installed rollout months. IPW weights solar-only households using property value, baseline consumption, and panel count. These hardware comparisons require additional assumptions because hardware and panel count were not randomized.}
-  \medskip
-  \hyperlink{annual-results}{\beamerbutton{Back to main annual effects}}
-\end{frame}
+
 
 
 \begin{frame}[label=full-comparison]{Common early window: full comparison table}
