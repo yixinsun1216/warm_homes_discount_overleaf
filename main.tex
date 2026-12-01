@@ -314,7 +314,7 @@ That attrition is balanced across encouragement arms but differs by realized tre
 
 
 
-\section{Results}
+\section{Results: value of solar and battery}
 This section presents our main empirical findings. We begin by describing the instrumental variables specification used to estimate the causal effect of installation on household electricity outcomes. We then report aggregate treatment effects on electricity consumption and bills, followed by an analysis of how these effects vary across seasons. Next, we examine how installation reshaped intraday consumption profiles using half-hourly smart meter data. We conclude by documenting tariff switching behavior among installed customers.
 
 \subsection{Empirical specification}
@@ -338,7 +338,7 @@ As we pre-specified, we excluded the rollout period entirely, removing all custo
 
 The updated billing sample uses qualifying observations from March 2024 through October 2026, requiring every contributing daily row to have an actual consumption allocation. The panel is unbalanced, with 225 qualifying household-months in October 2026. Half-hourly analyses use the available smart-meter weeks through 25 October 2026. The solar-generation model uses complete weather months through June 2026, the end of the available irradiance data, and annualizes by giving each calendar month equal weight.
 
-\subsection{Main results: impact of solar and battery on consumption and bills}
+\subsection{Main result: large decrease in consumption and bills after solar and battery installation}
 We begin with \Cref{fig:desc_consumption}, which shows raw monthly electricity consumption for households who were never contacted (controls), encouraged non-installers, and installed customers from each program year. The control and encouraged groups tracked each other closely throughout, consistent with successful randomization. Among those who eventually received an installation, pre-period consumption was visibly higher than in the baseline group, showing positive selection on baseline energy use. Following installation, the installed groups exhibited sharp and sustained declines in net imports, falling close to zero during summer months when high solar generation can offset grid draws.
 
 \begin{figure}[!h]
@@ -381,7 +381,7 @@ We also considered the generalizability of our estimates. Our experimental sampl
 
 We also ask whether our estimates represent the impacts one would expect for a typical eligible WHD customer, rather than just households that chose to install. Installed households had higher property values, larger floor space, and higher baseline consumption than the frame, each by 0.15--0.18 target standard deviations. Because weighted two-stage least squares weights each covariate-specific local average treatment effect by the covariate-specific compliance probability $\pi(X)$, we weighted by $1/\pi(X)$ to replace that complier-weighted average with the frame average of the covariate-specific effects.\footnote{We estimate $\pi(X)$ from a linear first stage with encouragement-by-characteristic interactions; property value and baseline EAC both shift it, floor space does not. Fitted compliance scores are strictly positive for every household, ranging from 0.014 to 0.339, so no trimming is required, and the resulting weights range from 0.09 to 2.10 with an effective sample size of 35,328. Because sample and target are the same household-level roster here, an entropy step calibrates three means, three variances, and three covariances of the characteristics directly rather than the binned marginal shares the England-and-Wales target requires. Encouragement was randomized and no characteristic predicts it, so we treat the instrument-variance factor as constant; its realized spread is 0.238 to 0.249.} This reweighted estimate yielded smaller effects, with bill impacts of £578 a year (Columns (9)--(12) of \Cref{tab:reweighting_robustness}).
 
-Finally, we also estimated an alternative specification in which the endogenous regressor is the number of panels installed rather than an indicator for treatment, again instrumented with the randomized encouragement.  \Cref{tab:iv_panel_count} reports the results.\footnote{We note that a linear specification seems appropriate here. We checked this by examining realized panel count among the 699 encouraged, phone-addressable installers with valid counts of 3--20 panels, and estimate household and calendar-month fixed-effects before-and-after models separately for systems with 3–6, 7–10, 11–14 and 15–20 panels. The results show a linear reduction in bill effects (\Cref{fig:installed_panel_count_comparison}).} The installation effect corresponded to 168.95 kWh of
+Finally, we also estimated an alternative specification in which the endogenous regressor is the number of panels installed rather than an indicator for treatment, again instrumented with the randomized encouragement.  \Cref{tab:iv_panel_count} reports the results.\footnote{We note that a linear specification seems appropriate here. We checked this by examining realized panel count among the installed, and estimate household and calendar-month fixed-effects before-and-after models separately for systems with less than 6, 6–8, 9–11 and greater than 11 panels. The results show a linear reduction in bill effects (\Cref{fig:installed_panel_count_comparison}).} The installation effect corresponded to 168.95 kWh of
 annual imported electricity, 346.93 kWh of net imports, £73.96 of electricity bills, and £41.49 of procurement costs per installed panel.\footnote{Because we do not randomize the number of panels, these estimates should be read as a per-panel
 normalization of the bundled installation LATE rather than as the effect of adding a panel while holding battery receipt and other installation consequences fixed. The per-panel coefficients scale the encouragement-induced outcome changes by the encouragement-induced change in installed panel count. They need not equal the binary installation LATE divided by the unweighted mean panel count.}
 
@@ -405,7 +405,7 @@ normalization of the bundled installation LATE rather than as the effect of addi
   \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on monthly electricity bills (£), from a specification interacting installation status with month-of-year indicators. Confidence intervals are shown at the 95\% level. Panel (b) plots implied monthly bills with installation alongside observed mean monthly bills for the comparison group. The ``With installation'' series is constructed by adding the month-specific treatment effects from panel (a) to the comparison-group mean in each month. Shaded ribbons denote 95\% confidence intervals. The corresponding estimates, household-clustered standard errors, and Romano--Wolf adjusted p-values are reported in \Cref{tab:monthly-outcomes-rw}.}
 \end{figure}
 
-\subsection{Intraday impacts}
+\subsection{Solar and battery installation shifted consumption away from peak}
 Our sample included both smart meter and traditional meter customers. To examine how installation affected the intraday consumption profile, we restricted the sample to customers with half-hourly smart meter data. Importantly, we limited this analysis to customers who had a smart meter at baseline. Treatment increased smart meter adoption (\Cref{tab:smartmeter_takeup}), so conditioning on post-treatment smart meter status would have introduced selection bias by restricting the sample to an outcome affected by treatment.\footnote{The estimated monthly bill reduction was £55.28 among customers without a smart meter at baseline and £57.74 among customers with one (\Cref{tab:iv_smartmeter}). The estimate for households without baseline smart meters was imprecise, and these estimates did not establish a difference between the groups. Baseline smart meter status may nevertheless be correlated with household characteristics such as engagement with energy usage. We therefore caution that the intraday analysis, which was restricted to baseline-smart-meter customers, need not represent effects for the full sample.}
 
 Among customers with smart meters at baseline, installation substantially reshaped the intraday electricity import profile in ways that benefited the grid. Interacting installation status with hour-of-day indicators showed that installations increased overnight imports (consistent with battery charging) and reduced daytime imports, including during the evening peak (\Cref{fig:hourly_iv}). Averaged over the 16:00--20:00 system evening peak, installation reduced grid imports by 0.226 kWh per half-hour, 71\% of the baseline level. Exports rose by 0.156 kWh per half-hour over the same window, so net grid imports fell by 0.381 kWh per half-hour, or a 120\% decrease relative to baseline imports. This finding suggests that solar and battery installations not only reduced costs for individual households but could also lower system-wide costs by shifting demand away from peak periods.
@@ -436,14 +436,14 @@ We further decomposed the intraday treatment effects by estimating month-specifi
 
 Intraday import profiles showed a consistent pattern across all months: overnight imports rose sharply while daytime imports fell substantially (\Cref{fig:monthly_hour_import_export}). Notably, this pattern persisted even in winter months when exports were near zero, indicating that the battery alone contributed to load shifting, even with substantially less solar generation. In these months, customers appeared to charge their batteries from the grid during overnight off-peak periods and discharge them to meet daytime demand, reducing grid imports throughout the day. This is consistent with the view that the value of storage derives from intraday price spreads rather than from solar output per se \citep{andres2026storage}.
 
-\subsection{Tariff switching}
+\subsection{Significant shifting to solar- tariffs, though many stay on flat}
 The intraday load-shifting documented above required not just battery storage, but price incentives to charge overnight and discharge during peak periods. The retailer offered a large range of tariffs, some of which were tailored to customers with solar and battery; we describe these solar-specific tariffs in \Cref{fig:tariff_explainer}. We examined whether installation induced customers to switch toward import tariffs that provided such incentives and found that installation triggered significant tariff switching, helping to explain the intraday patterns. 
 
 \begin{figure}[!h]
     \centering
         \caption{Tariff options for customers with solar}
         \vspace{-.3cm}
-\includegraphics[width=.8\linewidth]{figures/solar_tariffs_blue.png}
+\includegraphics[width=.75\linewidth]{figures/tariff_explainer_simple.png}
     \label{fig:tariff_explainer}
 \end{figure}
 
@@ -459,7 +459,7 @@ A similar pattern was evident in export tariff choice: across post-installation 
 
 
 
-\subsection{Mechanism: installation versus tariff choice}
+\subsection{Mechanism: tariff choice was important for additional shifting}
 Installation thus reduced household electricity consumption and bills while also inducing customers to switch tariffs. We next examined how much of the observed reduction was associated with the hardware itself and how much was associated with moving onto tariffs that rewarded intraday load shifting. 
 
 We restricted the sample to encouraged customers who eventually received an installation, using customers who received an installation but were not on a solar tariff as the baseline group. We further restricted the sample to customers with both solar and a battery, excluding solar-only customers, because a battery is required to sign up to the solar-specific ToU and managed control tariffs. Including solar-only installations would therefore have mixed together the effects of solar-only installation and tariff choice. 
@@ -572,16 +572,19 @@ where $N_{h,g,m}$ is the number of installed observations in the cell. As in \Cr
 
 \paragraph{Interpretation.} Neither the battery nor the number of panels was randomly assigned. The battery increment therefore measures the difference between the installation effects of solar-plus-battery and solar-only households with the same panel mix. The increment equals the causal effect of a battery only if, holding panel count fixed, the effect of solar alone would have been the same in both groups, so that solar-only households save what solar-plus-battery households would have saved without their battery. The balance table suggests caution, as the solar-only households differ in consumption, property value, and energy efficiency. The incremental value of the battery also includes any behavior the battery enables, such as switching to a time-of-use or export tariff.
 
-\subsection{Results: additional value of battery}
+\subsection{Results: battery installation showed significant extra value}
 \label{ssec:battery_results}
 
 After installation, bills drop sharply across all groups (\Cref{fig:bjs_battery_bill_es_solar,fig:bjs_battery_bill_es_battery}). This growth partly reflects seasonality, as most installations took place between September and March, so the months after installation run into spring and summer. To account for heterogeneity by seasonality, our annual estimates in \Cref{fig:bjs_battery_bill_annual_solar,fig:bjs_battery_bill_annual_battery} aggregate month-of-year effects rather than averaging over event time. We see similar patterns for imports, net imports, and procurement costs (\Cref{fig:bjs_battery_import}, \Cref{fig:bjs_battery_net}, \Cref{fig:bjs_battery_cost}).
 
-The two hardware types differ most in how effects scale with system size. Among solar-plus-battery households, the annual bill reduction rises with the number of panels, from \pounds310 for systems with fewer than 6 panels to \pounds907 for systems with more than 11 (\Cref{fig:bjs_battery_bill_annual_battery}). Among solar-only households, it ranges from \pounds350 to \pounds431 with no monotone pattern (\Cref{fig:bjs_battery_bill_annual_solar}). At the smallest system sizes, solar-only households save slightly more than solar-plus-battery households. The month-of-year effects behind these annual estimates are in \Cref{fig:bjs_moy_bill}, and the analogous figures for net imports, imports, and procurement cost are in \Cref{fig:bjs_battery_net,fig:bjs_battery_import,fig:bjs_battery_cost}.
+The two hardware types differ most in how effects scale with system size. Among solar-plus-battery households, the annual bill reduction rises with the number of panels, from \pounds310 for systems with fewer than 6 panels to \pounds907 for systems with more than 11 (\Cref{fig:bjs_battery_bill_annual_battery}). Among solar-only households, it ranges from \pounds350 to \pounds431 with no monotone pattern (\Cref{fig:bjs_battery_bill_annual_solar}). The month-of-year effects behind these annual estimates are in \Cref{fig:bjs_moy_bill}, and the analogous figures for net imports, imports, and procurement cost are in \Cref{fig:bjs_battery_net,fig:bjs_battery_import,fig:bjs_battery_cost}.
 
-Evaluated at the solar-plus-battery panel mix, solar-only installation reduces annual bills by \pounds371.36 (s.e.\ 23.95) and solar-plus-battery installation by \pounds621.37 (24.09), a battery increment of \pounds250.01 (34.56), or 20.8 percent of the annual bill of never-installed households (\Cref{tab:bjs_aggregate}, Columns 3--5). The battery increment is 509 kWh (127) for annual imports, 368 kWh (162) for net imports, and \pounds152.21 (36.07) for procurement cost. Standardizing the panel mix barely moves the solar-only bill effect (\pounds382.87 unweighted), because solar-only bill effects do not vary systematically with panel count. It moves the solar-only net-import effect from 2,331 to 2,430 kWh. Panel-group estimates for all four outcomes are in \Cref{tab:bjs_annual_att_by_group}.
+Without a battery, a panel reduces imports only when it generates while the household is drawing power. Once a system covers daytime load, extra panels mainly increase exports, so solar-only import reductions should level off with array size. A battery stores the surplus for evening use, so import reductions keep growing with panel count. For net consumption, though, one would have thought that the gradients should match: net savings track generation, and solar-only households avoid battery round-trip losses. To explain why it doesn't, it could be that the rebound grows with array size for solar-only households. This would be rational. Using a self-generated kWh only costs a solar-only household the export price, which is well below the import price, so a larger array means more cheap midday electricity to consume in real time. A battery raises that cost to the value of the stored kWh in the evening, when it replaces expensive imports or can be exported at a peak rate. 
 
-The IPW-weighted TWFE estimates in \Cref{tab:bjs_aggregate} imply a bill increment of \pounds173.97, smaller than the BJS estimate.
+For bills, there are two things happening at once: what's happening with net imports, and the fact that with a battery you could be on a better tariff that rewards you for shifting your electricity. 
+
+
+We next aggregate the solar-only estimates, weighting each panel-size estimate by that group’s share in the solar-plus-battery sample. This gives an aggregate estimate that is more comparable to the estimate for the solar-plus-battery group. We found solar-only installation reduces annual bills by \pounds371.36 (s.e.\ 23.95) and solar-plus-battery installation by \pounds621.37 (24.09). This implies a battery increment of \pounds250.01 (34.56), or 20.8 percent of the annual bill of never-installed households (\Cref{tab:bjs_aggregate}, Columns 3--5).\footnote{We also report The TWFE estimates in \Cref{tab:bjs_aggregate}, which estimates a bill increment of \pounds173.97, smaller than the BJS estimate.} The battery increment is 509 kWh (127) for annual imports, 368 kWh (162) for net imports, and \pounds152.21 (36.07) for procurement cost. Standardizing the panel mix barely moves the solar-only bill effect (\pounds382.87 unweighted), because solar-only bill effects do not vary systematically with panel count. Panel-group estimates for all four outcomes are in \Cref{tab:bjs_annual_att_by_group}.
 
 The BJS estimates differ from the LATEs in \Cref{tab:iv_main} in both target and assumptions. They average over all installers rather than compliers, and they rely on parallel trends across installation dates rather than on randomized encouragement. We therefore continue to treat the LATEs as our estimates of the overall effect of installation, and we use the imputation estimator only to compare hardware types at a common system size.
 
@@ -618,63 +621,34 @@ The BJS estimates differ from the LATEs in \Cref{tab:iv_main} in both target and
 \end{figure}
 
 
-% REVIEW F08: This existing author note proposes hardware-specific rebound and tariff explanations. The aggregate rebound calculation does not test those mechanisms.
-\textcolor{red}{Flat gradient for effects from solar-only with imports and net imports for - can be explained if rebound is larger for solar only customers and increasing with array size. For bills, it can just be that households are on better tariffs }
 
-\subsection{Results: value of battery for intraday impacts}
+\subsection{Results: battery enable load shifting}
 \label{ssec:battery_intraday}
+The event study captured the aggregate impact of batteries on monthly consumption and bills but left open two questions. First, how did batteries affect the electricity grid; did they simply reduce total demand, or did they also shift demand away from peak periods when system costs were highest? Second, through what mechanism did batteries generate additional household savings: by increasing self-consumption of solar generation, by enabling arbitrage across time-of-use pricing periods, or both? 
 
-For baseline-smart-meter households, \Cref{fig:bjs_intraday_hardware} compares the estimated half-hourly import and export effects of solar only and solar plus battery at the same panel-count mix. \Cref{fig:bjs_intraday_panels} shows the corresponding hourly effects by panel group. We estimate the 16:00--20:00 peak outcome directly using the weekly BJS imputation design (\Cref{tab:bjs_intraday_peak}).
+To address these questions, we exploited half-hourly smart meter data to examine how batteries reshaped within-day consumption and export profiles. We estimated separate BJS estimates for each half-hour of the day for customers who had smart meters at baseline and thus had half-hourly data the whole time. For exports, we balanced the panel by filling unobserved household--half-hour cells with zeros, reflecting the fact that zero grid export was the economically relevant counterfactual for periods without surplus generation.
+ 
+\Cref{fig:bjs_intraday_hardware} presents the results, weighting the solar-only BJS estimates by the panel-size distribution of the solar-plus-battery group to make the two estimates more comparable. Panel~(a) shows that imports fell during daylight hours for both groups, with larger reductions for solar-plus-battery customers. Solar-plus-battery customers showed increased overnight imports, consistent with battery charging during off-peak periods, and larger reductions during the evening peak, consistent with battery discharge substituting for grid imports when prices were highest.
 
-% REVIEW F06: The approximately 3.5-times result applies to peak import reductions. Net-import reductions have a different ratio, and neither ratio establishes that all system or welfare benefits triple.
-At the solar-plus-battery panel mix, the estimated peak-import reduction was 0.108 kW for solar only and 0.379 kW for solar plus battery, approximately 3.5 times as large. The battery increment was 0.271 kW (s.e.\ 0.037). The corresponding net-import reductions were 0.241 and 0.629 kW. These hardware contrasts require the additional identifying assumptions described above; the ratio of point estimates does not measure a ratio of total system benefits.
+Importantly, solar-plus-battery groups showed a much larger decrease in peak hour imports. The estimated peak-import reduction was 0.108 kW for solar only and 0.379 kW for solar plus battery, approximately 3.5 times as large. The battery increment was 0.271 kW (s.e.\ 0.037) (\Cref{tab:bjs_intraday_peak}, \Cref{fig:bjs_intraday_hardware}). Intraday impacts by number of panels is shown in \Cref{fig:bjs_intraday_panels}
+
+Panel~(b) shows that both groups increased exports during daylight hours. Solar-only exports rose earlier and peaked around midday, whereas solar-plus-battery exports were shifted later into the afternoon and early evening. The corresponding net-import reductions were 0.241 and 0.629 kW (\Cref{tab:bjs_intraday_peak}, \Cref{fig:bjs_intraday_hardware}). Together with the import profile, this pattern is consistent with batteries changing the timing of grid exchange: solar-plus-battery households imported more overnight, imported less during the day and evening peak, and exported later in the day. 
+
 
 \begin{figure}[!htbp]
   \centering
   \caption{Intraday effects of installation, by hardware}
   \label{fig:bjs_intraday_hardware}
-  \begin{subfigure}[b]{0.8\textwidth}
-    \centering
-    \caption{Imports}
+   \begin{subfigure}[b]{0.7\textwidth}
     \includegraphics[width=\linewidth]{figures/bjs_intraday_hardware_import.pdf}
+    \caption{Imports}
   \end{subfigure}
-  \par\smallskip
-  \begin{subfigure}[b]{0.8\textwidth}
-    \centering
-    \caption{Exports}
+    \hspace{.2em} % reduced space between columns
+  \begin{subfigure}[b]{0.7\textwidth}
     \includegraphics[width=\linewidth]{figures/bjs_intraday_hardware_export.pdf}
+    \caption{Exports}
   \end{subfigure}
-  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} The figure reports BJS imputation estimates of installation effects on mean electricity imports and exports in kWh per half-hour. Solar-only effects are standardized to the panel-count distribution of solar-plus-battery installers. The baseline-smart-meter, phone-addressable sample includes never-installed and not-yet-installed controls and requires complete weekly import profiles. The untreated-outcome model includes household-by-season and calendar-week fixed effects. Post-installation rollout weeks are excluded from the averages, and the twelve month-of-year means receive equal weight. Missing exports on the import-profile spine are set to zero. Shaded ribbons are pointwise 95\% intervals, clustered by household and recentered by hardware and panel group. The gray band highlights the 16:00--20:00 peak and extends from 15:45 to 20:15 for display. Hardware and panel count were not randomized; a causal interpretation of the hardware comparison requires the additional assumptions described in the text.}
-\end{figure}
-
-\begin{figure}[!htbp]
-  \centering
-  \caption{Intraday effects of installation, by hardware and panel count}
-  \label{fig:bjs_intraday_panels}
-  \begin{subfigure}[b]{0.49\linewidth}
-    \centering
-    \caption{Imports: solar only}
-    \includegraphics[width=\linewidth]{figures/bjs_intraday_import_solar.pdf}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.49\linewidth}
-    \centering
-    \caption{Imports: solar + battery}
-    \includegraphics[width=\linewidth]{figures/bjs_intraday_import_battery.pdf}
-  \end{subfigure}
-  \par\smallskip
-  \begin{subfigure}[b]{0.49\linewidth}
-    \centering
-    \caption{Exports: solar only}
-    \includegraphics[width=\linewidth]{figures/bjs_intraday_export_solar.pdf}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.49\linewidth}
-    \centering
-    \caption{Exports: solar + battery}
-    \includegraphics[width=\linewidth]{figures/bjs_intraday_export_battery.pdf}
-  \end{subfigure}
-  \par\smallskip
-  \includegraphics[width=.6\linewidth]{figures/bjs_intraday_panel_legend.pdf}
-  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} The figure reports BJS imputation estimates of installation effects on average hourly imports and exports in kW, separately by hardware and installed-panel group. Each hourly outcome sums the two mean half-hourly kWh observations. The sample, untreated-outcome model, month-of-year weighting, export zero-filling, rollout exclusion, confidence intervals, and peak window follow \Cref{fig:bjs_intraday_hardware}. The panel groups contain 22, 24, 11, and 13 solar-only households and 99, 180, 114, and 171 solar-plus-battery households, in ascending panel-count order. Hardware and panel count were not randomized.}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} The figure reports BJS  estimates of installation effects on mean electricity imports and exports in kWh per half-hour. Solar-only effects are standardized to the panel-count distribution of solar-plus-battery installers. The baseline-smart-meter, phone-addressable sample includes never-installed and not-yet-installed controls and requires complete weekly import profiles. The untreated-outcome model includes household-by-season and calendar-week fixed effects. Post-installation rollout weeks are excluded from the averages, and the twelve month-of-year means receive equal weight. Missing exports on the import-profile spine are set to zero. Shaded ribbons are pointwise 95\% intervals, clustered by household and recentered by hardware and panel group. The gray band highlights the 16:00--20:00 peak and extends from 15:45 to 20:15 for display. Hardware and panel count were not randomized; a causal interpretation of the hardware comparison requires the additional assumptions described in the text.}
 \end{figure}
 
 \section{Welfare analysis}
@@ -1871,6 +1845,38 @@ The point estimates are larger in magnitude for households with bad debt across 
   \end{subfigure}
   \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Each point is the mean imputed household-month effect of installation on monthly procurement cost (\pounds) in that calendar month of year and installed-panel group \citep{Borusyak2024}. The twelve points for each group sum to the annual effect in \Cref{tab:bjs_annual_att_by_group}. Both panels share a vertical axis. Shaded bands are pointwise 95 percent confidence intervals from household-clustered standard errors on the plotted means, with $t$ critical values on households minus one degrees of freedom; they omit estimation error in the imputed untreated outcomes. Some solar-only cells contain as few as two households (\Cref{fig:bjs_support_panel_groups}).}
 \end{figure}
+
+
+\begin{figure}[!htbp]
+  \centering
+  \caption{Intraday effects of installation, by hardware and panel count}
+  \label{fig:bjs_intraday_panels}
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \caption{Imports: solar only}
+    \includegraphics[width=\linewidth]{figures/bjs_intraday_import_solar.pdf}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \caption{Imports: solar + battery}
+    \includegraphics[width=\linewidth]{figures/bjs_intraday_import_battery.pdf}
+  \end{subfigure}
+  \par\smallskip
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \caption{Exports: solar only}
+    \includegraphics[width=\linewidth]{figures/bjs_intraday_export_solar.pdf}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \caption{Exports: solar + battery}
+    \includegraphics[width=\linewidth]{figures/bjs_intraday_export_battery.pdf}
+  \end{subfigure}
+  \par\smallskip
+  \includegraphics[width=.6\linewidth]{figures/bjs_intraday_panel_legend.pdf}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} The figure reports BJS imputation estimates of installation effects on average hourly imports and exports in kW, separately by hardware and installed-panel group. Each hourly outcome sums the two mean half-hourly kWh observations. The sample, untreated-outcome model, month-of-year weighting, export zero-filling, rollout exclusion, confidence intervals, and peak window follow \Cref{fig:bjs_intraday_hardware}. The panel groups contain 22, 24, 11, and 13 solar-only households and 99, 180, 114, and 171 solar-plus-battery households, in ascending panel-count order. Hardware and panel count were not randomized.}
+\end{figure}
+
 
 \section{Solar-generation model and rebound accounting}
 \label[appendix]{app:solar_generation_rebound}
