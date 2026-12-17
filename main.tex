@@ -1670,17 +1670,17 @@ To validate the model, we used device telemetry from 79 customers who had multip
 
 \subsection{Rebound accounting}
 
-Let $G$ denote mean annual solar generation, $I$ grid imports, $X$ grid exports, and $N=I-X$ net grid imports. \whdissue{The IV estimates gave $\Delta I=-1{,}509.88$ kWh and $\Delta N=-3{,}106.51$ kWh per household-year.} The implied increase in exports was therefore
+Let $G$ denote mean annual solar generation, $I$ grid imports, $X$ grid exports, and $N=I-X$ net grid imports. \whdchanged{The IV estimates in \Cref{tab:iv_main} gave $\Delta I=-1{,}518.18$ kWh and $\Delta N=-3{,}128.90$ kWh per household-year.} The implied increase in exports was therefore
 \begin{equation}
     \Delta X = \Delta I-\Delta N
-    = \textcolor{red}{\text{1,596.63\ kWh}}.
+    = \textcolor{blue}{\text{1,610.72\ kWh}}.
 \end{equation}
-\whdissue{Predicted generation retained on site was $G-\Delta X=\text{1,891.47\ kWh}$.} Equivalently, the gap between generation and the reduction in net imports was
+\whdchanged{Predicted generation retained on site was $G-\Delta X=\text{1,877.38\ kWh}$.} Equivalently, the gap between generation and the reduction in net imports was
 \begin{equation}
     R^{\mathrm{apparent}}=G+\Delta N
-    =\textcolor{red}{381.59 \text{ kWh}},
+    =\textcolor{blue}{359.20 \text{ kWh}},
 \end{equation}
-\whdissue{or 10.94\% of generation.} This apparent rebound combined any increase in household electricity use with conversion losses introduced by storage.
+\whdchanged{or 10.30\% of generation.} This apparent rebound combined any increase in household electricity use with conversion losses introduced by storage.
 
 The Intelligent Flux telemetry separately recorded total PV generation and the flows from PV to the home, battery, and grid. These three destination flows summed to measured generation to within 0.01 kWh in every retained account-month. We estimated a common routing share as a ratio of aggregate flows,
 \begin{equation}
@@ -1714,7 +1714,7 @@ With $\eta=0.85$, annual losses were
       \operatorname{E}_i\!\left[\widehat Q^j_{im}\right],
     \qquad j\in\{\mathrm{low},\mathrm{high}\},
 \end{equation}
-which gave 82.85 kWh under the lower-loss scenario and 179.55 kWh under the higher-loss scenario. \whdissue{Subtracting these losses from $G+\Delta N$ produced consumption increases of 202.04--298.74 kWh.} \whdissue{Relative to the 4,289.21 kWh annual import baseline in \Cref{tab:iv_main}, these corresponded to 4.71--6.96\%.} \whdissue{Using predicted generation as the conventional rebound denominator gave 5.79--8.56\%.} We interpreted these as scenarios rather than a confidence interval or formal identified set: actual cycling among Flux customers may have differed from one full cycle per day, and the routing behavior of flat-tariff battery households was not directly observed.
+which gave 82.85 kWh under the lower-loss scenario and 179.55 kWh under the higher-loss scenario. \whdchanged{Subtracting these losses from $G+\Delta N$ produced consumption increases of 179.65--276.35 kWh.} \whdchanged{Relative to the 4,300.99 kWh annual import baseline in \Cref{tab:iv_main}, these corresponded to 4.18--6.43\%.} \whdchanged{Using predicted generation as the conventional rebound denominator gave 5.15--7.92\%.} We interpreted these as scenarios rather than a confidence interval or formal identified set: actual cycling among Flux customers may have differed from one full cycle per day, and the routing behavior of flat-tariff battery households was not directly observed.
 
 
 \whdchanged{For the welfare comparison in \Cref{fig:benefits_per_installation}, we also construct hardware-specific consumption-value proxies for 9--11-panel installations. Within each hardware group, we match predicted generation and the imputed BJS net-import effect by household-month, average each over calendar month, and sum the 12 monthly averages. Solar-only generation is 3,763.61 kWh against a 2,510.84 kWh net-import reduction, implying 1,252.77 kWh of additional use without battery conversion losses. For solar-plus-battery, the corresponding quantities are 3,721.46 kWh of generation and 3,129.67 kWh of net-import reduction; after a 93.36 kWh battery-loss proxy, the implied increase is 498.42 kWh. \whdchanged{At the DESNZ central domestic retail price path (37.7p/kWh in 2024, falling to 24.3p/kWh in 2038), these are worth £471.69 and £187.66 in 2024, with 15-year present values of £4,284 and £1,705, respectively.} These welfare proxies differ from the pooled IV rebound estimates above: the generation match covers 8 of 11 solar-only and 93 of 113 solar-plus-battery BJS households, with as few as three solar-only households in a calendar month. The battery-loss input is a pooled telemetry proxy rather than a 9--11-panel estimate, and the retail equivalent is not a direct measure of utility.}
