@@ -1487,81 +1487,6 @@ The point estimates are larger in magnitude for households with bad debt across 
 
 
 \begin{figure}[!h]
-  \centering
-\caption{Solar versus solar-plus-battery: unweighted TWFE event study}
-\label{fig:twfe_unweighted}
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_installed_import.png}
-    \caption{Import}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_installed_net.png}
-    \caption{Net}
-  \end{subfigure}
-
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_installed_bills.png}
-    \caption{Bills}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_installed_total_cost.png}
-    \caption{Procurement cost}
-  \end{subfigure}
-  \noindent\parbox{\linewidth}{\footnotesize \textit{Notes:} This figure reports unweighted two-way fixed-effects (TWFE) event-study estimates of the effect of installation on monthly electricity outcomes, separately for solar-only and solar-plus-battery customers. Panel (a) shows monthly imported electricity (kWh), panel (b) monthly net grid imports (imports minus exports, kWh), panel (c) monthly electricity bills (£), and panel (d) monthly procurement cost (£). The sample is restricted to customers who received an installation, with not-yet-treated customers serving as the comparison group. All specifications include household and calendar-month fixed effects. Month $-1$ is the sole omitted reference period; event times at or before month $-6$ are binned into an estimated coefficient. The displayed event-time window runs through month $+12$; support at later event times comes primarily from earlier installation cohorts. For each outcome, the vertical-axis scale is identical to the corresponding weighted panel in \Cref{fig:twfe_weighted}.}
-\end{figure}
-
-
-\begin{figure}[!h]
-  \centering
-\caption{Solar versus solar-plus-battery: weighted TWFE event study}
-\label{fig:twfe_weighted}
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_installed_weighted_import.png}
-    \caption{Import}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_installed_weighted_net.png}
-    \caption{Net}
-  \end{subfigure}
-
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_installed_weighted_bills.png}
-    \caption{Bills}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_installed_weighted_total_cost.png}
-    \caption{Procurement cost}
-  \end{subfigure}
-  \noindent\parbox{\linewidth}{\footnotesize \textit{Notes:} This figure reports inverse-propensity-score-weighted (IPW) two-way fixed-effects (TWFE) event-study estimates of the effect of installation on monthly electricity outcomes, separately for solar-only and solar-plus-battery customers. Panel (a) shows monthly imported electricity (kWh), panel (b) monthly net grid imports (imports minus exports, kWh), panel (c) monthly electricity bills (£), and panel (d) monthly procurement cost (£). The sample and specification are identical to \Cref{fig:twfe_unweighted}, but solar-only observations are reweighted to match solar-plus-battery customers using propensity scores estimated from the number of solar panels installed, property value, and baseline estimated annual consumption. Missing property values and baseline estimated annual consumption are replaced with their medians in the pooled installed matching sample before propensity-score estimation. For each outcome, the vertical-axis scale is identical to the corresponding unweighted panel in \Cref{fig:twfe_unweighted}.}
-\end{figure}
-
-
-\begin{figure}[!h]
-  \centering
-\caption{Solar versus solar-plus-battery: weighted difference-in-difference estimate, by month of year}
-\label{fig:twfe_month_weighted}
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_month_of_year_import_weighted.pdf}
-    \caption{Import}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_month_of_year_net_weighted.pdf}
-    \caption{Net}
-  \end{subfigure}
-
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_month_of_year_bills_weighted.pdf}
-    \caption{Bills}
-  \end{subfigure}\hfill
-  \begin{subfigure}[b]{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/did_month_of_year_total_cost_weighted.pdf}
-    \caption{Procurement cost}
-  \end{subfigure}
-  \noindent\parbox{\linewidth}{\footnotesize \textit{Notes:} This figure reports inverse-propensity-score-weighted (IPW) difference-in-differences estimates of the effect of installation on monthly electricity outcomes, separately for solar-only and solar-plus-battery customers and by month of the year. Panel (a) shows impact on imported electricity (kWh), panel (b) monthly net grid imports (imports minus exports, kWh), panel (c) monthly electricity bills (£), and panel (d) monthly procurement cost (£). Solar-only observations are reweighted to match solar-plus-battery customers using propensity scores estimated from the number of solar panels installed, property value, and baseline estimated annual consumption. Missing property values and baseline estimated annual consumption are replaced with their medians in the pooled installed matching sample before propensity-score estimation. For each outcome, the vertical-axis scale is identical across hardware groups.}
-\end{figure}
-
-
-\begin{figure}[!h]
     \centering
     \caption{Average and marginal MVPFs across solar-and-battery subsidy rates}
     \begin{subfigure}{0.88\textwidth}
@@ -1849,25 +1774,37 @@ For the MVPF calculations, we estimated a local log--log slope of demand at each
 \section{Deviations from the Pre-Analysis Plan}
 \label{app:deviations}
 
-\whdchanged{This experiment was pre-registered with the AEA RCT Registry under AEARCTR-0014148. We submitted an update to the pre-analysis plan (PAP) on 13 June 2025 (resubmitted on 24 June 2025 to correct a typographical error), which revised the main specification. While we aimed to follow the PAP and its update as closely as possible, a number of deviations became necessary in the course of implementation and analysis. Below, we detail the key departures. Where applicable, corresponding changes are noted via footnotes in the main text.}
+This experiment was pre-registered with the AEA RCT Registry under AEARCTR-0014148 on 26 September, 2024. We submitted an update to the pre-analysis plan (PAP) on 24 June 2025, which revised the main specification. While we aimed to follow the PAP and its update as closely as possible, a number of deviations became necessary in the course of implementation and analysis. Below, we detail the key departures. Where applicable, corresponding changes are noted via footnotes in the main text.
 
-\whdchanged{\textbf{Data:} The original PAP described the outcome variously as half-hourly, daily, and weekly consumption, and the June 2025 update fixed it at the week level. Because traditional-meter consumption is generally observed at monthly intervals, we instead aggregated daily consumption to the calendar-month level (\Cref{fig:traditional_meter_frequency}). The update also proposed using the supplier's billing-system allocation of consumption across days for traditional-meter customers. We instead retain an account-month only when every contributing daily row is based on an actual meter reading, and we drop months in which any day is missing consumption, billing, or the import/export label. This is stricter than the PAP: it removes months that the supplier partly estimated, at the cost of an unbalanced panel that thins after mid-2026.}
+\textbf{Data:} The original PAP described the outcome variously as half-hourly, daily, and weekly consumption, and the June 2025 update fixed it at the week level. Because traditional-meter consumption is generally observed at monthly intervals, we instead aggregated daily consumption to the calendar-month level (\Cref{fig:traditional_meter_frequency}). The update also proposed using the supplier's billing-system allocation of consumption across days for traditional-meter customers. We instead retain an account-month only when every contributing daily row is based on an actual meter reading, and we drop months in which any day is missing consumption, billing, or the import/export label. This is stricter than the PAP: it removes months that the supplier partly estimated.
 
-\whdchanged{The PAP specified data collection from April 2024 and final analyses using data through March 2027, after at least a full year of data for both installation cohorts. Our billing panel starts in March 2024, one month earlier than the PAP, and it ends in October 2026, the last month with usable data at the time of writing. The second-year cohort therefore contributes less post-installation data than the PAP anticipated, and we expect to update these estimates when data through March 2027 are available. Two outcomes in the PAP are not yet analyzed: we have not obtained weekly gas consumption, so the gas ITT and CACE analyses are not reported. We use half-hourly smart-meter data only for installed households with a smart meter at baseline, which is a subset of the 66\% of customers the PAP expected to have half-hourly data.}
+\textbf{Analysis:}
+Main specification: We pre-specified that the main specification would have household and week fixed effects, and heating-degree-day (HDD) indicators for the customer's GSP group. We made five changes to this specification. 
+\begin{enumerate}
+    \item We replaced week fixed effects with calendar-month fixed effects to match the monthly aggregation of the outcome data, a decision explained above.
+    \item We omit the HDD indicators. We consider HDD a bad control in our setting, because weather determines how much electricity a solar system generates, and that generation is the channel through which installation reduces net imports. Conditioning on HDD would therefore absorb part of the treatment effect we aim to estimate. Calendar-month fixed effects still absorb weather and seasonality common to all households.
+    \item We cluster standard errors by household account number rather than by meter point (MPAN), the level used in the original PAP, because treatment was assigned and delivered at the account level.
+    \item We allow the effect of installation to vary by month-of-year and report the annual effect as the sum of twelve month-of-year coefficients (\Cref{eq:second_stage}), because solar generation is strongly seasonal. We report the pre-specified, unweighted estimate in \Cref{tab:iv_robustness}.
+    \item The PAP named net consumption as the primary outcome and bills as a secondary outcome. We report import consumption and the retailer's procurement cost as two further outcomes, and we use Romano--Wolf stepdown-adjusted p-values to account for testing four outcomes.
+\end{enumerate}
 
-\whdchanged{\textbf{Analysis:} The original PAP proposed an OLS specification with customer covariates and lagged same-season consumption, and without household or time fixed effects; the update replaced it with household and week fixed effects, and heating-degree-day (HDD) indicators for the customer's GSP group. Our main specifications include household and calendar-month fixed effects but omit the HDD indicators. Calendar-month fixed effects absorb weather common to all households, but not weather that differs across GSP groups. Because encouragement was randomized, we expect regional weather to be orthogonal to treatment, and so omitting it should affect precision rather than bias. We cluster standard errors by household account number rather than by meter point (MPAN), which was the clustering level in the original PAP.}
+\noindent We had specified Callaway and Sant’Anna estimators as a robustness check.
+\begin{enumerate}
+    \item Instead, for comparisons that rely on installation timing, we use the imputation estimator of \citet{Borusyak2024} (BJS), which accommodates staggered adoption and heterogeneous treatment effects and allows us to estimate effects separately by installed hardware and panel count. 
+    \item The PAP did not specify a comparison between solar-only and solar-plus-battery households; this comparison became relevant because 62 households received panels without a battery. We treat the BJS estimates as descriptive and use them only to compare hardware types and as inputs to the welfare analysis.
+\end{enumerate}
 
-\whdchanged{The PAP defined the encouragement indicator as turning on in the week a household's batch was emailed, exploiting the randomized staggering of batches, and the update asked us to drop that week. We instead define the instrument as equal to one for ever-encouraged households from the start of their cohort's exposure window, 1 April 2025 for the first-year cohort and 1 April 2026 for the second. We therefore compare encouraged and never-contacted households, and do not exploit variation in email dates across batches. Similarly, the PAP update excluded the rollout period from December 2024 through March 2025 for the first-year cohort; we extend the exclusion to each cohort's own installation window (November 2024--March 2025 and September 2025--March 2026, \Cref{sec:design}). The update stated that the RED 1 sample would exclude customers allocated to the second installation year in contacted batches, and flagged a pooled analysis of both cohorts against never-contacted households as a long-term analysis. Our main specification pools both cohorts, which we view as that long-term analysis, but it is not the RED 1 sample the update defined. To address this, we report the first stage and reduced form separately for each randomly assigned installation-year cohort (\Cref{tab:first_stage_cohort}).}
+The PAP also listed subgroup analyses by Energy Performance Certificate (EPC) rating, tariff type, Estimated Annual Consumption (EAC) quartile,  Index of Multiple Deprivation (IMD) decile, income decile, and pre-intervention credit score. Our final heterogeneity analysis. 
+\begin{enumerate}
+    \item Our heterogeneity analysis instead examines baseline consumption, property value, credit risk, and baseline bill debt, and we analyze tariff choice separately for installed solar-plus-battery households as a descriptive exercise. 
+    \item We chose to use baseline consumption because it is an observed consumption level, rather than estimated annual consumption, which is a modelled estimate of annual consumption.
+    \item Instead of IMD decile which is at the area level, we chose to use property value, which is at the household level and thus a more direct indicator of socioeconomic status. We could not obtain income data. 
+    \item Instead of heterogeneity by baseline tariff type, we use a difference-in-differences analysis to understand how estimates differ by the solar-tariff that the households adopted, as this was a main mechanism for changes in consumption patterns
+    \item We chose not to model heterogeneity by EPC as this variable was frequently missing and found to be unreliable.  
+\end{enumerate}
 
-\whdchanged{Several features of the main IV specification were not pre-specified. First, we allow the effect of installation to vary by month-of-year and report the annual effect as the sum of twelve month-of-year coefficients (\Cref{eq:second_stage}), because solar generation is strongly seasonal. Second, the PAP named net consumption as the primary outcome and bills as a secondary outcome. We report import consumption and the retailer's procurement cost as two further outcomes, and we use Romano--Wolf stepdown-adjusted p-values to account for testing four outcomes, neither of which was pre-specified. Third, our main specification does not condition on baseline covariates. Instead, we present reweighted estimates that standardize the complier-weighted effects to the full randomization frame and to the national population (\Cref{tab:reweighting_robustness}), and these reweighting analyses were also not pre-specified.}
+The PAP also specified a waitlist design comparing customers allocated to the first and second installation years (RED2). Because we instead conducted a combined analysis covering both years, we did not report the waitlist comparison.
 
-\whdchanged{The PAP listed three robustness checks: models without covariates, models with both covariates and fixed effects, and Callaway and Sant'Anna estimators. It also planned to examine anticipation effects between encouragement and installation, and to exclude that period if effects appeared. We report no anticipation analysis in this draft. In place of Callaway and Sant'Anna estimators, we use the imputation estimator of \citet{Borusyak2024} (BJS) for all comparisons that rely on timing of installation, because it handles staggered adoption with heterogeneous effects and allows us to estimate effects separately by installed hardware and panel count. The PAP did not specify any comparison of solar-only and solar-plus-battery households, which became relevant because 62 households received panels without a battery. These BJS estimates average over all installers rather than compliers and rest on parallel trends rather than on the randomized encouragement, so we treat them as descriptive and use them only to compare hardware types and as inputs to the welfare analysis. Our main IV treatment is therefore installation of either solar alone or solar plus battery, whereas the PAP framed treatment as installation of both technologies.}
-
-\whdchanged{The PAP update proposed several secondary analyses. We implement the generation and rebound analysis (\Cref{ssec:rebound}) and the analysis of time-of-day effects (\Cref{ssec:battery_intraday}), but our time-of-day analysis uses BJS estimates for each half-hour among installed households rather than interacting treatment status with a daylight indicator in an encouragement IV. We estimate short-run dynamics with TWFE event studies for installed households, rather than with Callaway and Sant'Anna estimators and the encouragement instrument. The PAP also listed subgroup analyses by EPC rating, tariff type, EAC quartile, IMD decile, income decile, and pre-intervention credit score. Our heterogeneity analysis instead examines baseline consumption, property value, credit risk, and baseline bill debt, and we analyze tariff choice separately for installed solar-plus-battery households as a descriptive exercise. We have not yet examined heterogeneity by EPC rating, EAC quartile, or area deprivation or income.}
-
-\whdchanged{The PAP also described RED 2, a waitlist design comparing customers allocated to the first and second installation years, either among all phone-screen addressable customers (RED 2.1) or among those who were ultimately installed (RED 2.2). This draft does not report RED 2.1 or RED 2.2 estimates. Instead, the installation-year randomization enters through the cohort-specific first stages and reduced forms described above, and the pooled specification uses never-contacted households as the comparison group. The PAP update also anticipated two forms of non-compliance that we analyze by original randomization: roughly 10 customers moved from the second to the first installation year, and roughly 90 moved from the first to the second. We analyze all households according to their original assignment, but this draft does not report the robustness check that removes movers and their matched pairs. The PAP assumed near-zero always-takers and planned to check this with satellite imagery and questionnaires; we instead identify always-takers by electricity exports. It also did not anticipate that in the second installation year the delivery partner would extend access to a subset of high-priority control households (\Cref{sec:design}). We continue to use the original randomized encouragement as the instrument.}
-
-\whdchanged{\textbf{Welfare:} The PAP and its update specified no welfare analysis. All of the welfare results in \Cref{sec:welfare} are therefore exploratory and were developed after we observed the experimental results. They rely on an incentive-compatible willingness-to-pay survey that we designed after the experiment (\Cref{app:wtp_survey}), on BJS estimates of consumption changes for the ten-panel solar-plus-battery and solar-only systems, on learning-by-doing dynamics following \citet{hahn_welfare_2026}, and on equity weights for low-income households. We view the welfare analysis as a framework for interpreting the experimental estimates, rather than as a pre-specified hypothesis test. We encourage readers to treat the specific MVPF values, which depend on assumptions about demand elasticity, discount rates, learning rates, and pass-through, as sensitive to those assumptions (\Cref{fig:mvpf_policy_elasticity,tab:welfare_discount_rates}). Similarly, the cost-per-tonne and internal-rate-of-return calculations were not pre-specified.}
 
 \clearpage
 
