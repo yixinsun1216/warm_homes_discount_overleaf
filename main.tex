@@ -1393,11 +1393,10 @@ From a policy perspective, solar and battery systems are simultaneously a form o
 
 \begin{table}[!htbp]
   \centering
-  \caption{\whdchanged{Peak effects for 9--11-panel installations, by hardware and solar-plus-battery tariff}}
+  \caption{Peak effects for 9--11-panel installations, by hardware and tariff}
   \label{tab:bjs_intraday_peak_tariff}
-  \input{tables/bjs_paper_intraday_peak_tariff_9_11}
-  \begin{minipage}{\textwidth}
-  \scriptsize \whdchanged{\textit{Notes:} Outcomes are mean power (kW) over the eight half-hours beginning at 16:00 through 19:30, for installations with 9--11 panels, the group used throughout the welfare analysis. Estimation follows \Cref{tab:bjs_intraday_peak}: BJS imputation with household-by-season and calendar-week fixed effects, never-installed and not-yet-installed controls, and equally weighted month-of-year effects. The sample comprises baseline-smart-meter households satisfying the March--April 2024 billing-baseline requirement with complete weekly import profiles; all installers enter, and never-installed controls must have been phone-addressable. Solar-plus-battery weeks are classified by that week's modal import product: Intelligent Flux as managed charging, other Flux products as time-of-use, and all other products as non-solar; the 102 weeks without a matched contract are excluded from columns (3)--(5). Households that switch tariff contribute to each column they were on, so household counts do not sum to the 112 solar-plus-battery households in the group, whose all-tariff peak net-import reduction of 0.715 kW (0.073) enters the MVPF. Installed rollout weeks are excluded. Each column is balanced across calendar months within its own weeks. Tariff is chosen after installation, so differences across columns are descriptive. The managed-charging and solar-only columns have as few as three households in some months. Parentheses report household-clustered standard errors.}
+    \resizebox{0.7\textwidth}{!}{\input{tables/bjs_paper_intraday_peak_tariff_9_11}}  \begin{minipage}{.9\textwidth}
+  \scriptsize \textit{Notes:} Outcomes are mean power (kW) over the eight half-hours beginning at 16:00 through 19:30, for installations with 9--11 panels, the group used throughout the welfare analysis. Estimation follows \Cref{tab:bjs_intraday_peak}: BJS imputation with household-by-season and calendar-week fixed effects, never-installed and not-yet-installed controls, and equally weighted month-of-year effects. The sample comprises baseline-smart-meter households. Installed rollout weeks are excluded. Tariff is chosen after installation, so differences across columns are descriptive. Parentheses report account-clustered standard errors.
   \end{minipage}
 \end{table}
 
@@ -1807,7 +1806,7 @@ Main specification: We pre-specified that the main specification would have hous
 \noindent We had specified Callaway and Sant’Anna estimators as a robustness check.
 \begin{enumerate}
     \item Instead, for comparisons that rely on installation timing, we use the imputation estimator of \citet{Borusyak2024} (BJS), which accommodates staggered adoption and heterogeneous treatment effects and allows us to estimate effects separately by installed hardware and panel count. 
-    \item The PAP did not specify a comparison between solar-only and solar-plus-battery households; this comparison became relevant because \whdchanged{56 installed households in the estimation sample} received panels without a battery. We treat the BJS estimates as descriptive and use them only to compare hardware types and as inputs to the welfare analysis.
+    \item The PAP did not specify a comparison between solar-only and solar-plus-battery households; this comparison became relevant because 56 installed households in the estimation sample received panels without a battery. We treat the BJS estimates as descriptive and use them only to compare hardware types and as inputs to the welfare analysis.
 \end{enumerate}
 
 The PAP also listed subgroup analyses by Energy Performance Certificate (EPC) rating, tariff type, Estimated Annual Consumption (EAC) quartile,  Index of Multiple Deprivation (IMD) decile, income decile, and pre-intervention credit score. Our final heterogeneity analysis. 
@@ -1820,8 +1819,5 @@ The PAP also listed subgroup analyses by Energy Performance Certificate (EPC) ra
 \end{enumerate}
 
 The PAP also specified a waitlist design comparing customers allocated to the first and second installation years (RED2). Because we instead conducted a combined analysis covering both years, we did not report the waitlist comparison.
-
-
-\clearpage
 
 \end{document}
