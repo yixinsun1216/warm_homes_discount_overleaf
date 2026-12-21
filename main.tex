@@ -393,13 +393,12 @@ normalization of the bundled installation LATE rather than as the effect of addi
   \centering
 \caption{Impact on bills by month of the year}
     \label{fig:monthly_bill}
-  \begin{subfigure}[c]{0.6\textwidth}
+  \begin{subfigure}[c]{0.49\textwidth}
     \includegraphics[width=\linewidth]{figures/iv_bill_moy.pdf}
     \caption{Month-of-year IV estimates}
     \label{fig:monthly_bill_effects}
   \end{subfigure}
-  \par\bigskip
-  \begin{subfigure}[c]{0.6\textwidth}
+  \begin{subfigure}[c]{0.49\textwidth}
     \includegraphics[width=\linewidth]{figures/monthly_bill_causal_compare.pdf}
     \caption{Implied monthly bills}
         \label{fig:monthly_bill_compare}
@@ -418,20 +417,19 @@ Among customers with smart meters at baseline, installation substantially reshap
   \centering
   \caption{Impact on half-hourly consumption by hour of the day}
   \label{fig:intraday}
-  \begin{subfigure}[b]{0.8\textwidth}
+  \begin{subfigure}[b]{0.48\textwidth}
       \centering
-    \caption{Hour-of-day IV estimates on imports and exports}
-    \includegraphics[width=.9\linewidth]{figures/iv_hourly_impacts.pdf}
+    \includegraphics[width=\linewidth]{figures/iv_hourly_impacts.pdf}
     \label{fig:hourly_iv}
+    \caption{Hour-of-day IV estimates on imports and exports}
   \end{subfigure}
-
-  \begin{subfigure}[b]{0.7\textwidth}
+  \begin{subfigure}[b]{.48\textwidth}
       \centering
-    \caption{Implied intraday import consumption profiles}
     \includegraphics[width=\linewidth]{figures/hourly_causal_compare.pdf}
     \label{fig:hourly_compare}
+    \caption{Implied intraday import consumption profiles}
   \end{subfigure}
-  \noindent\parbox{\linewidth}{\footnotesize \textit{Notes:} Panel (a) reports half-hour-specific IV estimates of the effect of installation on mean electricity imports and exports (kWh). Each import and export point is estimated from a separate 2SLS regression in which installation is instrumented by randomized encouragement; all regressions include household and week fixed effects. The sample is restricted to customers with smart meters at baseline and excludes the installation-rollout periods. Shaded ribbons denote 95\% confidence intervals based on standard errors clustered by household. Panel (b) plots the implied half-hourly import profile with installation against the corresponding comparison-group mean without installation. The ``With installation'' series is constructed by adding the half-hour-specific import treatment effects from panel (a) to the comparison-group mean at each half-hour. The shaded gray region denotes the evening peak period (16:00--20:00, comprising the eight half hours beginning from 16:00 through 19:30).}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports half-hour-specific IV estimates of the effect of installation on mean electricity imports and exports (kWh). Each import and export point is estimated from a separate 2SLS regression in which installation is instrumented by randomized encouragement; all regressions include household and week fixed effects. The sample is restricted to customers with smart meters at baseline and excludes the installation-rollout periods. Shaded ribbons denote 95\% confidence intervals based on standard errors clustered by household. Panel (b) plots the implied half-hourly import profile with installation against the corresponding comparison-group mean without installation. The ``With installation'' series is constructed by adding the half-hour-specific import treatment effects from panel (a) to the comparison-group mean at each half-hour. The shaded gray region denotes the evening peak period (16:00--20:00, comprising the eight half hours beginning from 16:00 through 19:30).}
 \end{figure}
 
 We further decomposed the intraday treatment effects by estimating month-specific hourly profiles. Specifically, we interacted installation status with hour-of-day indicators and estimated separate regressions for each month of the year. This approach allowed the treatment effect to vary flexibly both within the day and across seasons. We also examined exports by hour of day and month. Because export meter readings exist only once a household has solar and an export product, we constructed a balanced household-week-half-hour panel from the baseline-smart-meter roster and imputed zero exports for all unobserved cells, which allowed us to estimate exports with the same encouragement-design estimation used for imports.
@@ -466,17 +464,17 @@ A similar pattern was evident in export tariff choice: across post-installation 
 \label{ssec:rebound}
 Prior studies found that households increased electricity use following solar adoption, partially offsetting the technology's engineering savings \citep{beppler_electricity_2021, oliver_microeconomics_2025, aydin_rebound_2023}. Reductions in grid imports therefore do not, on their own, identify the change in gross electricity consumption, which is needed for welfare interpretations. Generation from the installed systems in our sample was not directly observed; we therefore constructed a household-level engineering estimate. For each installation, we combined panel capacity and location with half-hourly satellite irradiance and local weather in the \href{https://pvwatts.nrel.gov/}{PVWatts model}, developed by the U.S. National Renewable Energy Laboratory (NREL) and widely used in research and industry. We used datasets external to our households to estimate and calibrate the solar generation model. \Cref{app:solar_generation_rebound} describes the data, model, and validation in detail.
 
-Using this methodology, we calculated an average annual generation of \whdchanged{3,495.56} kWh per household. For the subset of households on the managed tariff, Intelligent Flux -- under which the retailer controlled the charging and discharging of the battery -- we had access to generation telemetry, which allowed us to validate the calibrated model directly. Because these telemetry outcomes were not used to estimate the model corrections described above, they provided an out-of-sample check. Across \whdchanged{782} complete account-months from \whdchanged{81} households, the aggregate prediction bias was \whdchanged{-1.48\%}.
+Using this methodology, we calculated an average annual generation of 3,495.56 kWh per household. For the subset of households on the managed tariff, Intelligent Flux -- under which the retailer controlled the charging and discharging of the battery -- we had access to generation telemetry, which allowed us to validate the calibrated model directly. Because these telemetry outcomes were not used to estimate the model corrections described above, they provided an out-of-sample check. Across 782 complete account-months from 81 households, the aggregate prediction bias was -1.48\%.
 
 With solar generation in hand, we calculated the change in consumption after installing solar and battery hardware using the following strategy:
 \begin{align}
     \Delta Consumption &= SolarGeneration + \Delta(Imports - Exports) - BatteryLosses 
 \end{align}
-We used average annual generation of \whdchanged{3,495.56} kWh per household from the model described above and the change in net imports, -3,128.90 kWh, from \Cref{tab:iv_main}. This gave a \whdchanged{366.66} kWh increase in electricity consumption before accounting for battery losses.
+We used average annual generation of 3,495.56 kWh per household from the model described above and the change in net imports, -3,128.90 kWh, from \Cref{tab:iv_main}. This gave a 366.66 kWh increase in electricity consumption before accounting for battery losses.
 
-Because we did not directly observe how much electricity flowed through each battery, we constructed two scenarios that bracketed the likely range of storage losses. The \textit{lower-loss scenario} assumed that losses arose only from solar generation routed through the battery. We estimated the size of this flow from the telemetry data, which recorded both how much solar each household generated and how much of it was sent to storage: on average, \whdchanged{17.44\%} of solar generation passed through the battery at households with a recorded battery.\footnote{We deliberately did not use the telemetry figure for the total throughput of the battery. Some of these households had large volumes of retailer-controlled import and export flowing through storage, but they made up only a small share of all households; applying their throughput to the whole population would have badly overestimated losses.} This scenario yielded annual losses of \whdchanged{85.30} kWh. The \textit{higher-loss scenario} retained the solar-only assumption for households on flat tariffs, since these households had no incentive to charge from the grid. For households on solar (time-of-use) tariffs, however, we assumed one full usable-capacity cycle, reflecting the incentive such tariffs created to charge and discharge the battery deliberately. This scenario yielded annual losses of \whdchanged{182.86} kWh. Households without a recorded battery incurred no storage losses.
+Because we did not directly observe how much electricity flowed through each battery, we constructed two scenarios that bracketed the likely range of storage losses. The \textit{lower-loss scenario} assumed that losses arose only from solar generation routed through the battery. We estimated the size of this flow from the telemetry data, which recorded both how much solar each household generated and how much of it was sent to storage: on average, 17.44\% of solar generation passed through the battery at households with a recorded battery.\footnote{We deliberately did not use the telemetry figure for the total throughput of the battery. Some of these households had large volumes of retailer-controlled import and export flowing through storage, but they made up only a small share of all households; applying their throughput to the whole population would have badly overestimated losses.} This scenario yielded annual losses of 85.30 kWh. The \textit{higher-loss scenario} retained the solar-only assumption for households on flat tariffs, since these households had no incentive to charge from the grid. For households on solar (time-of-use) tariffs, however, we assumed one full usable-capacity cycle, reflecting the incentive such tariffs created to charge and discharge the battery deliberately. This scenario yielded annual losses of 182.86 kWh. Households without a recorded battery incurred no storage losses.
 
-The resulting consumption increase was \whdchanged{183.79--281.36} kWh per year, or \whdchanged{4.27\%--6.54\%} of baseline consumption. We then estimated a solar rebound effect of \whdchanged{5.26\%--8.05\%}, measured as the increase in household consumption relative to predicted solar generation. Valued at the mean standard variable rate over April 2025--June 2026 (\whdchanged{24.98} p/kWh), this additional consumption had a retail-price equivalent of \whdchanged{\pounds 45.91--\pounds 70.28} per household per year. Our estimated rebound effect was smaller than most estimates in the existing literature.\footnote{For example, \citet{qiu_quantifying_2019} estimated an 18.3\% rebound and \citet{beppler_electricity_2021} estimated a rebound of 28.5\% following solar adoption. More recently, \citet{bigler_magnitude_2025} reported estimates of approximately 8--11\% among Swiss households, and \citet{aydin_rebound_2023} estimated a cumulative rebound of 7.7\% once intertemporal reallocation was taken into account. Our estimate of \whdchanged{5.26\%--8.05\%} lay well below the earlier estimates but more in line with the recent estimates.} Several differences in design, technology, and study population may help explain why our estimate was lower than earlier estimates.
+The resulting consumption increase was 183.79--281.36 kWh per year, or 4.27\%--6.54\% of baseline consumption. We then estimated a solar rebound effect of 5.26\%--8.05\%, measured as the increase in household consumption relative to predicted solar generation. Valued at the mean standard variable rate over April 2025--June 2026 (24.98 p/kWh), this additional consumption had a retail-price equivalent of \pounds 45.91--\pounds 70.28 per household per year. Our estimated rebound effect was smaller than most estimates in the existing literature.\footnote{For example, \citet{qiu_quantifying_2019} estimated an 18.3\% rebound and \citet{beppler_electricity_2021} estimated a rebound of 28.5\% following solar adoption. More recently, \citet{bigler_magnitude_2025} reported estimates of approximately 8--11\% among Swiss households, and \citet{aydin_rebound_2023} estimated a cumulative rebound of 7.7\% once intertemporal reallocation was taken into account. Our estimate of 5.26\%--8.05\% lay well below the earlier estimates but more in line with the recent estimates.} Several differences in design, technology, and study population may help explain why our estimate was lower than earlier estimates.
 
 First, regressions based on contemporaneous generation and consumption can conflate an increase in total consumption with intertemporal reallocation of existing demand. A household may, for example, run an appliance on a sunny day rather than on the following day without increasing its total electricity use. \citet{aydin_rebound_2023} showed that this distinction was important: electricity consumption rose strongly on the day of higher solar generation but fell over the following two days, reducing their cumulative rebound estimate to 7.7\%. Because we constructed an annual estimate, shifts in demand across days within the year netted out and did not contribute to the rebound estimate.
 
@@ -575,12 +573,12 @@ Panel~(b) shows that both groups increased exports during daylight hours. Solar-
   \centering
   \caption{Intraday effects of installation, by hardware}
   \label{fig:bjs_intraday_hardware}
-   \begin{subfigure}[b]{0.7\textwidth}
+   \begin{subfigure}[b]{0.49\textwidth}
     \includegraphics[width=\linewidth]{figures/bjs_intraday_hardware_import.pdf}
     \caption{Imports}
   \end{subfigure}
     \hspace{.2em} % reduced space between columns
-  \begin{subfigure}[b]{0.7\textwidth}
+  \begin{subfigure}[b]{0.49\textwidth}
     \includegraphics[width=\linewidth]{figures/bjs_intraday_hardware_export.pdf}
     \caption{Exports}
   \end{subfigure}
