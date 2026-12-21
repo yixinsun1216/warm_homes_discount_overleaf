@@ -1766,24 +1766,29 @@ The main elasticity pools the three invitation groups and gives equal weight to 
 \FloatBarrier
 
 \Cref{fig:wtp_empirical_demand} plots the elasticity-implied relative demand index used in the welfare calculations, normalized at £100. The normalization is not an adoption rate. The schedule includes the imputed owner valuations. The survey slider is top-coded at £10,000, so the shape above that price is an extrapolation.
-\begin{figure}[!h]
-    \centering
-    \includegraphics[width=0.7\textwidth]{figures/mvpf_solar_battery_empirical_demand.pdf}
-    \caption{Elasticity-implied relative demand for solar and battery}
-    \label{fig:wtp_empirical_demand}
-    \noindent\parbox{0.92\textwidth}{\scriptsize \textit{Notes:} The relative index is normalized to one at £100 and is not an adoption probability. The dashed line marks the £10,000 survey ceiling; above it elasticity is held at its boundary value.}
-\end{figure}
-\FloatBarrier
 
 For the MVPF calculations, we estimated a local log--log slope of demand at each price using a Gaussian local-linear regression with log-price bandwidth 0.5. \Cref{fig:wtp_local_elasticity} displays the resulting elasticity schedule. This schedule determines installations induced by the UK subsidy and therefore the initial quantity impulse in the LBD calculation; the subsequent global learning dynamics use the fixed structural elasticity $-1.138091$. Because the system cost exceeded the survey's £10,000 maximum bid, we held the £10,000 boundary elasticity constant between that ceiling and the £11,455.44 unsubsidized price rather than extrapolating the curvature of the fitted schedule.
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=0.7\textwidth]{figures/mvpf_solar_battery_local_elasticity.pdf}
-    \caption{Local demand elasticity used in the marginal MVPF}
-    \label{fig:wtp_local_elasticity}
-    \noindent\parbox{0.82\textwidth}{\scriptsize \textit{Notes:} The lines are Gaussian kernel-weighted local-linear slopes of log survey demand with respect to log household price, with and without the imputed owner valuations. The log-price bandwidth is 0.5. For household prices between the survey's £10,000 bid ceiling and the £11,455.44 unsubsidized system price, the calculation holds elasticity at its £10,000 boundary value.}
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/mvpf_solar_battery_empirical_demand.pdf}
+        \caption{Relative demand}
+        \label{fig:wtp_empirical_demand}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/mvpf_solar_battery_local_elasticity.pdf}
+        \caption{Local elasticity}
+        \label{fig:wtp_local_elasticity}
+    \end{subfigure}
+    \caption{\whdchanged{Elasticity-implied relative demand and local demand elasticity for solar and battery}}
+    \label{fig:wtp_demand_elasticity}
+    \noindent\parbox{0.95\textwidth}{\scriptsize \textit{Notes:} \whdchanged{Panel (a): the relative index is normalized to one at £100 and is not an adoption probability. Panel (b): the lines are Gaussian kernel-weighted local-linear slopes of log survey demand with respect to log household price, with and without the imputed owner valuations; the log-price bandwidth is 0.5. In both panels the dashed line marks the £10,000 survey ceiling. Above it, and up to the £11,455.44 unsubsidized system price, elasticity is held at its £10,000 boundary value.}}
 \end{figure}
+\FloatBarrier
 \clearpage
 
 \section{Deviations from the Pre-Analysis Plan}
