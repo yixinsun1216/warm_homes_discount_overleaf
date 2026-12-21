@@ -558,7 +558,7 @@ We find that solar-only installations reduce annual bills by \pounds358.76, whil
 
 The BJS estimates differ from the LATEs in \Cref{tab:iv_main} in both target and assumptions. They average over all installers rather than compliers, and they rely on parallel trends across installation dates rather than on randomized encouragement. We therefore continue to treat the LATEs as our estimates of the overall effect of installation, and we use the imputation estimator only to compare hardware types.
 
-\paragraph{Rebound:} Having a battery is also associated with less rebound. \Cref{ssec:rebound}, we computed the consumption increase as modeled solar generation plus the change in net imports, minus battery losses, and defined rebound as this increase divided by generation. Weighted to the distribution of solar-plus-battery panel sizes, solar-only households increased consumption by 803 kWh per year, a rebound of 24.3\%. Solar-plus-battery households increased consumption by 337--446 kWh, a rebound of 9.8\%--12.9\%, across the two battery-loss scenarios.\footnote{Note that these exceed the pooled IV estimate in \Cref{ssec:rebound} because the BJS net-import reductions are smaller than the IV estimate for compliers. We keep the IV analysis as our main estimate} Because hardware was not randomly assigned, we treat this difference as suggestive.
+\paragraph{Rebound:} Having a battery is also associated with less rebound. Using the methodology described in \Cref{ssec:rebound}, we computed the consumption increase as modeled solar generation plus the change in net imports, minus battery losses, and defined rebound as this increase divided by generation. Weighted to the distribution of solar-plus-battery panel sizes, solar-only households increased consumption by 803 kWh per year, a rebound of 24.3\%. Solar-plus-battery households increased consumption by 337--446 kWh, a rebound of 9.8\%--12.9\%, across the two battery-loss scenarios.\footnote{Note that these exceed the pooled IV estimate in \Cref{ssec:rebound} because the BJS net-import reductions are smaller than the IV estimate for compliers. We keep the IV analysis as our main estimate} Because hardware was not randomly assigned, we treat this difference as suggestive.
 
 \subsection{Results: battery enable load shifting}
 \label{ssec:battery_intraday}
@@ -834,27 +834,26 @@ From a policy perspective, solar and battery systems are simultaneously a form o
 
 \begin{table}[!h]
     \centering
-    \captionsetup{width=.5\textwidth,justification=centering}
+    \captionsetup{width=.3\textwidth,justification=centering}
     \caption{Attrition}
      \resizebox{.8\textwidth}{!}{
     \begin{threeparttable}
        \input{tables/attrition}
         \begin{tablenotes}
-            \item \textit{Note}: This table reports attrition rates, defined as the proportion of customers who left the retailer during the study period. Row 1 compares attrition between the never-contacted baseline group and all encouraged customers; Row 2 compares customers who received an installation with those who did not. The Control and Received Intervention columns report group means, with standard deviations in parentheses. The Difference column reports the raw difference in means, and the p-value column reports the result of a two-sided t-test for equality of means. 
+            \item \footnotesize \textit{Note}: This table reports attrition rates, defined as the proportion of customers who left the retailer during the study period. Row 1 compares attrition between the never-contacted baseline group and all encouraged customers; Row 2 compares customers who received an installation with those who did not. The Control and Received Intervention columns report group means, with standard deviations in parentheses. The Difference column reports the raw difference in means, and the p-value column reports the result of a two-sided t-test for equality of means. 
         \end{tablenotes}
     \end{threeparttable}
     }
     \label{tab:attrition}
 \end{table}
 
-\FloatBarrier
 
 \begin{table}[!h]
     \centering
-    \captionsetup{width=.5\textwidth,justification=centering}
+    \captionsetup{width=.4\textwidth,justification=centering}
     \caption{Attrition and Customer Covariates}
     \vspace{-.5cm}
-     \resizebox{.5\textwidth}{!}{
+     \resizebox{.4\textwidth}{!}{
     \begin{threeparttable}
        \input{tables/attrition_covariates}
         \begin{tablenotes}
@@ -865,13 +864,12 @@ From a policy perspective, solar and battery systems are simultaneously a form o
     \label{tab:attrition_covariates}
 \end{table}
 
-\FloatBarrier
 
 \begin{table}[!h]
     \centering
     \captionsetup{width=\textwidth,justification=centering}
     \caption{First stage, by randomly assigned installation year}
-     \resizebox{.8\textwidth}{!}{
+     \resizebox{.7\textwidth}{!}{
     \begin{threeparttable}
        \input{tables/first_stage_cohort}
         \begin{tablenotes}
@@ -882,13 +880,12 @@ From a policy perspective, solar and battery systems are simultaneously a form o
     \label{tab:first_stage_cohort}
 \end{table}
 
-\FloatBarrier
 
 \begin{table}[!h]
     \centering
     \captionsetup{width=\textwidth,justification=centering}
     \caption{ITT estimates, by randomly assigned installation year}
-     \resizebox{.9\textwidth}{!}{
+     \resizebox{.8\textwidth}{!}{
     \begin{threeparttable}
        \input{tables/itt_cohort}
         \begin{tablenotes}
@@ -899,13 +896,12 @@ From a policy perspective, solar and battery systems are simultaneously a form o
     \label{tab:itt_cohort}
 \end{table}
 
-\FloatBarrier
 
 \begin{table}[!h]
     \centering
     \captionsetup{width=\textwidth,justification=centering}
     \caption{Robustness - Effect of solar and battery installation on electricity outcomes}
-     \resizebox{.95\textwidth}{!}{
+     \resizebox{.9\textwidth}{!}{
     \begin{threeparttable}
        \input{tables/iv_robustness}
         \begin{tablenotes}
@@ -916,12 +912,11 @@ From a policy perspective, solar and battery systems are simultaneously a form o
     \label{tab:iv_robustness}
 \end{table}
 
-\FloatBarrier
 
 \begin{table}[!h]
     \caption{Covariate Balance Before and After National Reweighting}
     \centering
-     \resizebox{.9\textwidth}{!}{
+     \resizebox{.7\textwidth}{!}{
     \begin{threeparttable}
        \input{tables/national_reweighting_balance}
         \begin{tablenotes}
@@ -951,7 +946,6 @@ From a policy perspective, solar and battery systems are simultaneously a form o
 \end{table}
 \end{landscape}
 
-\FloatBarrier
 
 \begin{table}[!h]
     \centering
@@ -981,19 +975,18 @@ From a policy perspective, solar and battery systems are simultaneously a form o
     \end{minipage}
 \end{figure}
 
-\FloatBarrier
 
 \begin{figure}[!h]
   \centering
 \caption{Impact on electricity import by month of the year}
 \label{fig:monthly_import}
-  \begin{subfigure}[b]{0.48\textwidth}
+  \begin{subfigure}[b]{0.4\textwidth}
     \includegraphics[width=\linewidth]{figures/iv_import_moy.pdf}
     \caption{Month-of-year IV estimates}
     \label{fig:monthly_import_effects}
   \end{subfigure}
     \hspace{.2em} % reduced space between columns
-  \begin{subfigure}[b]{0.48\textwidth}
+  \begin{subfigure}[b]{0.4\textwidth}
     \includegraphics[width=\linewidth]{figures/monthly_import_causal_compare.pdf}
     \caption{Implied monthly import consumption}
         \label{fig:monthly_import_compare}
@@ -1002,7 +995,6 @@ From a policy perspective, solar and battery systems are simultaneously a form o
   \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on import consumption, from a specification interacting installation status with month-of-year indicators. Confidence intervals are shown at the 95\% level. Panel (b) plots implied monthly import consumption for installed customers alongside observed mean monthly import consumption for the baseline group. The "With installation" series is constructed by adding the month-specific treatment effects from panel (a) to the baseline group mean in each month. Shaded ribbons denote 95\% confidence intervals.}
 \end{figure}
 
-\FloatBarrier
 
 \begin{figure}[!h]
   \centering
@@ -1023,7 +1015,26 @@ From a policy perspective, solar and battery systems are simultaneously a form o
   \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on net imports (import minus export), from a specification interacting installation status with month-of-year indicators. Confidence intervals are shown at the 95\% level. Panel (b) plots implied monthly net imports for installed customers alongside observed mean monthly net imports for the baseline group. The "With installation" series is constructed by adding the month-specific treatment effects from panel (a) to the baseline group mean in each month. Shaded ribbons denote 95\% confidence intervals. The corresponding estimates, household-clustered standard errors, and Romano--Wolf adjusted p-values are reported in \Cref{tab:monthly-outcomes-rw}.}
 \end{figure}
 
-\FloatBarrier
+
+\begin{figure}[!h]
+  \centering
+\caption{Impact on procurement cost by month of the year}
+\label{fig:monthly-procurement-cost}
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\linewidth]{figures/iv_total_cost_moy.pdf}
+    \caption{Month-of-year IV estimates}
+    \label{fig:monthly_procurement_cost_effects}
+  \end{subfigure}
+    \hspace{.2em} % reduced space between columns
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\linewidth]{figures/monthly_total_cost_causal_compare.pdf}
+    \caption{Implied monthly procurement cost}
+        \label{fig:monthly_procurement_cost_compare}
+
+  \end{subfigure}
+  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on total procurement cost, from a specification interacting installation status with month-of-year indicators. Confidence intervals are shown at the 95\% level. Panel (b) plots implied monthly procurement cost for installed customers alongside observed mean monthly procurement cost for the baseline group. The "With installation" series is constructed by adding the month-specific treatment effects from panel (a) to the baseline group mean in each month. Shaded ribbons denote 95\% confidence intervals. The corresponding estimates, household-clustered standard errors, and Romano--Wolf adjusted p-values are reported in \Cref{tab:monthly-outcomes-rw}.}
+\end{figure}
+
 
 \begin{table}[!!h]
     \centering
@@ -1045,27 +1056,6 @@ From a policy perspective, solar and battery systems are simultaneously a form o
         All specifications include household and calendar-month fixed effects.
     \end{minipage}
 \end{table}
-
-\FloatBarrier
-
-\begin{figure}[!h]
-  \centering
-\caption{Impact on procurement cost by month of the year}
-\label{fig:monthly-procurement-cost}
-  \begin{subfigure}[b]{0.45\textwidth}
-    \includegraphics[width=\linewidth]{figures/iv_total_cost_moy.pdf}
-    \caption{Month-of-year IV estimates}
-    \label{fig:monthly_procurement_cost_effects}
-  \end{subfigure}
-    \hspace{.2em} % reduced space between columns
-  \begin{subfigure}[b]{0.45\textwidth}
-    \includegraphics[width=\linewidth]{figures/monthly_total_cost_causal_compare.pdf}
-    \caption{Implied monthly procurement cost}
-        \label{fig:monthly_procurement_cost_compare}
-
-  \end{subfigure}
-  \noindent\parbox{\linewidth}{\scriptsize \textit{Notes:} Panel (a) reports month-of-year IV estimates of the effect of installation on total procurement cost, from a specification interacting installation status with month-of-year indicators. Confidence intervals are shown at the 95\% level. Panel (b) plots implied monthly procurement cost for installed customers alongside observed mean monthly procurement cost for the baseline group. The "With installation" series is constructed by adding the month-specific treatment effects from panel (a) to the baseline group mean in each month. Shaded ribbons denote 95\% confidence intervals. The corresponding estimates, household-clustered standard errors, and Romano--Wolf adjusted p-values are reported in \Cref{tab:monthly-outcomes-rw}.}
-\end{figure}
 
 \FloatBarrier
 
@@ -1216,14 +1206,11 @@ From a policy perspective, solar and battery systems are simultaneously a form o
         \caption{Correlation matrix: household characteristics and outcomes}
     \includegraphics[width=\textwidth]{figures/heterogeneity_correlations.pdf}
     \label{fig:heterogeneity_correlations}
-    \begin{minipage}{.95\textwidth}
+    \begin{minipage}{.8\textwidth}
     \footnotesize \textit{Notes}: This figure reports pairwise Pearson correlations among baseline household characteristics and the number of installed solar panels in the installed-household sample. ``Baseline consumption" is measured before installation, and ``Any bad debt" is an indicator for whether the household has recorded bad debt. Cells display correlation coefficients; darker purple indicates a more positive correlation and green indicates a more negative correlation. Correlations describe associations and should not be interpreted causally. Diagonal entries equal one by construction. 
     \end{minipage}
 \end{figure}
 
-\FloatBarrier
-
-We find no monotone relationship between baseline credit tier and the impact of installation (\Cref{fig:iv_heterogeneity_credit_score}). Estimated annual bill reductions range from £510 for Prime-plus households to £1,103 for Subprime households, but the Subprime and Near-prime estimates are particularly imprecise. The import, net-consumption, and procurement-cost estimates likewise vary across tiers without a systematic ordering. For example, the net-consumption estimates are 4,235 kWh for Subprime households, 2,221 kWh for Prime-plus households, and 4,509 kWh for Super-prime households. The estimates therefore do not provide evidence that the physical or financial benefits are concentrated at a particular point in the baseline credit distribution.
 \begin{figure}[!h]
     \centering
     \caption{Heterogeneity by credit score tier}
@@ -1234,10 +1221,6 @@ We find no monotone relationship between baseline credit tier and the impact of 
     \end{minipage}
 \end{figure}
 
-\FloatBarrier
-
-% REVIEW F07: Weak subgroup first stages and uncertainty prevent a firm claim that households with existing debt benefit most; the larger point estimates alone do not establish a between-group difference.
-The point estimates are larger in magnitude for households with bad debt across all four outcomes (\Cref{fig:iv_heterogeneity_bad_debt}). The estimated annual bill reduction is £947 among households with bad debt, compared with £621 among households without bad debt. The corresponding estimates are 3,325 versus 1,204 kWh for imports, 5,085 versus 2,769 kWh for net grid consumption, and £1,107 versus £249 for procurement cost. The bad-debt subgroup has a weak first stage and substantially wider confidence intervals. These estimates do not establish that households with bad debt benefit more than those without it.
 \begin{figure}[!h]
     \centering
     \caption{Heterogeneity by baseline bad-debt status}
@@ -1334,7 +1317,7 @@ The point estimates are larger in magnitude for households with bad debt across 
     \begin{threeparttable}
        \input{tables/did_weight_balance}
         \begin{tablenotes}
-            \item \scriptsize \textit{Note}: This table compares the three covariates used in the inverse-propensity-score weighting model used in estimating \Cref{tab:did_solar}. The unweighted columns report group means and the solar-plus-battery-minus-Solar difference. The weighted columns apply the Solar-to-solar-plus-battery density-ratio weights to Solar households and weight solar-plus-battery households by one. Missing property value and baseline consumption are replaced with installed-sample medians, and missing panel counts with the installed-sample mean.
+            \item \scriptsize \textit{Note}: This table compares the three covariates used in the inverse-propensity-score weighting model used in estimating \Cref{tab:bjs_aggregate}. The unweighted columns report group means and the solar-plus-battery-minus-Solar difference. The weighted columns apply the Solar-to-solar-plus-battery density-ratio weights to Solar households and weight solar-plus-battery households by one. Missing property value and baseline consumption are replaced with installed-sample medians, and missing panel counts with the installed-sample mean.
         \end{tablenotes}
     \end{threeparttable}
     }
@@ -1349,21 +1332,20 @@ The point estimates are larger in magnitude for households with bad debt across 
   \label{tab:bjs_intraday_peak}
   \resizebox{\textwidth}{!}{\input{tables/bjs_paper_intraday_peak_estimates}}
   \begin{minipage}{\textwidth}
-  \scriptsize \textit{Notes:} Outcomes are mean power (kW) over the eight half-hours beginning at 16:00 through 19:30. BJS uses household-by-season and calendar-week fixed effects, never-installed and not-yet-installed controls, and equally weighted month-of-year effects. The sample is restricted to baseline-smart-meter households satisfying the March--April 2024 billing-baseline requirement and complete weekly import profiles\whdchanged{; as in the annual BJS estimates, all installers enter and never-installed controls must have been phone-addressable}. Missing export slots on that import spine are set to zero. Installed rollout weeks are \whdchanged{excluded from} the treatment averages. The solar-only common-mix estimate targets the solar-plus-battery panel distribution in this smart-meter sample; these shares are treated as fixed. Parentheses report household-clustered standard errors, including estimation error in imputed untreated outcomes and covariance across peak hours. Weekly cohort-by-horizon recentering cells are sparse, so displayed BJS standard errors recenter within hardware-by-panel group; the weekly alternative is saved separately. The hardware comparison requires additional assumptions for a causal interpretation. TWFE columns are included as estimator comparisons. The ratio of peak-import point estimates is not a ratio of total system benefits.
+  \scriptsize \textit{Notes:} Outcomes are mean power (kW) over the eight half-hours beginning at 16:00 through 19:30. BJS uses household-by-season and calendar-week fixed effects, never-installed and not-yet-installed controls, and equally weighted month-of-year effects. The sample is restricted to baseline-smart-meter households satisfying the March--April 2024 billing-baseline requirement and complete weekly import profiles. The solar-only common-mix estimate targets the solar-plus-battery panel distribution in this smart-meter sample; these shares are treated as fixed. Parentheses report household-clustered standard errors, including estimation error in imputed untreated outcomes and covariance across peak hours. Weekly cohort-by-horizon recentering cells are sparse, so displayed BJS standard errors recenter within hardware-by-panel group; the weekly alternative is saved separately. The hardware comparison requires additional assumptions for a causal interpretation. TWFE columns are included as estimator comparisons. The ratio of peak-import point estimates is not a ratio of total system benefits.
   \end{minipage}
 \end{table}
 
-\FloatBarrier
 
 \begin{table}[!h]
     \caption{Tariff-specific changes after solar and battery installation}
     \centering
     \begin{threeparttable}
          \vspace{-.7cm}
-           \resizebox{\textwidth}{!}{\whdchanged{\input{tables/bjs_tariff_mechanism}}}
+           \resizebox{\textwidth}{!}{\input{tables/bjs_tariff_mechanism}}
     \end{threeparttable}
     \par\smallskip
-    \noindent\parbox{\textwidth}{\tiny \whdchanged{\textit{Note}: The table reports imputation estimates \citep{Borusyak2024} of the effect of solar-plus-battery installation, separately by the household's import tariff in each month (\Cref{eq:tariff_mechanism}). The sample is the one used in \Cref{tab:bjs_aggregate}: all installed households and never-installed phone-addressable households. The untreated-outcome model includes household-by-season and calendar-month fixed effects and is estimated on never-installed and not-yet-installed household-months. Columns (1)--(4) average the imputed effects over all household-months in a tariff group. Columns (5)--(8) sum the twelve month-of-year means. The first row reports the effect during months on a non-solar import tariff; the next two rows report the additional effect during months on a ToU tariff and a managed-control tariff, relative to the first row. Tariffs are assigned from the modal weekly import product in each month: Intelligent Flux as managed control, other Flux products as ToU, and all other products as non-solar. The never-installed mean is the monthly mean, or the sum of the twelve month-of-year means, among never-installed phone-addressable households. Households that switch tariff are counted in each group they were on. Tariff is chosen after installation, so differences across rows are descriptive. Standard errors, in parentheses, use the conservative variance estimator of \citet{Borusyak2024}, clustered by household.}}
+    \noindent\parbox{\textwidth}{\tiny \textit{Note}: The table reports imputation estimates \citep{Borusyak2024} of the effect of solar-plus-battery installation, separately by the household's import tariff in each month (\Cref{eq:tariff_mechanism}). The sample is the one used in \Cref{tab:bjs_aggregate}: all installed households and never-installed phone-addressable households. The untreated-outcome model includes household-by-season and calendar-month fixed effects and is estimated on never-installed and not-yet-installed household-months. Columns (1)--(4) average the imputed effects over all household-months in a tariff group. Columns (5)--(8) sum the twelve month-of-year means. The first row reports the effect after a solar only installation. The next row reports effects after a solar plus battery installation during months on a non-solar import tariff. The next two rows report the  effect during months on a ToU tariff and a managed-control tariff. The never-installed mean is the monthly mean, or the sum of the twelve month-of-year means, among never-installed households. Tariff is chosen after installation, so differences across rows are descriptive. Standard errors, in parentheses, use the conservative variance estimator of \citet{Borusyak2024}, clustered by household.}
     \label{tab:tariff_mechanism_did}
 \end{table}
 
