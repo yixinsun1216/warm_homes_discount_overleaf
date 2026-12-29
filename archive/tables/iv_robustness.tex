@@ -1,0 +1,30 @@
+
+\begingroup
+\centering
+\begin{tabular}{lcccccccc}
+   \tabularnewline \midrule \midrule
+                              & \multicolumn{4}{c}{} & \multicolumn{4}{c}{Smart meter data} \\
+   \cmidrule(lr){6-9}
+                              & \multicolumn{4}{c}{Unweighted monthly estimates} & \multicolumn{2}{c}{Unweighted monthly estimates} & \multicolumn{2}{c}{Annual estimates} \\
+   \cmidrule(lr){2-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+   Dependent Variable         & Import kWh & Net kWh & Bill (£) & Procurement cost (£) & Import kWh & Net kWh & Import kWh & Net kWh \\
+   Model:                     & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+   \midrule
+   \emph{Variables} \\
+   Received Install           & -142.02$^{***}$ & -318.97$^{***}$ & -65.59$^{***}$ & -40.54$^{***}$ & -190.72$^{***}$ & -356.82$^{***}$ & -2,034.07$^{***}$ & -3,531.18$^{***}$ \\
+                              & (36.21) & (37.13) & (8.62) & (8.24) & (33.64) & (34.85) & (476.05) & (483.17) \\
+   \midrule
+   \emph{Fixed-effects} \\
+   Household                  & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+   Calendar month             & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+   \midrule
+   \emph{Fit statistics} \\
+   Baseline mean              & 342.94 & 342.93 & 94.42 & 79.71 & 372.03 & 371.67 & 4,709.52 & 4,706.09 \\
+   Observations               & 764,886 & 764,886 & 764,886 & 764,886 & 554,425 & 554,425 & 554,425 & 554,425 \\
+   Wald (1st stage), treated  & 355.24 & 355.24 & 355.24 & 355.24 & 311.63 & 311.63 & -- & -- \\
+   Min. monthly 1st-stage Wald & -- & -- & -- & -- & -- & -- & 21.53 & 21.53 \\
+   \midrule \midrule
+   \multicolumn{9}{l}{\emph{Clustered (Household) standard-errors in parentheses}} \\
+   \multicolumn{9}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}} \\
+\end{tabular}
+\par\endgroup
