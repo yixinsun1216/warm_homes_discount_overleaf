@@ -1597,6 +1597,26 @@ y_{it} = \sum_{b} \beta_b \mathbf{1}[S_{it} \in b] + \sum_{b} \tau_b \mathbf{1}[
     \noindent\parbox{\linewidth}{\scriptsize \whdchanged{\textit{Notes:} The figure plots $\tau_b$ from \Cref{eq:irradiance_bins}, the effect of installation on daily outcomes in each bin of daily SARAH-3 global horizontal irradiation, evaluated at a daily mean temperature of 15--21\textsuperscript{\textdegree}C. The sample comprises installers and never-installed phone-addressable households on smart-meter-billed days, 1 March 2024 to 31 October 2026 (1,050,405 household-days; 1,566 households). The model includes household and date fixed effects, temperature bins and temperature bins interacted with installation. Outcomes are in levels. Error bars are 95\% confidence intervals from standard errors two-way clustered by household and date.}}
 \end{figure}
 
+\whdchanged{\textit{Extrapolation to other locations: data.} To illustrate how the installation effect would scale with sunlight elsewhere, we took daily irradiation for 2025 at one point in each of six locations: Birmingham (United Kingdom), Berkeley (California), Houston (Texas), Madrid (Spain), Munich (Germany) and Nice (France). The series come from NASA's Prediction of Worldwide Energy Resources (POWER) daily point service, which reports all-sky surface shortwave downward irradiance (kWh/m$^2$ per day) from the CERES SYN1deg product on a grid of roughly $0.5^\circ \times 0.625^\circ$, over local solar days. All 365 days are available at every location. Annual irradiation in 2025 ranged from 1,140 kWh/m$^2$ in Birmingham to 1,732 kWh/m$^2$ in Berkeley. We used POWER rather than SARAH-3 because SARAH-3 does not cover North America, and we included Birmingham so that the UK benchmark is measured with the same product and at the same resolution as the other locations. We did not adjust the POWER series to the SARAH-3 values on which the effects were estimated.}
+
+\whdchanged{\textit{Extrapolation to other locations: method.} Summer days in the sunnier locations often exceed the irradiation of most GB days, and the binned estimates pool every day above 7 kWh/m$^2$ in a single bin. We therefore replaced the irradiance bins in \Cref{eq:irradiance_bins} with a linear term, estimating $y_{it} = \beta S_{it} + a D_{it} + b\, S_{it} D_{it}$ plus the same temperature bins, temperature-by-installation interactions, fixed effects and clustering, so that the installation effect at the reference temperature is $a + b S_{it}$. The linear fit closely tracks the binned estimates for net imports. For imports, the binned estimates flatten at high irradiation, so on the sunniest days the linear extrapolation predicts larger import reductions than the binned estimates. For each location and day $d$, the predicted effect is $\hat a + \hat b S_d$, where $S_d$ is that day's POWER irradiation. We summed these daily effects within each calendar month and over the year. Because the annual effect equals $365\hat a + \hat b \sum_d S_d$, locations rank by their annual irradiation. Temperature is held at the 15--21\textsuperscript{\textdegree}C reference, so the comparison isolates the irradiance channel. The predictions describe a GB household with a WHD system under each location's sunlight; they do not account for local differences in baseline consumption, post-installation consumption patterns, system size, orientation or tariffs. \Cref{fig:irradiance_boe} reports the annual effects.}
+
+\begin{figure}[!h]
+  \centering
+  \caption{\whdchanged{Illustrative annual installation effects at 2025 irradiance in other locations}}
+  \label{fig:irradiance_boe}
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/irradiance_boe_imports_kwh_annual.pdf}
+    \caption{\whdchanged{Imports}}
+  \end{subfigure}
+  \hspace{.2em}
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/irradiance_boe_net_kwh_annual.pdf}
+    \caption{\whdchanged{Net imports}}
+  \end{subfigure}
+  \noindent\parbox{\linewidth}{\scriptsize \whdchanged{\textit{Notes:} Each bar sums, over the 365 days of 2025, the predicted installation effect $\hat a + \hat b S_d$ from the linear-in-irradiance version of \Cref{eq:irradiance_bins}, where $S_d$ is the daily all-sky irradiation from NASA POWER at one point per location. Temperature is held at 15--21\textsuperscript{\textdegree}C. The estimates use the household and date fixed-effects specification on the sample of \Cref{fig:irradiance_bins}. The predictions vary only irradiance; they do not reflect local consumption, system design or tariffs.}}
+\end{figure}
+
 \clearpage
 
 \section{Solar-generation model and rebound accounting}
