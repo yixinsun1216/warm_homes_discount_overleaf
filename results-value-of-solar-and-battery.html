@@ -1,0 +1,2293 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results: value of solar and battery — The Impact of Residential Solar and Battery on Energy Demand and the Grid</title>
+<meta name="description" content="Rooftop solar and home batteries are widely proposed as a way to cut household energy bills and decarbonize the power sector, yet we lack causal evidence on their benefits to households, the grid, and society. We conducted a natural field experiment, randomly contacting low-income households from an">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.MathJax={tex:{tags:'ams'},chtml:{scale:0.95}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="assets/site.js"></script>
+</head><body>
+<header class="mobilebar"><button class="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open contents">☰</button>
+<a href="index.html">The Impact of Residential Solar and Battery on Energy Demand and the Grid</a></header>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="index.html">The Impact of Residential Solar and Battery on Energy Demand and the Grid</a>
+  
+  <p class="nav-label">Contents</p>
+  <ol class="nav"><li><a href="index.html"><span class="nav-title">Title &amp; abstract</span></a></li><li><a href="introduction.html"><span class="nav-num">1</span><span class="nav-title">Introduction</span></a></li><li><a href="research-design.html"><span class="nav-num">2</span><span class="nav-title">Research design</span></a></li><li><a href="results-value-of-solar-and-battery.html" class="active" aria-current="page"><span class="nav-num">3</span><span class="nav-title">Results: value of solar and battery</span></a><ol class="nav-subs"><li><a href="#empirical-specification"><span class="nav-num">3.1</span>Empirical specification</a></li><li><a href="#main-result-large-decrease-in-consumption-and-bills-after-solar-and-battery-installation"><span class="nav-num">3.2</span>Main result: large decrease in consumption and bills after solar and battery installation</a></li><li><a href="#solar-and-battery-installation-shifted-consumption-away-from-peak"><span class="nav-num">3.3</span>Solar and battery installation shifted consumption away from peak</a></li><li><a href="#ssec:tariff_switching"><span class="nav-num">3.4</span>Significant shifting to solar-specific tariffs, though many stay on flat</a></li><li><a href="#ssec:rebound"><span class="nav-num">3.5</span>Change in total consumption and rebound effects</a></li><li><a href="#heterogeneity"><span class="nav-num">3.6</span>Heterogeneity</a></li></ol></li><li><a href="value-of-battery-in-addition-to-solar.html"><span class="nav-num">4</span><span class="nav-title">Value of battery in addition to solar</span></a></li><li><a href="welfare-analysis.html"><span class="nav-num">5</span><span class="nav-title">Welfare analysis</span></a></li><li><a href="conclusions.html"><span class="nav-num">6</span><span class="nav-title">Conclusions</span></a></li></ol><p class="nav-label">Appendix</p><ol class="nav"><li><a href="figures-and-tables.html"><span class="nav-num">A</span><span class="nav-title">Figures and Tables</span></a></li><li><a href="installation-effects-by-daily-irradiance.html"><span class="nav-num">B</span><span class="nav-title">Installation effects by daily irradiance</span></a></li><li><a href="solar-generation-model-and-rebound-accounting.html"><span class="nav-num">C</span><span class="nav-title">Solar-generation model and rebound accounting</span></a></li><li><a href="levelized-costs-of-solar-electricity-and-battery-storage.html"><span class="nav-num">D</span><span class="nav-title">Levelized costs of solar electricity and battery storage</span></a></li><li><a href="incentive-compatible-willingness-to-pay-elicitation.html"><span class="nav-num">E</span><span class="nav-title">Incentive-compatible willingness-to-pay elicitation</span></a></li><li><a href="deviations-from-the-pre-analysis-plan.html"><span class="nav-num">F</span><span class="nav-title">Deviations from the Pre-Analysis Plan</span></a></li></ol><ol class="nav nav-end"><li><a href="references.html"><span class="nav-title">References</span></a></li></ol></nav>
+<div class="scrim"></div>
+<main class="content"><article class="prose"><section class="level1" data-number="3" id="results-value-of-solar-and-battery">
+<h1 data-number="3"><span class="header-section-number">3</span> Results: value of solar and battery</h1>
+<p>This section presents our main empirical findings. We begin by describing the instrumental variables specification used to estimate the causal effect of installation on household electricity outcomes. We then report aggregate treatment effects on electricity consumption and bills, followed by an analysis of how these effects vary across seasons. Next, we examine how installation reshaped intraday consumption profiles using half-hourly smart meter data. We conclude by documenting tariff switching behavior among installed customers.</p>
+<section class="level2" data-number="3.1" id="empirical-specification">
+<h2 data-number="3.1"><span class="header-section-number">3.1</span> Empirical specification</h2>
+<p>To estimate the causal effect of installation on electricity consumption, we used an instrumental-variables approach that exploited randomized encouragement as an instrument for treatment take-up. Let <span class="math inline">\(I_{it}\)</span> denote an indicator for whether household <span class="math inline">\(i\)</span> had received the installation by time <span class="math inline">\(t\)</span>, and let <span class="math inline">\(E_{it}\)</span> denote an indicator for whether the household had been encouraged to fill out a survey to start the “customer journey" to obtain a free installation. <span class="math inline">\(E_{it}\)</span> is a time-varying indicator equal to one for ever-encouraged households in every month from the start of their cohort’s installation exposure window – 1 April 2025 for the first-year cohort and 1 April 2026 for the second – and zero otherwise, so it is not absorbed by the household fixed effects.</p>
+<p>Because solar generation is strongly seasonal, we let the installation effect vary across the calendar year rather than estimating a single pooled coefficient. Let <span class="math inline">\(m(t)\in\{1,\dots,12\}\)</span> denote the month-of-year (January–December) of period <span class="math inline">\(t\)</span>, and let <span class="math inline">\(D_{it}^{m}=\mathbf{1}\{m(t)=m\}\)</span> be the corresponding month-of-year indicator. The endogenous regressors are the twelve installation-by-month-of-year interactions <span class="math inline">\(\{I_{it}D_{it}^{m}\}_{m=1}^{12}\)</span>, and the excluded instruments are the twelve encouragement-by-month-of-year interactions <span class="math inline">\(\{E_{it}D_{it}^{m}\}_{m=1}^{12}\)</span>. For each endogenous regressor, the first stage is <span class="math display" id="eq:first_stage">\begin{align*}
+\tag{1}
+    I_{it}D_{it}^{m} \;=\; \sum_{k=1}^{12}\pi_{mk}\,\big(E_{it}D_{it}^{k}\big) \;+\; \mu_i \;+\; \delta_t \;+\; \varepsilon_{it}^{m}, \qquad m=1,\dots,12,
+\end{align*}</span> where <span class="math inline">\(\mu_i\)</span> is household fixed effects and <span class="math inline">\(\delta_t\)</span> is calendar-month fixed effects. Because the month-of-year indicators are mutually exclusive, each interacted installation regressor is predicted essentially by its own-month instrument <span class="math inline">\(E_{it}D_{it}^{m}\)</span>, so <a data-reference="eq:first_stage" data-reference-type="ref+Label" href="#eq:first_stage">Equation 1</a> is equivalent to twelve month-specific first stages that share the household and calendar-month fixed effects; we accordingly report first-stage strength month by month, summarizing it in <a class="xref-float" data-reference="tab:iv_main" data-reference-type="ref+Label" href="#tab:iv_main">Table 1</a> by the minimum of the twelve month-of-year Wald statistics. The second stage is <span class="math display" id="eq:second_stage">\begin{align*}
+\tag{2}
+    Y_{it} \;=\; \sum_{m=1}^{12}\beta_{m}\,\widehat{I_{it}D_{it}^{m}} \;+\; \gamma_i \;+\; \phi_t \;+\; \epsilon_{it},
+\end{align*}</span> where <span class="math inline">\(Y_{it}\)</span> is the outcome of interest and <span class="math inline">\(\widehat{I_{it}D_{it}^{m}}\)</span> is the predicted value of the <span class="math inline">\(m\)</span>-th interacted installation regressor. Each coefficient <span class="math inline">\(\beta_m\)</span> is the local average treatment effect of installation in month-of-year <span class="math inline">\(m\)</span>. The annual effect reported in <a class="xref-float" data-reference="tab:iv_main" data-reference-type="ref+Label" href="#tab:iv_main">Table 1</a> is the sum of these twelve jointly estimated coefficients, <span class="math inline">\(\beta^{\mathrm{ann}}=\sum_{m=1}^{12}\beta_m\)</span>, which assigns equal weight to each calendar month; its standard error is formed from the full household-clustered covariance matrix of the twelve estimates, <span class="math inline">\(\widehat{\operatorname{Var}}(\hat\beta^{\mathrm{ann}})=\boldsymbol{\iota}'\widehat{\mathbf{V}}\boldsymbol{\iota}\)</span> where <span class="math inline">\(\boldsymbol{\iota}\)</span> is a <span class="math inline">\(12\times 1\)</span> vector of ones.</p>
+<p><span class="math inline">\(Y_{it}\)</span> is one of our four main outcome variables: net electricity consumption (import minus export), import consumption, bill, and procurement cost, for customer <span class="math inline">\(i\)</span> in calendar month <span class="math inline">\(t\)</span>. Procurement cost is the retailer’s unit-rate and standing-cost procurement measure. Accordingly, the time fixed effects <span class="math inline">\(\delta_t\)</span> and <span class="math inline">\(\phi_t\)</span> are calendar-month fixed effects. The main specification included both smart meter and traditional meter customers.<span class="sn"><label class="sn-ref" for="sn-fn7"><sup>6</sup></label><input class="sn-toggle" id="sn-fn7" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">6</span><span class="sn-p">We departed from the pre-analysis plan’s proposed weekly frequency because traditional-meter consumption was generally observed at monthly intervals, as documented in <a class="appx-ref" data-reference="fig:traditional_meter_frequency" data-reference-type="ref+Label" data-target="fig:traditional_meter_frequency--inline" href="research-design.html#fig:traditional_meter_frequency--inline">Figure A1</a>. At a weekly frequency, several observations within each meter-reading cycle would have been based on allocated rather than independently measured consumption, potentially increasing measurement error. Calendar-month aggregation more closely matched the underlying measurement process.</span></span></span></p>
+<p>As we pre-specified, we excluded the rollout period entirely, removing all customer-month observations from the cohort-specific installation windows. This exclusion was designed to preserve the exogeneity of treatment timing. During the rollout period, installations occurred at different times across customers, and the timing itself may have been endogenous; for example, customers who were more eager or better positioned to benefit from the installation may have self-selected into early treatment.</p>
+<p>The updated billing sample uses qualifying observations from March 2024 through October 2026, requiring every contributing daily row to have an actual consumption allocation. The panel is unbalanced, with 225 qualifying household-months in October 2026. Half-hourly analyses use the available smart-meter weeks through 25 October 2026. The solar-generation model uses complete weather months through June 2026, the end of the available irradiance data, and annualizes by giving each calendar month equal weight.</p>
+</section>
+<section class="level2" data-number="3.2" id="main-result-large-decrease-in-consumption-and-bills-after-solar-and-battery-installation">
+<h2 data-number="3.2"><span class="header-section-number">3.2</span> Main result: large decrease in consumption and bills after solar and battery installation</h2>
+<p>We begin with <a class="xref-float" data-reference="fig:desc_consumption" data-reference-type="ref+Label" href="#fig:desc_consumption">Figure 2</a>, which shows raw monthly electricity consumption for households who were never contacted (controls), encouraged non-installers, and installed customers from each program year. The control and encouraged groups tracked each other closely throughout, consistent with successful randomization. Among those who eventually received an installation, pre-period consumption was visibly higher than in the baseline group, showing positive selection on baseline energy use. Following installation, the installed groups exhibited sharp and sustained declines in net imports, falling close to zero during summer months when high solar generation can offset grid draws.</p>
+<figure class="float float-figure" id="fig:desc_consumption"><figcaption class="float-head"><span class="float-label">Figure 2</span><span class="float-title">Descriptive statistics, net monthly consumption</span></figcaption><div class="float-body"><p><img alt="" loading="lazy" src="figures/desc_consumption_all.png"/> <span data-label="fig:desc_consumption"></span></p></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>Monthly net electricity consumption (imports minus exports, kWh) for never-contacted controls, encouraged non-installers, first-year installers, and second-year installers, plotted from August 2024 to October 2026. The shaded gray bands indicate the first-year installation period (December 2024–March 2025) and the second-year installation period (September 2025–April 2026). Shaded ribbons denote 95% confidence intervals.</p></div></details></figure>
+<p>Our causal estimation strategy validates this descriptive result, that solar and battery installation substantially reduced household grid consumption and electricity bills. <a class="xref-float" data-reference="tab:iv_main" data-reference-type="ref+Label" href="#tab:iv_main">Table 1</a> presents annual estimates formed by summing the twelve jointly estimated month-of-year effects from <a data-reference="eq:second_stage" data-reference-type="ref+Label" href="#eq:second_stage">Equation 2</a>, using encouragement assignment as an instrument for installation.<span class="sn"><label class="sn-ref" for="sn-fn8"><sup>7</sup></label><input class="sn-toggle" id="sn-fn8" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">7</span><span class="sn-p">We annualize by summing the twelve month-of-year effects rather than scaling a single pooled coefficient so that each calendar month enters the annual total exactly once. Because solar generation is strongly seasonal and observation-weeks are not distributed evenly across calendar months in our panel, a pooled estimate would implicitly weight each month by its frequency in the sample rather than by its occurrence in a representative year</span></span></span></p>
+<p>Installation reduced annual imported electricity by 1,519 kWh (column 1), a 36% decline relative to the annual baseline mean. When accounting for exports, annual net grid imports fell by 3,130 kWh (column 2), implying a 74% reduction in net imports. These consumption reductions translated into an annual electricity-bill reduction of £667 (column 3), approximately 57% relative to the annual baseline mean. Annual procurement cost fell by £375 (column 4), approximately 37% relative to its annual baseline mean. The smaller proportional reduction in bills compared with net imports reflected asymmetric pricing: households paid retail rates for imports but received lower compensation for exports. To account for multiple testing across these four outcomes, we reported Romano–Wolf stepdown-adjusted p-values, which controlled the family-wise error rate while accounting for dependence across the tests; the adjusted p-values were significant for all outcomes <span class="citation" data-cites="romano_exact_2005 romano_stepwise_2005 romano_efficient_2016">(<a class="cite" data-ref="ref-romano_exact_2005" href="references.html#ref-romano_exact_2005" role="doc-biblioref">Romano and Wolf 2005a</a>, <a class="cite" data-ref="ref-romano_stepwise_2005" href="references.html#ref-romano_stepwise_2005" role="doc-biblioref">2005b</a>, <a class="cite" data-ref="ref-romano_efficient_2016" href="references.html#ref-romano_efficient_2016" role="doc-biblioref">2016</a>)</span>.</p>
+<p>The reduction in net imports implied an annual emissions saving of 720 kgCO<span class="math inline">\(_2\)</span>e (0.720 tonnes) per installed household at the 2024 emissions factor. Assuming a full year of operation in 2024 and the same annual reduction in net imports throughout the 15-year system lifespan, the cumulative reduction was 4.47 tonnes per installation over 2024–2038. We calculate these savings using DESNZ’s annual long-run marginal, consumption-based emissions factors for domestic electricity over the 15-year horizon, beginning with 0.230 kgCO<span class="math inline">\(_2\)</span>e/kWh in 2024 <span class="citation" data-cites="department_for_energy_security_and_net_zero_green_2023">(<a class="cite" data-ref="ref-department_for_energy_security_and_net_zero_green_2023" href="references.html#ref-department_for_energy_security_and_net_zero_green_2023" role="doc-biblioref">Department for Energy Security and Net Zero 2023</a>)</span>.<span class="sn"><label class="sn-ref" for="sn-fn9"><sup>8</sup></label><input class="sn-toggle" id="sn-fn9" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">8</span><span class="sn-p"><a class="appx-ref" data-reference="tab:first_stage_cohort" data-reference-type="ref+Label" data-target="tab:first_stage_cohort--inline" href="#tab:first_stage_cohort--inline">Table A5</a> gives the results from the first stage. <a class="appx-ref" data-reference="tab:itt_cohort" data-reference-type="ref+Label" data-target="tab:itt_cohort--inline" href="#tab:itt_cohort--inline">Table A6</a> reports the corresponding ITT estimates.</span></span></span></p><details class="appx-float" id="tab:first_stage_cohort--inline"><summary><span class="appx-tag">Table A5</span><span class="appx-title">First stage, by randomly assigned installation year</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A5</span><span class="float-title">First stage, by randomly assigned installation year</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Pooled</td>
+<td style="text-align: center;">Year 1 (SY14)</td>
+<td style="text-align: center;">Year 2 (SY15)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model:</td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Panel A: monthly panel first stage</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Encouraged</td>
+<td class="num" style="text-align: center;">0.0409<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.0449<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.0250<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.0022)</td>
+<td class="num" style="text-align: center;">(0.0027)</td>
+<td class="num" style="text-align: center;">(0.0034)</td>
+</tr>
+<tr>
+<td style="text-align: left;">First-stage <span class="math inline">\(F\)</span></td>
+<td class="num" style="text-align: center;">354.3</td>
+<td class="num" style="text-align: center;">266.6</td>
+<td class="num" style="text-align: center;">55.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Household FE</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Calendar-month FE</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">391,818</td>
+<td class="num" style="text-align: center;">373,068</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Panel B: household-level take-up</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ever encouraged</td>
+<td class="num" style="text-align: center;">0.0333<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.0390<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.0275<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.0021)</td>
+<td class="num" style="text-align: center;">(0.0031)</td>
+<td class="num" style="text-align: center;">(0.0029)</td>
+</tr>
+<tr>
+<td style="text-align: left;">First-stage <span class="math inline">\(F\)</span></td>
+<td class="num" style="text-align: center;">250.7</td>
+<td class="num" style="text-align: center;">160.6</td>
+<td class="num" style="text-align: center;">92.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Never-encouraged install rate</td>
+<td class="num" style="text-align: center;">0.0240</td>
+<td class="num" style="text-align: center;">0.0242</td>
+<td class="num" style="text-align: center;">0.0238</td>
+</tr>
+<tr>
+<td style="text-align: left;">Households</td>
+<td class="num" style="text-align: center;">38,804</td>
+<td class="num" style="text-align: center;">19,411</td>
+<td class="num" style="text-align: center;">19,393</td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports the first stage separately for the two randomly assigned installation-year cohorts. Panel A estimates <a data-reference="eq:first_stage" data-reference-type="ref+Label" href="#eq:first_stage">Equation 1</a> on the monthly analysis panel, regressing the post-installation indicator <span class="math inline">\(I_{it}\)</span> on the encouragement indicator <span class="math inline">\(E_{it}\)</span> with household and calendar-month fixed effects; the cohort-specific installation periods are excluded. <span class="math inline">\(E_{it}\)</span> switches on 1 April 2025 for the first-year cohort and 1 April 2026 for the second-year cohort, in each case the month after that cohort’s installation window closes. The second-year cohort is therefore observed for seven post-encouragement calendar months in the current data, which extend through October 2026, although October contains only 225 qualifying household-months across the pooled sample. Panel B reports the household-level take-up margin summarized in <a class="xref-float" data-reference="fig:randomisation_full" data-reference-type="ref+Label" href="research-design.html#fig:randomisation_full">Figure 1</a>, regressing an ever-installed indicator on an ever-encouraged indicator with no fixed effects; the intercept row gives the installation rate among never-encouraged households, which is non-zero because a small number of households obtained an installation outside the encouragement process. The first-stage <span class="math inline">\(F\)</span> is the robust squared <span class="math inline">\(t\)</span>-statistic on the excluded instrument. Standard errors are clustered at the household level and reported in parentheses.</p>
+</div></div></details></figure></details><details class="appx-float" id="tab:itt_cohort--inline"><summary><span class="appx-tag">Table A6</span><span class="appx-title">ITT estimates, by randomly assigned installation year</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A6</span><span class="float-title">ITT estimates, by randomly assigned installation year</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;">Dependent Variable</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net kWh</td>
+<td style="text-align: center;">Bill (£)</td>
+<td style="text-align: center;">Procurement cost (£)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model:</td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+<td class="num" style="text-align: center;">(4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Panel A: pooled</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Encouraged</td>
+<td class="num" style="text-align: center;">-5.81<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-13.05<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-2.68<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-1.66<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(1.49)</td>
+<td class="num" style="text-align: center;">(1.63)</td>
+<td class="num" style="text-align: center;">(0.37)</td>
+<td class="num" style="text-align: center;">(0.34)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline mean</td>
+<td class="num" style="text-align: center;">339.78</td>
+<td class="num" style="text-align: center;">339.77</td>
+<td class="num" style="text-align: center;">93.69</td>
+<td class="num" style="text-align: center;">79.06</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Panel B: installation year 1 (SY14)</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Encouraged</td>
+<td class="num" style="text-align: center;">-8.13<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-15.30<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-3.27<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-1.98<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(2.01)</td>
+<td class="num" style="text-align: center;">(2.15)</td>
+<td class="num" style="text-align: center;">(0.50)</td>
+<td class="num" style="text-align: center;">(0.48)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline mean</td>
+<td class="num" style="text-align: center;">338.33</td>
+<td class="num" style="text-align: center;">338.31</td>
+<td class="num" style="text-align: center;">94.11</td>
+<td class="num" style="text-align: center;">79.07</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">391,818</td>
+<td class="num" style="text-align: center;">391,818</td>
+<td class="num" style="text-align: center;">391,818</td>
+<td class="num" style="text-align: center;">391,818</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Panel C: installation year 2 (SY15)</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Encouraged</td>
+<td class="num" style="text-align: center;">-0.56</td>
+<td class="num" style="text-align: center;">-5.13</td>
+<td class="num" style="text-align: center;">-0.73</td>
+<td class="num" style="text-align: center;">-0.65</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(3.02)</td>
+<td class="num" style="text-align: center;">(3.22)</td>
+<td class="num" style="text-align: center;">(0.73)</td>
+<td class="num" style="text-align: center;">(0.58)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline mean</td>
+<td class="num" style="text-align: center;">341.04</td>
+<td class="num" style="text-align: center;">341.04</td>
+<td class="num" style="text-align: center;">93.32</td>
+<td class="num" style="text-align: center;">79.06</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">373,068</td>
+<td class="num" style="text-align: center;">373,068</td>
+<td class="num" style="text-align: center;">373,068</td>
+<td class="num" style="text-align: center;">373,068</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fixed-effects</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Household</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Calendar month</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports reduced-form intention-to-treat estimates of the effect of encouragement on monthly electricity outcomes, pooled (Panel A) and separately for each randomly assigned installation-year cohort (Panels B and C). Each cell is the coefficient on <span class="math inline">\(E_{it}\)</span> from a regression of the outcome on encouragement with household and calendar-month fixed effects, estimated on the monthly billing panel excluding the cohort-specific installation periods. Procurement cost is the retailer’s unit-rate and standing-cost procurement measure. These are monthly effects and are not annualized: the second-year cohort has seven post-encouragement calendar months, so the twelve month-of-year effects used in <a class="xref-float" data-reference="tab:iv_main" data-reference-type="ref+Label" href="#tab:iv_main">Table 1</a> are not identified for that cohort. Baseline means reflect average outcomes among interested-but-ineligible customers. Standard errors are clustered at the household level and reported in parentheses.</p>
+</div></div></details></figure></details>
+<figure class="float float-table" id="tab:iv_main"><figcaption class="float-head"><span class="float-label">Table 1</span><span class="float-title">Effect of solar and battery installation on annual electricity outcomes</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;">Dependent Variable</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net kWh</td>
+<td style="text-align: center;">Bill (£)</td>
+<td style="text-align: center;">Procurement cost (£)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model:</td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+<td class="num" style="text-align: center;">(4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Variables</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Received Install</td>
+<td class="num" style="text-align: center;">-1,519.20<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-3,130.48<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-666.92<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-375.20<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(525.09)</td>
+<td class="num" style="text-align: center;">(529.80)</td>
+<td class="num" style="text-align: center;">(125.73)</td>
+<td class="num" style="text-align: center;">(145.45)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.007]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.009]</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fixed-effects</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Household</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Calendar month</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fit statistics</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline mean</td>
+<td class="num" style="text-align: center;">4,257.99</td>
+<td class="num" style="text-align: center;">4,257.89</td>
+<td class="num" style="text-align: center;">1,165.75</td>
+<td class="num" style="text-align: center;">1,010.73</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+</tr>
+<tr>
+<td style="text-align: left;">Min. monthly 1st-stage Wald</td>
+<td class="num" style="text-align: center;">15.09</td>
+<td class="num" style="text-align: center;">15.09</td>
+<td class="num" style="text-align: center;">15.09</td>
+<td class="num" style="text-align: center;">15.09</td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports annual IV estimates from <a data-reference="eq:second_stage" data-reference-type="ref+Label" href="#eq:second_stage">Equation 2</a> of the effect of solar and battery installation on electricity consumption, bills, and procurement cost. Procurement cost is the retailer’s unit-rate and standing-cost procurement measure. Annual effects equal the sum of twelve jointly estimated month-of-year coefficients, thus assigning equal weight to each month. All specifications include household and calendar-month fixed effects. Standard errors, reported in parentheses, are clustered by household and account for the full covariance matrix of the monthly estimates. Romano–Wolf adjusted p-values for the family of four annual outcome hypotheses are reported in square brackets. Baseline means reflect average outcomes among interested-but-ineligible customers, whose pre-installation consumption profiles are comparable to those of installed households; they are annualized analogously. The reported Wald statistic is the minimum of the twelve month-specific first-stage Wald statistics.</p>
+</div></div></details></figure>
+
+<section class="level4" id="robustness">
+<h4> Robustness:</h4>
+<p>We additionally report robustness checks in <a class="appx-ref" data-reference="tab:iv_robustness" data-reference-type="ref+Label" data-target="tab:iv_robustness--inline" href="#tab:iv_robustness--inline">Table A7</a>. Columns (1)–(4) estimated a conventional pooled monthly specification using the administrative billing panel, without equally weighting all months. Annualizing these estimates would yield effects that were somewhat larger in absolute magnitude than those from our main specification but broadly comparable (£788 compared with £667 in <a class="xref-float" data-reference="tab:iv_main" data-reference-type="ref+Label" href="#tab:iv_main">Table 1</a>).</p><details class="appx-float" id="tab:iv_robustness--inline"><summary><span class="appx-tag">Table A7</span><span class="appx-title">Robustness - Effect of solar and battery installation on electricity outcomes</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A7</span><span class="float-title">Robustness - Effect of solar and battery installation on electricity outcomes</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td colspan="4" style="text-align: center;"></td>
+<td colspan="4" style="text-align: center;">Smart meter data</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td colspan="4" style="text-align: center;">Unweighted monthly estimates</td>
+<td colspan="2" style="text-align: center;">Unweighted monthly estimates</td>
+<td colspan="2" style="text-align: center;">Annual estimates</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dependent Variable</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net kWh</td>
+<td style="text-align: center;">Bill (£)</td>
+<td style="text-align: center;">Procurement cost (£)</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net kWh</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net kWh</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model:</td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+<td class="num" style="text-align: center;">(4)</td>
+<td class="num" style="text-align: center;">(5)</td>
+<td class="num" style="text-align: center;">(6)</td>
+<td class="num" style="text-align: center;">(7)</td>
+<td class="num" style="text-align: center;">(8)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Variables</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Received Install</td>
+<td class="num" style="text-align: center;">-142.17<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-319.31<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-65.65<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-40.58<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-189.49<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-354.51<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-2,019.70<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-3,505.50<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(36.25)</td>
+<td class="num" style="text-align: center;">(37.17)</td>
+<td class="num" style="text-align: center;">(8.63)</td>
+<td class="num" style="text-align: center;">(8.25)</td>
+<td class="num" style="text-align: center;">(33.42)</td>
+<td class="num" style="text-align: center;">(34.64)</td>
+<td class="num" style="text-align: center;">(474.36)</td>
+<td class="num" style="text-align: center;">(481.43)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fixed-effects</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Household</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Calendar month</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fit statistics</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline mean</td>
+<td class="num" style="text-align: center;">339.78</td>
+<td class="num" style="text-align: center;">339.77</td>
+<td class="num" style="text-align: center;">93.69</td>
+<td class="num" style="text-align: center;">79.06</td>
+<td class="num" style="text-align: center;">367.05</td>
+<td class="num" style="text-align: center;">366.70</td>
+<td class="num" style="text-align: center;">4,642.67</td>
+<td class="num" style="text-align: center;">4,639.21</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">554,425</td>
+<td class="num" style="text-align: center;">554,425</td>
+<td class="num" style="text-align: center;">554,425</td>
+<td class="num" style="text-align: center;">554,425</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wald (1st stage), treated</td>
+<td class="num" style="text-align: center;">354.31</td>
+<td class="num" style="text-align: center;">354.31</td>
+<td class="num" style="text-align: center;">354.31</td>
+<td class="num" style="text-align: center;">354.31</td>
+<td class="num" style="text-align: center;">313.66</td>
+<td class="num" style="text-align: center;">313.66</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Min. monthly 1st-stage Wald</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
+<td class="num" style="text-align: center;">21.25</td>
+<td class="num" style="text-align: center;">21.25</td>
+</tr>
+<tr>
+<td colspan="9" style="text-align: left;"><em>Clustered (Household) standard-errors in parentheses</em></td>
+</tr>
+<tr>
+<td colspan="9" style="text-align: left;"><em>Signif. Codes: ***: 0.01, **: 0.05, *: 0.1</em></td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports IV estimates of the effect of solar and battery installation on electricity outcomes. Columns (1)–(4) report unweighted monthly estimates using the billing panel; procurement cost in column (4) is the retailer’s unit-rate and standing-cost procurement measure. Columns (5)–(6) report unweighted monthly estimates using half-hourly consumption data for customers with a smart meter at baseline, aggregated to the monthly level. Columns (7)–(8) report annual smart-meter estimates formed by summing the twelve jointly estimated month-of-year IV coefficients. The smart-meter file does not contain bill or procurement-cost outcomes. All specifications include household and calendar-month fixed effects and exclude the cohort-specific installation periods. Annual standard errors use the full covariance matrix of the monthly estimates. Standard errors are clustered at the household level and reported in parentheses. Baseline means reflect average outcomes among interested-but-ineligible customers, whose pre-installation consumption profiles are comparable to those of installed households. The pooled monthly Wald row reports the first-stage statistic on the encouragement instrument; the annual Wald row reports the minimum of the twelve month-specific first-stage Wald statistics. Reweighted specifications are reported separately in <a class="appx-ref" data-reference="tab:reweighting_robustness" data-reference-type="ref+Label" data-target="tab:reweighting_robustness--inline" href="#tab:reweighting_robustness--inline">Table A9</a>.</p>
+</div></div></details></figure></details>
+<p>We also addressed measurement error in the traditional-meter data. Because traditional meters are read only every few weeks or months, the billing system distributes each period’s total consumption across the intervening days, smoothing out day-to-day and seasonal variation that our estimates rely on. For customers with a smart meter at baseline, we reconstructed import and net imports directly from half-hourly readings, which are free of this interpolation. Columns (5)–(8) report the resulting monthly and annual estimates, which are bigger, but within the ballpark, of our main results.</p>
+<p>We assessed generalizability by reweighting the experimental sample to two target populations (<a class="appx-ref" data-reference="tab:reweighting_robustness" data-reference-type="ref+Label" data-target="tab:reweighting_robustness--inline" href="#tab:reweighting_robustness--inline">Table A9</a>). First, our sample consists of low-income and vulnerable households, whose homes were worth 18% less on average than those of owner-occupiers in England and Wales (£289,877 versus £352,046; <a class="appx-ref" data-reference="tab:national_reweighting_balance" data-reference-type="ref+Label" data-target="tab:national_reweighting_balance--inline" href="#tab:national_reweighting_balance--inline">Table A8</a>). Reweighting to match that population on property value, floor space, and baseline electricity consumption increased the estimated annual bill savings from £667 to £736 (Columns (5)–(8)).<span class="sn"><label class="sn-ref" for="sn-fn10"><sup>9</sup></label><input class="sn-toggle" id="sn-fn10" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">9</span><span class="sn-p">Entropy weights match the joint distribution of property-value and floor-space quintiles (WhenFresh) and eight bands of baseline consumption (<a href="https://www.gov.uk/government/collections/national-energy-efficiency-data-framework-need">DESNZ NEED</a>), and are applied to the annual IV specification. Interpreting the result as the effect for owner-occupiers requires common support and assumes that these characteristics capture the relevant heterogeneity in treatment effects and compliance.</span></span></span> Second, households that installed had higher property values, larger floor space, and higher baseline consumption than the average eligible WHD household. Reweighting to represent all eligible WHD households, rather than those most likely to install, reduced the estimated savings to £584 (Columns (9)–(12)).<span class="sn"><label class="sn-ref" for="sn-fn11"><sup>10</sup></label><input class="sn-toggle" id="sn-fn11" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">10</span><span class="sn-p">Two-stage least squares weights each covariate-specific local average treatment effect by the compliance probability <span class="math inline">\(\pi(X)\)</span>; weighting by <span class="math inline">\(1/\pi(X)\)</span> instead recovers their average across the sampling frame. We estimate <span class="math inline">\(\pi(X)\)</span> from a linear first stage with encouragement-by-characteristic interactions. Fitted values are all positive (0.013–0.351), so no trimming is required.</span></span></span></p><details class="appx-float" id="tab:national_reweighting_balance--inline"><summary><span class="appx-tag">Table A8</span><span class="appx-title">Covariate Balance Before and After National Reweighting</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A8</span><span class="float-title">Covariate Balance Before and After National Reweighting</span></figcaption><div class="float-body"><div>
+<table>
+
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: right;">Mean (WHD)</th>
+<th style="text-align: right;">Mean (gen pop)</th>
+<th style="text-align: right;">Std. Mean Diff.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="4" style="text-align: left;"><strong>Pre-weighting</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Property Value (£)</td>
+<td class="num" style="text-align: right;">289,876.55</td>
+<td class="num" style="text-align: right;">352,045.96</td>
+<td class="num" style="text-align: right;">-0.21</td>
+</tr>
+<tr>
+<td style="text-align: left;">Floor Space (m<span class="math inline">\(^2\)</span>)</td>
+<td class="num" style="text-align: right;">96.32</td>
+<td class="num" style="text-align: right;">100.10</td>
+<td class="num" style="text-align: right;">-0.08</td>
+</tr>
+<tr>
+<td style="text-align: left;">Estimated Annual Consumption (kWh)</td>
+<td class="num" style="text-align: right;">3,754.83</td>
+<td class="num" style="text-align: right;">3,472.16</td>
+<td class="num" style="text-align: right;">0.10</td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: left;"><strong>Post-weighting</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Property Value (£)</td>
+<td class="num" style="text-align: right;">333,425.81</td>
+<td class="num" style="text-align: right;">352,045.96</td>
+<td class="num" style="text-align: right;">-0.06</td>
+</tr>
+<tr>
+<td style="text-align: left;">Floor Space (m<span class="math inline">\(^2\)</span>)</td>
+<td class="num" style="text-align: right;">98.34</td>
+<td class="num" style="text-align: right;">100.10</td>
+<td class="num" style="text-align: right;">-0.04</td>
+</tr>
+<tr>
+<td style="text-align: left;">Estimated Annual Consumption (kWh)</td>
+<td class="num" style="text-align: right;">3,463.40</td>
+<td class="num" style="text-align: right;">3,472.16</td>
+<td class="num" style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table compares the WHD analysis sample with the target population of owner-occupied households in England and Wales before and after applying the national entropy weights. The <em>Mean (WHD)</em> column reports unweighted sample means in the pre-weighting panel and entropy-weighted sample means in the post-weighting panel. Property-value and floor-space targets are calculated from 8,389,386 known owner-occupied WhenFresh properties in England and Wales with non-missing values for both characteristics. The electricity-consumption target is calculated from the <a href="https://www.gov.uk/government/collections/national-energy-efficiency-data-framework-need">DESNZ NEED 2024</a> owner-occupied distribution of 14,779,838 households. Standardized mean differences are the WHD-minus-target difference in means divided by the target-population standard deviation. The entropy weights match the 25-cell joint distribution of property-value and floor-space quintiles and the eight baseline-EAC bands.</p>
+</div></div></details></figure></details><details class="appx-float" id="tab:reweighting_robustness--inline"><summary><span class="appx-tag">Table A9</span><span class="appx-title">Robustness - Reweighted effect of solar and battery installation on annual electricity outcomes</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A9</span><span class="float-title">Robustness - Reweighted effect of solar and battery installation on annual electricity outcomes</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td colspan="4" style="text-align: center;">Main - unweighted</td>
+<td colspan="4" style="text-align: center;">Reweighted - gen pop</td>
+<td colspan="4" style="text-align: center;">Reweighted - WHD frame</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dependent Variable</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net kWh</td>
+<td style="text-align: center;">Bill (£)</td>
+<td style="text-align: center;">Procurement cost (£)</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net kWh</td>
+<td style="text-align: center;">Bill (£)</td>
+<td style="text-align: center;">Procurement cost (£)</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net kWh</td>
+<td style="text-align: center;">Bill (£)</td>
+<td style="text-align: center;">Procurement cost (£)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model:</td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+<td class="num" style="text-align: center;">(4)</td>
+<td class="num" style="text-align: center;">(5)</td>
+<td class="num" style="text-align: center;">(6)</td>
+<td class="num" style="text-align: center;">(7)</td>
+<td class="num" style="text-align: center;">(8)</td>
+<td class="num" style="text-align: center;">(9)</td>
+<td class="num" style="text-align: center;">(10)</td>
+<td class="num" style="text-align: center;">(11)</td>
+<td class="num" style="text-align: center;">(12)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Variables</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Received Install</td>
+<td class="num" style="text-align: center;">-1,519.20<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-3,130.48<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-666.92<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-375.20<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-1,698.95<sup class="stars">**</sup></td>
+<td class="num" style="text-align: center;">-3,341.47<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-735.97<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-373.65<sup class="stars">**</sup></td>
+<td class="num" style="text-align: center;">-1,289.63<sup class="stars">**</sup></td>
+<td class="num" style="text-align: center;">-2,862.59<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-583.75<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-373.79<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(525.09)</td>
+<td class="num" style="text-align: center;">(529.80)</td>
+<td class="num" style="text-align: center;">(125.73)</td>
+<td class="num" style="text-align: center;">(145.45)</td>
+<td class="num" style="text-align: center;">(660.19)</td>
+<td class="num" style="text-align: center;">(661.11)</td>
+<td class="num" style="text-align: center;">(154.41)</td>
+<td class="num" style="text-align: center;">(179.88)</td>
+<td class="num" style="text-align: center;">(501.26)</td>
+<td class="num" style="text-align: center;">(507.02)</td>
+<td class="num" style="text-align: center;">(120.24)</td>
+<td class="num" style="text-align: center;">(131.70)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fixed-effects</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Household</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Calendar month</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Weighting</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Calibration constraints</td>
+<td colspan="4" style="text-align: center;">None</td>
+<td colspan="4" style="text-align: center;">25 joint cells + 8 EAC bands</td>
+<td colspan="4" style="text-align: center;">3 means, 3 variances, 3 covariances</td>
+</tr>
+<tr>
+<td style="text-align: left;">Inverse compliance score</td>
+<td colspan="4" style="text-align: center;">No</td>
+<td colspan="4" style="text-align: center;">No</td>
+<td colspan="4" style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fit statistics</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline mean</td>
+<td class="num" style="text-align: center;">4,257.99</td>
+<td class="num" style="text-align: center;">4,257.89</td>
+<td class="num" style="text-align: center;">1,165.75</td>
+<td class="num" style="text-align: center;">1,010.73</td>
+<td class="num" style="text-align: center;">4,023.75</td>
+<td class="num" style="text-align: center;">4,023.67</td>
+<td class="num" style="text-align: center;">1,119.37</td>
+<td class="num" style="text-align: center;">965.40</td>
+<td class="num" style="text-align: center;">3,841.68</td>
+<td class="num" style="text-align: center;">3,841.60</td>
+<td class="num" style="text-align: center;">1,074.62</td>
+<td class="num" style="text-align: center;">928.39</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">749,489</td>
+<td class="num" style="text-align: center;">749,489</td>
+<td class="num" style="text-align: center;">749,489</td>
+<td class="num" style="text-align: center;">749,489</td>
+<td class="num" style="text-align: center;">749,489</td>
+<td class="num" style="text-align: center;">749,489</td>
+<td class="num" style="text-align: center;">749,489</td>
+<td class="num" style="text-align: center;">749,489</td>
+</tr>
+<tr>
+<td style="text-align: left;">Households</td>
+<td class="num" style="text-align: center;">38,772</td>
+<td class="num" style="text-align: center;">38,772</td>
+<td class="num" style="text-align: center;">38,772</td>
+<td class="num" style="text-align: center;">38,772</td>
+<td class="num" style="text-align: center;">37,991</td>
+<td class="num" style="text-align: center;">37,991</td>
+<td class="num" style="text-align: center;">37,991</td>
+<td class="num" style="text-align: center;">37,991</td>
+<td class="num" style="text-align: center;">37,991</td>
+<td class="num" style="text-align: center;">37,991</td>
+<td class="num" style="text-align: center;">37,991</td>
+<td class="num" style="text-align: center;">37,991</td>
+</tr>
+<tr>
+<td style="text-align: left;">Min. monthly 1st-stage Wald</td>
+<td class="num" style="text-align: center;">15.09</td>
+<td class="num" style="text-align: center;">15.09</td>
+<td class="num" style="text-align: center;">15.09</td>
+<td class="num" style="text-align: center;">15.09</td>
+<td class="num" style="text-align: center;">11.69</td>
+<td class="num" style="text-align: center;">11.69</td>
+<td class="num" style="text-align: center;">11.69</td>
+<td class="num" style="text-align: center;">11.69</td>
+<td class="num" style="text-align: center;">14.34</td>
+<td class="num" style="text-align: center;">14.34</td>
+<td class="num" style="text-align: center;">14.34</td>
+<td class="num" style="text-align: center;">14.34</td>
+</tr>
+<tr>
+<td colspan="13" style="text-align: left;"><em>Clustered (Household) standard-errors in parentheses</em></td>
+</tr>
+<tr>
+<td colspan="13" style="text-align: left;"><em>Signif. Codes: ***: 0.01, **: 0.05, *: 0.1</em></td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports annual IV estimates alongside the same estimates standardized to two target populations. Columns (1)–(4) repeat the main unweighted annual estimates from <a class="xref-float" data-reference="tab:iv_main" data-reference-type="ref+Label" href="#tab:iv_main">Table 1</a> as a reference. Columns (5)–(8) reweight to the owner-occupied population of England and Wales using exact entropy weights matching the 25-cell joint distribution of WhenFresh property-value and floor-space quintiles and eight DESNZ NEED baseline-EAC bands. Only binned marginal shares are matchable for that target, because its property and consumption margins come from datasets that cannot be linked at the household level. Columns (9)–(12) reweight to the WHD sample of 38,821 households. Sample and target are the same roster there, so the weights instead calibrate three means, three variances, and three covariances of the characteristics directly. Columns (9)–(12) additionally weight by the inverse of the covariate-specific compliance probability <span class="math inline">\(\pi(X)\)</span>, estimated from a linear first stage with encouragement-by-characteristic interactions. Because weighted two-stage least squares weights each covariate-specific local average treatment effect by <span class="math inline">\(\pi(X)\)</span>, inverting it replaces the complier-weighted average with the frame average of those effects. All specifications include household and calendar-month fixed effects and exclude the cohort-specific installation periods. Annual standard errors use the full covariance matrix of the twelve jointly estimated monthly effects and are clustered at the household level. Baseline means use the same weights as the corresponding estimates. The Wald row reports the minimum of the twelve month-specific first-stage Wald statistics.</p>
+</div></div></details></figure></details>
+<p>Finally, we also estimated an alternative specification in which the endogenous regressor is the number of panels installed rather than an indicator for treatment, again instrumented with the randomized encouragement. <a class="appx-ref" data-reference="tab:iv_panel_count" data-reference-type="ref+Label" data-target="tab:iv_panel_count--inline" href="#tab:iv_panel_count--inline">Table A10</a> reports the results.<span class="sn"><label class="sn-ref" for="sn-fn12"><sup>11</sup></label><input class="sn-toggle" id="sn-fn12" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">11</span><span class="sn-p">We note that a linear specification seems appropriate here. We checked this by examining realized panel count among the installed, and estimate household and calendar-month fixed-effects before-and-after models separately for systems with less than 6, 6–8, 9–11 and greater than 11 panels. The results show a linear reduction in bill effects (<a class="appx-ref" data-reference="fig:installed_panel_count_comparison" data-reference-type="ref+Label" data-target="fig:installed_panel_count_comparison--inline" href="#fig:installed_panel_count_comparison--inline">Figure A2</a>).</span></span></span> The installation effect corresponded to 170.17 kWh of annual imported electricity, 350.1 kWh of net imports, £74.61 of bills, and £41.98 of procurement costs per installed panel.<span class="sn"><label class="sn-ref" for="sn-fn13"><sup>12</sup></label><input class="sn-toggle" id="sn-fn13" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">12</span><span class="sn-p">Because we do not randomize the number of panels, these estimates should be read as a per-panel normalization of the bundled installation LATE rather than as the effect of adding a panel while holding battery receipt and other installation consequences fixed. The per-panel coefficients scale the encouragement-induced outcome changes by the encouragement-induced change in installed panel count. They need not equal the binary installation LATE divided by the unweighted mean panel count.</span></span></span></p><details class="appx-float" id="tab:iv_panel_count--inline"><summary><span class="appx-tag">Table A10</span><span class="appx-title">Effect of installed panel count on annual electricity outcomes</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A10</span><span class="float-title">Effect of installed panel count on annual electricity outcomes</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;">Dependent Variable</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net kWh</td>
+<td style="text-align: center;">Bill (£)</td>
+<td style="text-align: center;">Procurement cost (£)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model:</td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+<td class="num" style="text-align: center;">(4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Variables</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Installed panel count</td>
+<td class="num" style="text-align: center;">-170.17<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-350.06<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-74.61<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-41.98<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(58.76)</td>
+<td class="num" style="text-align: center;">(58.99)</td>
+<td class="num" style="text-align: center;">(14.04)</td>
+<td class="num" style="text-align: center;">(16.29)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.004]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.010]</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fixed-effects</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Household</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Calendar month</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fit statistics</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline mean</td>
+<td class="num" style="text-align: center;">4,257.99</td>
+<td class="num" style="text-align: center;">4,257.89</td>
+<td class="num" style="text-align: center;">1,165.75</td>
+<td class="num" style="text-align: center;">1,010.73</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+<td class="num" style="text-align: center;">764,886</td>
+</tr>
+<tr>
+<td style="text-align: left;">Min. monthly 1st-stage Wald</td>
+<td class="num" style="text-align: center;">10.97</td>
+<td class="num" style="text-align: center;">10.97</td>
+<td class="num" style="text-align: center;">10.97</td>
+<td class="num" style="text-align: center;">10.97</td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports annual linear-dose IV estimates that replace the binary installation treatment in the main specification with the number of installed solar panels. The dose equals zero before installation and for households that never received an installation. For installed households with a missing panel count, the dose after installation is imputed to the installed-sample median of eight panels. Coefficients are annual per-panel normalizations formed by summing twelve jointly estimated month-of-year coefficients. Randomized encouragement shifts receipt of the complete solar-and-battery installation but does not independently randomize system size conditional on installation. The coefficients therefore primarily rescale the installation LATE by complier-weighted panel exposure and should not be interpreted as causal effects of adding one panel while holding other system characteristics fixed. All specifications exclude the cohort-specific installation periods and include household and calendar-month fixed effects. Standard errors, reported in parentheses, are clustered by household and account for the full covariance matrix of the monthly estimates. Unadjusted p-values are reported in square brackets. Baseline means follow <a class="xref-float" data-reference="tab:iv_main" data-reference-type="ref+Label" href="#tab:iv_main">Table 1</a>. The Wald statistic is the minimum of the twelve month-specific first-stage Wald statistics. A quadratic dose specification is not identified by the single binary encouragement instrument.</p>
+</div></div></details></figure></details><details class="appx-float" id="fig:installed_panel_count_comparison--inline"><summary><span class="appx-tag">Figure A2</span><span class="appx-title">Installed-only comparisons by solar-panel count</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A2</span><span class="float-title">Installed-only comparisons by solar-panel count</span></figcaption><div class="float-body"><img alt="" loading="lazy" src="figures/installed_panel_count_comparison.png"/></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><div class="minipage">
+<p>This figure reports annual before-and-after associations within the installed complier sample, grouped by recorded panel count. Bars show point estimates and gray lines show 95% confidence intervals. Regressions include household and calendar-month fixed effects and cluster standard errors by household. Panel count is a realized post-treatment system characteristic, so the estimates should not be interpreted as causal effects of assigning a larger system.</p>
+</div></div></details></figure></details>
+</section>
+<section class="level4" id="seasonality">
+<h4> Seasonality:</h4>
+<p>Treatment effects differed substantially by season. <a class="xref-float" data-reference="fig:monthly_bill_effects" data-reference-type="ref+Label" href="#fig:monthly_bill_effects">Figure 3a</a> reports estimates from a specification that interacted installation status with month-of-year indicators, allowing the treatment effect to vary flexibly across the calendar year. The point estimates were negative throughout and largest in summer, reaching approximately -£90 in June; the December bill estimate was compatible with no effect. <a class="xref-float" data-reference="fig:monthly_bill_compare" data-reference-type="ref+Label" href="#fig:monthly_bill_compare">Figure 3b</a> translates these estimates into levels by adding the month-specific treatment effects from <a class="xref-float" data-reference="fig:monthly_bill_effects" data-reference-type="ref+Label" href="#fig:monthly_bill_effects">Figure 3a</a> to the observed mean monthly bills of the comparison group, giving an implied time path of bills for an installed customer. Installed households’ implied bills fell close to zero in summer months before recovering toward the non-installed group’s level in winter as solar output diminished. We observed a similar seasonal pattern in import and net imports, as shown in <a class="appx-ref" data-reference="fig:monthly_import" data-reference-type="ref+Label" data-target="fig:monthly_import--inline" href="#fig:monthly_import--inline">Figure A3</a> and <a class="appx-ref" data-reference="fig:monthly_net" data-reference-type="ref+Label" data-target="fig:monthly_net--inline" href="#fig:monthly_net--inline">Figure A4</a>.</p><details class="appx-float" id="fig:monthly_import--inline"><summary><span class="appx-tag">Figure A3</span><span class="appx-title">Impact on electricity import by month of the year</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A3</span><span class="float-title">Impact on electricity import by month of the year</span></figcaption><div class="float-body"><div class="panel-row"><figure data-row="0" data-w="48" id="fig:monthly_import_effects--inline" style="width:48%">
+<img alt="" loading="lazy" src="figures/iv_import_moy.png"/>
+<figcaption>Month-of-year IV estimates</figcaption>
+</figure><figure data-row="0" data-w="48" id="fig:monthly_import_compare--inline" style="width:48%">
+<img alt="" loading="lazy" src="figures/monthly_import_causal_compare.png"/>
+<figcaption>Implied monthly import consumption</figcaption>
+</figure></div></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>Panel (a) reports month-of-year IV estimates of the effect of installation on import consumption, from a specification interacting installation status with month-of-year indicators. Confidence intervals are shown at the 95% level. Panel (b) plots implied monthly import consumption for installed customers alongside observed mean monthly import consumption for the baseline group. The "With installation" series is constructed by adding the month-specific treatment effects from panel (a) to the baseline group mean in each month. Shaded ribbons denote 95% confidence intervals.</p></div></details></figure></details><details class="appx-float" id="fig:monthly_net--inline"><summary><span class="appx-tag">Figure A4</span><span class="appx-title">Impact on net imports by month of the year</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A4</span><span class="float-title">Impact on net imports by month of the year</span></figcaption><div class="float-body"><div class="panel-row"><figure data-row="0" data-w="45" id="fig:monthly_net_effect--inline" style="width:45%">
+<img alt="" loading="lazy" src="figures/iv_net_moy.png"/>
+<figcaption>Month-of-year IV estimates</figcaption>
+</figure><figure data-row="0" data-w="45" id="fig:monthly_net_compare--inline" style="width:45%">
+<img alt="" loading="lazy" src="figures/monthly_net_causal_compare.png"/>
+<figcaption>Implied monthly net imports</figcaption>
+</figure></div></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>Panel (a) reports month-of-year IV estimates of the effect of installation on net imports (import minus export), from a specification interacting installation status with month-of-year indicators. Confidence intervals are shown at the 95% level. Panel (b) plots implied monthly net imports for installed customers alongside observed mean monthly net imports for the baseline group. The "With installation" series is constructed by adding the month-specific treatment effects from panel (a) to the baseline group mean in each month. Shaded ribbons denote 95% confidence intervals. The corresponding estimates, household-clustered standard errors, and Romano–Wolf adjusted p-values are reported in <a class="appx-ref" data-reference="tab:monthly-outcomes-rw" data-reference-type="ref+Label" data-target="tab:monthly-outcomes-rw--inline" href="#tab:monthly-outcomes-rw--inline">Table A11</a>.</p></div></details></figure></details>
+<figure class="float float-figure" id="fig:monthly_bill"><figcaption class="float-head"><span class="float-label">Figure 3</span><span class="float-title">Impact on bills by month of the year</span></figcaption><div class="float-body"><div class="panel-row"><figure data-row="0" data-w="60" id="fig:monthly_bill_effects" style="width:60%">
+<img alt="" loading="lazy" src="figures/iv_bill_moy.png"/>
+<figcaption>Month-of-year IV estimates</figcaption>
+</figure></div><div class="panel-row"><figure data-row="1" data-w="60" id="fig:monthly_bill_compare" style="width:60%">
+<img alt="" loading="lazy" src="figures/monthly_bill_causal_compare.png"/>
+<figcaption>Implied monthly bills</figcaption>
+</figure></div></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>Panel (a) reports month-of-year IV estimates of the effect of installation on monthly electricity bills (£), from a specification interacting installation status with month-of-year indicators. Confidence intervals are shown at the 95% level. Panel (b) plots implied monthly bills with installation alongside observed mean monthly bills for the comparison group. The “With installation” series is constructed by adding the month-specific treatment effects from panel (a) to the comparison-group mean in each month, which are the interested-but-ineligible households. Shaded ribbons denote 95% confidence intervals. The corresponding estimates, household-clustered standard errors, and Romano–Wolf adjusted p-values are reported in <a class="appx-ref" data-reference="tab:monthly-outcomes-rw" data-reference-type="ref+Label" data-target="tab:monthly-outcomes-rw--inline" href="#tab:monthly-outcomes-rw--inline">Table A11</a>.</p></div></details></figure><details class="appx-float" id="tab:monthly-outcomes-rw--inline"><summary><span class="appx-tag">Table A11</span><span class="appx-title">Month-of-year effects on electricity outcomes</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A11</span><span class="float-title">Month-of-year effects on electricity outcomes</span></figcaption><div class="float-body"><table>
+
+<tbody>
+<tr>
+<td style="text-align: left;">Month</td>
+<td style="text-align: center;">Imports</td>
+<td style="text-align: center;">Net imports</td>
+<td style="text-align: center;">Bills</td>
+<td style="text-align: center;">Procurement cost</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;">kWh</td>
+<td class="num" colspan="2" style="text-align: center;">£</td>
+</tr>
+<tr>
+<td style="text-align: left;">January</td>
+<td class="num" style="text-align: center;">−94.06</td>
+<td class="num" style="text-align: center;">−113.59</td>
+<td class="num" style="text-align: center;">−29.69</td>
+<td class="num" style="text-align: center;">39.77</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(109.65)</td>
+<td class="num" style="text-align: center;">(109.76)</td>
+<td class="num" style="text-align: center;">(26.92)</td>
+<td class="num" style="text-align: center;">(69.71)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.954]</td>
+<td class="num" style="text-align: center;">[0.811]</td>
+<td class="num" style="text-align: center;">[0.724]</td>
+<td class="num" style="text-align: center;">[0.994]</td>
+</tr>
+<tr>
+<td style="text-align: left;">February</td>
+<td class="num" style="text-align: center;">−129.60</td>
+<td class="num" style="text-align: center;">−157.99<sup class="stars">*</sup></td>
+<td class="num" style="text-align: center;">−37.42<sup class="stars">*</sup></td>
+<td class="num" style="text-align: center;">−41.70<sup class="stars">*</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(83.80)</td>
+<td class="num" style="text-align: center;">(83.93)</td>
+<td class="num" style="text-align: center;">(20.42)</td>
+<td class="num" style="text-align: center;">(22.09)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.328]</td>
+<td class="num" style="text-align: center;">[0.190]</td>
+<td class="num" style="text-align: center;">[0.203]</td>
+<td class="num" style="text-align: center;">[0.190]</td>
+</tr>
+<tr>
+<td style="text-align: left;">March</td>
+<td class="num" style="text-align: center;">−77.25</td>
+<td class="num" style="text-align: center;">−199.10<sup class="stars">*</sup></td>
+<td class="num" style="text-align: center;">−39.30</td>
+<td class="num" style="text-align: center;">−3.95</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(102.01)</td>
+<td class="num" style="text-align: center;">(102.30)</td>
+<td class="num" style="text-align: center;">(24.78)</td>
+<td class="num" style="text-align: center;">(40.86)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.982]</td>
+<td class="num" style="text-align: center;">[0.169]</td>
+<td class="num" style="text-align: center;">[0.321]</td>
+<td class="num" style="text-align: center;">[1.000]</td>
+</tr>
+<tr>
+<td style="text-align: left;">April</td>
+<td class="num" style="text-align: center;">−121.02<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−318.52<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−62.05<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−34.94<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(36.58)</td>
+<td class="num" style="text-align: center;">(38.05)</td>
+<td class="num" style="text-align: center;">(8.72)</td>
+<td class="num" style="text-align: center;">(7.14)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.008]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">May</td>
+<td class="num" style="text-align: center;">−155.60<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−418.50<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−79.89<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−48.39<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(36.83)</td>
+<td class="num" style="text-align: center;">(39.12)</td>
+<td class="num" style="text-align: center;">(8.94)</td>
+<td class="num" style="text-align: center;">(7.38)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">June</td>
+<td class="num" style="text-align: center;">−190.96<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−457.00<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−90.71<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−62.80<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(42.81)</td>
+<td class="num" style="text-align: center;">(44.86)</td>
+<td class="num" style="text-align: center;">(10.34)</td>
+<td class="num" style="text-align: center;">(9.44)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">July</td>
+<td class="num" style="text-align: center;">−182.44<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−448.62<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−87.76<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−64.61<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(60.69)</td>
+<td class="num" style="text-align: center;">(62.21)</td>
+<td class="num" style="text-align: center;">(13.91)</td>
+<td class="num" style="text-align: center;">(10.48)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.008]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">August</td>
+<td class="num" style="text-align: center;">−186.23<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−389.88<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−81.76<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−49.08<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(39.04)</td>
+<td class="num" style="text-align: center;">(40.31)</td>
+<td class="num" style="text-align: center;">(9.34)</td>
+<td class="num" style="text-align: center;">(8.76)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">September</td>
+<td class="num" style="text-align: center;">−177.28<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−310.81<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−70.34<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−50.89<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(44.83)</td>
+<td class="num" style="text-align: center;">(45.23)</td>
+<td class="num" style="text-align: center;">(10.78)</td>
+<td class="num" style="text-align: center;">(9.35)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.002]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">October</td>
+<td class="num" style="text-align: center;">−110.34<sup class="stars">**</sup></td>
+<td class="num" style="text-align: center;">−172.99<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−42.81<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">−29.27<sup class="stars">**</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(47.68)</td>
+<td class="num" style="text-align: center;">(47.85)</td>
+<td class="num" style="text-align: center;">(11.42)</td>
+<td class="num" style="text-align: center;">(11.39)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.081]</td>
+<td class="num" style="text-align: center;">[0.002]</td>
+<td class="num" style="text-align: center;">[0.002]</td>
+<td class="num" style="text-align: center;">[0.046]</td>
+</tr>
+<tr>
+<td style="text-align: left;">November</td>
+<td class="num" style="text-align: center;">−69.63</td>
+<td class="num" style="text-align: center;">−105.02<sup class="stars">*</sup></td>
+<td class="num" style="text-align: center;">−29.87<sup class="stars">**</sup></td>
+<td class="num" style="text-align: center;">−26.16<sup class="stars">*</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(56.84)</td>
+<td class="num" style="text-align: center;">(56.91)</td>
+<td class="num" style="text-align: center;">(13.44)</td>
+<td class="num" style="text-align: center;">(14.31)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.583]</td>
+<td class="num" style="text-align: center;">[0.198]</td>
+<td class="num" style="text-align: center;">[0.094]</td>
+<td class="num" style="text-align: center;">[0.203]</td>
+</tr>
+<tr>
+<td style="text-align: left;">December</td>
+<td class="num" style="text-align: center;">−24.76</td>
+<td class="num" style="text-align: center;">−38.46</td>
+<td class="num" style="text-align: center;">−15.32</td>
+<td class="num" style="text-align: center;">−3.19</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(69.63)</td>
+<td class="num" style="text-align: center;">(69.66)</td>
+<td class="num" style="text-align: center;">(16.38)</td>
+<td class="num" style="text-align: center;">(18.29)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.998]</td>
+<td class="num" style="text-align: center;">[0.994]</td>
+<td class="num" style="text-align: center;">[0.915]</td>
+<td class="num" style="text-align: center;">[1.000]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Household fixed effects</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Calendar-month fixed effects</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+</tbody>
+</table></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="minipage">
+<p>Each coefficient is the month-of-year IV estimate of the effect of installation for the indicated outcome, as graphed in <a class="xref-float" data-reference="fig:monthly_bill" data-reference-type="ref+Label" href="#fig:monthly_bill">Figure 3</a>, <a class="appx-ref" data-reference="fig:monthly_import" data-reference-type="ref+Label" data-target="fig:monthly_import--inline" href="#fig:monthly_import--inline">Figure A3</a>, <a class="appx-ref" data-reference="fig:monthly_net" data-reference-type="ref+Label" data-target="fig:monthly_net--inline" href="#fig:monthly_net--inline">Figure A4</a>, and <a class="xref-float" data-reference="fig:monthly-procurement-cost" data-reference-type="ref+Label" href="figures-and-tables.html#fig:monthly-procurement-cost">Figure A5</a>. Household-clustered standard errors are in parentheses. Romano–Wolf adjusted p-values for the joint family of all 48 month-by-outcome coefficients are in square brackets. <span class="math inline">\(^{*}p&lt;0.10\)</span>, <span class="math inline">\(^{**}p&lt;0.05\)</span>, and <span class="math inline">\(^{***}p&lt;0.01\)</span> refer to source-model p-values. All specifications include household and calendar-month fixed effects.</p>
+</div></div></details></figure></details>
+</section>
+</section>
+<section class="level2" data-number="3.3" id="solar-and-battery-installation-shifted-consumption-away-from-peak">
+<h2 data-number="3.3"><span class="header-section-number">3.3</span> Solar and battery installation shifted consumption away from peak</h2>
+<p>Our sample included both smart meter and traditional meter customers. To examine how installation affected the intraday consumption profile, we restricted the sample to customers with half-hourly smart meter data. Importantly, we limited this analysis to customers who had a smart meter at baseline. Treatment increased smart meter adoption (<a class="appx-ref" data-reference="tab:smartmeter_takeup" data-reference-type="ref+Label" data-target="tab:smartmeter_takeup--inline" href="#tab:smartmeter_takeup--inline">Table A12</a>), so conditioning on post-treatment smart meter status would have introduced selection bias by restricting the sample to an outcome affected by treatment.<span class="sn"><label class="sn-ref" for="sn-fn14"><sup>13</sup></label><input class="sn-toggle" id="sn-fn14" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">13</span><span class="sn-p">The estimated monthly bill reduction was £55.28 among customers without a smart meter at baseline and £57.74 among customers with one (<a class="appx-ref" data-reference="tab:iv_smartmeter" data-reference-type="ref+Label" data-target="tab:iv_smartmeter--inline" href="#tab:iv_smartmeter--inline">Table A13</a>). The estimate for households without baseline smart meters was imprecise, and these estimates did not establish a difference between the groups. Baseline smart meter status may nevertheless be correlated with household characteristics such as engagement with energy usage. We therefore caution that the intraday analysis, which was restricted to baseline-smart-meter customers, need not represent effects for the full sample.</span></span></span></p><details class="appx-float" id="tab:smartmeter_takeup--inline"><summary><span class="appx-tag">Table A12</span><span class="appx-title">Take-up of smart meters</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A12</span><span class="float-title">Take-up of smart meters</span></figcaption><div class="float-body"><div>
+<table>
+
+<thead>
+<tr>
+<th style="text-align: left;">Model:</th>
+<th class="num" style="text-align: center;">(1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>Variables</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Received Install</td>
+<td class="num" style="text-align: center;">0.18<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.05)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fixed-effects</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Household</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Date</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fit statistics</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Control Mean</td>
+<td class="num" style="text-align: center;">0.71</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">38,786,770</td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: left;"><em>Clustered (Household) standard-errors in parentheses</em></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: left;"><em>Signif. Codes: ***: 0.01, **: 0.05, *: 0.1</em></td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports IV estimates of the effect of receiving a solar and battery installation on the probability of having a smart meter, using randomized encouragement assignment as an instrument for installation. The dependent variable is a binary indicator equal to one if the customer has a smart meter on a given date. All specifications include household and date fixed effects. Standard errors are clustered at the household level and reported in parentheses. The control mean indicates that 71% of never-contacted customers had a smart meter during the study period.</p>
+</div></div></details></figure></details><details class="appx-float" id="tab:iv_smartmeter--inline"><summary><span class="appx-tag">Table A13</span><span class="appx-title">IV x Baseline Smart Meter</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A13</span><span class="float-title">IV x Baseline Smart Meter</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;">Dependent Variable</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net kWh</td>
+<td style="text-align: center;">Bill (£)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model:</td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Variables</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Received Install x No Smart Meter</td>
+<td class="num" style="text-align: center;">-148.80</td>
+<td class="num" style="text-align: center;">-326.98<sup class="stars">*</sup></td>
+<td class="num" style="text-align: center;">-55.60</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(192.15)</td>
+<td class="num" style="text-align: center;">(193.11)</td>
+<td class="num" style="text-align: center;">(44.95)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Received Install x Has Smart Meter</td>
+<td class="num" style="text-align: center;">-118.33<sup class="stars">**</sup></td>
+<td class="num" style="text-align: center;">-291.68<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-58.05<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(56.44)</td>
+<td class="num" style="text-align: center;">(57.00)</td>
+<td class="num" style="text-align: center;">(12.79)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Has Smart Meter</td>
+<td class="num" style="text-align: center;">21.92<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">21.77<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">3.25<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(2.68)</td>
+<td class="num" style="text-align: center;">(2.68)</td>
+<td class="num" style="text-align: center;">(0.62)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fixed-effects</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">month</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fit statistics</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline mean, No Smart Meter</td>
+<td class="num" style="text-align: center;">302.82</td>
+<td class="num" style="text-align: center;">302.82</td>
+<td class="num" style="text-align: center;">86.47</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">764,891</td>
+<td class="num" style="text-align: center;">764,891</td>
+<td class="num" style="text-align: center;">764,891</td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Clustered (Household) standard-errors in parentheses</em></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Signif. Codes: ***: 0.01, **: 0.05, *: 0.1</em></td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports IV estimates of the effect of installation on monthly household electricity outcomes, allowing the treatment effect to vary by baseline smart meter status. Installation status is interacted with an indicator for whether the customer had a smart meter prior to the installation period, and both interactions are instrumented using the corresponding interactions of encouragement assignment with baseline smart meter status. The dependent variables are monthly imported electricity (kWh) in column (1), monthly net grid imports (imports minus exports, kWh) in column (2), and monthly electricity bills (£) in column (3). All specifications include calendar-month fixed effects. Standard errors are clustered at the household level and reported in parentheses. Control means are calculated for customers without a baseline smart meter in the never-contacted baseline group.</p>
+</div></div></details></figure></details>
+<p>Among customers with smart meters at baseline, installation substantially reshaped the intraday electricity import profile in ways that benefited the grid. Interacting installation status with hour-of-day indicators showed that installations increased overnight imports (consistent with battery charging) and reduced daytime imports, including during the evening peak (<a class="xref-float" data-reference="fig:hourly_iv" data-reference-type="ref+Label" href="#fig:hourly_iv">Figure 4a</a>). Averaged over the 16:00–20:00 system evening peak, installation reduced grid imports by 0.218 kWh per half-hour, 68% of the baseline level. Exports rose by 0.157 kWh per half-hour over the same window, so net grid imports fell by 0.375 kWh per half-hour, or a 117% decrease relative to baseline imports. This finding suggests that solar and battery installations not only reduced costs for individual households but could also lower system-wide costs by shifting demand away from peak periods.</p>
+<figure class="float float-figure" id="fig:intraday"><figcaption class="float-head"><span class="float-label">Figure 4</span><span class="float-title">Impact on half-hourly consumption by hour of the day</span></figcaption><div class="float-body"><div class="panel-row"><figure data-row="0" data-w="80" id="fig:hourly_iv" style="width:80%">
+<p><img alt="" loading="lazy" src="figures/iv_hourly_impacts.png"/> </p>
+<figcaption>Hour-of-day IV estimates on imports and exports</figcaption>
+</figure></div><div class="panel-row"><figure data-row="1" data-w="70" id="fig:hourly_compare" style="width:70%">
+<p><img alt="" loading="lazy" src="figures/hourly_causal_compare.png"/> </p>
+<figcaption>Implied intraday import consumption profiles</figcaption>
+</figure></div></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>Panel (a) reports half-hour-specific IV estimates of the effect of installation on mean electricity imports and exports (kWh). Each import and export point is estimated from a separate 2SLS regression in which installation is instrumented by randomized encouragement; all regressions include household and week fixed effects. The sample is restricted to customers with smart meters at baseline and excludes the installation-rollout periods. Shaded ribbons denote 95% confidence intervals based on standard errors clustered by household. Panel (b) plots the implied half-hourly import profile with installation against the corresponding comparison-group mean without installation. The “With installation” series is constructed by adding the half-hour-specific import treatment effects from panel (a) to the comparison-group mean at each half-hour. The shaded gray region denotes the evening peak period (16:00–20:00, comprising the eight half hours beginning from 16:00 through 19:30). Exact half-hourly estimates are reported in <a class="appx-ref" data-reference="tab:intraday-import-export-iv" data-reference-type="ref+Label" data-target="tab:intraday-import-export-iv--inline" href="#tab:intraday-import-export-iv--inline">Table A14</a></p></div></details></figure><details class="appx-float" id="tab:intraday-import-export-iv--inline"><summary><span class="appx-tag">Table A14</span><span class="appx-title">Impact of installation on half-hourly imports and exports</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A14</span><span class="float-title">Impact of installation on half-hourly imports and exports</span></figcaption><div class="float-body"><table>
+
+<tbody>
+<tr>
+<td style="text-align: left;">Half-hour</td>
+<td style="text-align: center;">Imports</td>
+<td style="text-align: center;">Exports</td>
+<td style="text-align: left;">Half-hour</td>
+<td style="text-align: center;">Imports</td>
+<td style="text-align: center;">Exports</td>
+</tr>
+<tr>
+<td style="text-align: left;">00:00</td>
+<td class="num" style="text-align: center;">0.003</td>
+<td class="num" style="text-align: center;">0.007<sup class="stars">*</sup></td>
+<td style="text-align: left;">12:00</td>
+<td class="num" style="text-align: center;">−0.229<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.317<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.056)</td>
+<td class="num" style="text-align: center;">(0.004)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.025)</td>
+<td class="num" style="text-align: center;">(0.019)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.990]</td>
+<td class="num" style="text-align: center;">[0.547]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">00:30</td>
+<td class="num" style="text-align: center;">0.080</td>
+<td class="num" style="text-align: center;">0.004</td>
+<td style="text-align: left;">12:30</td>
+<td class="num" style="text-align: center;">−0.227<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.333<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.063)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.025)</td>
+<td class="num" style="text-align: center;">(0.020)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.798]</td>
+<td class="num" style="text-align: center;">[0.807]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">01:00</td>
+<td class="num" style="text-align: center;">0.052</td>
+<td class="num" style="text-align: center;">0.004</td>
+<td style="text-align: left;">13:00</td>
+<td class="num" style="text-align: center;">−0.228<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.347<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.061)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.025)</td>
+<td class="num" style="text-align: center;">(0.020)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.909]</td>
+<td class="num" style="text-align: center;">[0.706]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">01:30</td>
+<td class="num" style="text-align: center;">0.009</td>
+<td class="num" style="text-align: center;">0.007<sup class="stars">*</sup></td>
+<td style="text-align: left;">13:30</td>
+<td class="num" style="text-align: center;">−0.205<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.345<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.056)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.025)</td>
+<td class="num" style="text-align: center;">(0.020)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.990]</td>
+<td class="num" style="text-align: center;">[0.337]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">02:00</td>
+<td class="num" style="text-align: center;">0.299<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.006<sup class="stars">*</sup></td>
+<td style="text-align: left;">14:00</td>
+<td class="num" style="text-align: center;">−0.189<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.342<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.061)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.024)</td>
+<td class="num" style="text-align: center;">(0.019)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.365]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">02:30</td>
+<td class="num" style="text-align: center;">0.220<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.005</td>
+<td style="text-align: left;">14:30</td>
+<td class="num" style="text-align: center;">−0.184<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.324<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.056)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.024)</td>
+<td class="num" style="text-align: center;">(0.018)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.605]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">03:00</td>
+<td class="num" style="text-align: center;">0.156<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.003</td>
+<td style="text-align: left;">15:00</td>
+<td class="num" style="text-align: center;">−0.193<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.303<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.050)</td>
+<td class="num" style="text-align: center;">(0.002)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.025)</td>
+<td class="num" style="text-align: center;">(0.017)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.011]</td>
+<td class="num" style="text-align: center;">[0.612]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">03:30</td>
+<td class="num" style="text-align: center;">0.045</td>
+<td class="num" style="text-align: center;">0.001<sup class="stars">**</sup></td>
+<td style="text-align: left;">15:30</td>
+<td class="num" style="text-align: center;">−0.211<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.270<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.043)</td>
+<td class="num" style="text-align: center;">(0.000)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.026)</td>
+<td class="num" style="text-align: center;">(0.015)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.890]</td>
+<td class="num" style="text-align: center;">[0.122]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">04:00</td>
+<td class="num" style="text-align: center;">−0.014</td>
+<td class="num" style="text-align: center;">0.001<sup class="stars">***</sup></td>
+<td style="text-align: left;">16:00</td>
+<td class="num" style="text-align: center;">−0.228<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.294<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.040)</td>
+<td class="num" style="text-align: center;">(0.000)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.028)</td>
+<td class="num" style="text-align: center;">(0.020)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.990]</td>
+<td class="num" style="text-align: center;">[0.009]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">04:30</td>
+<td class="num" style="text-align: center;">−0.049</td>
+<td class="num" style="text-align: center;">0.001<sup class="stars">*</sup></td>
+<td style="text-align: left;">16:30</td>
+<td class="num" style="text-align: center;">−0.237<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.252<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.038)</td>
+<td class="num" style="text-align: center;">(0.000)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.030)</td>
+<td class="num" style="text-align: center;">(0.018)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.793]</td>
+<td class="num" style="text-align: center;">[0.571]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">05:00</td>
+<td class="num" style="text-align: center;">−0.077<sup class="stars">**</sup></td>
+<td class="num" style="text-align: center;">0.005<sup class="stars">***</sup></td>
+<td style="text-align: left;">17:00</td>
+<td class="num" style="text-align: center;">−0.255<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.193<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.032)</td>
+<td class="num" style="text-align: center;">(0.001)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.031)</td>
+<td class="num" style="text-align: center;">(0.014)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.112]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">05:30</td>
+<td class="num" style="text-align: center;">−0.109<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.007<sup class="stars">**</sup></td>
+<td style="text-align: left;">17:30</td>
+<td class="num" style="text-align: center;">−0.241<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.163<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.025)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.031)</td>
+<td class="num" style="text-align: center;">(0.014)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.130]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">06:00</td>
+<td class="num" style="text-align: center;">−0.133<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.010<sup class="stars">***</sup></td>
+<td style="text-align: left;">18:00</td>
+<td class="num" style="text-align: center;">−0.241<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.178<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.026)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.032)</td>
+<td class="num" style="text-align: center;">(0.018)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.012]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">06:30</td>
+<td class="num" style="text-align: center;">−0.156<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.016<sup class="stars">***</sup></td>
+<td style="text-align: left;">18:30</td>
+<td class="num" style="text-align: center;">−0.214<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.135<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.026)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.031)</td>
+<td class="num" style="text-align: center;">(0.016)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">07:00</td>
+<td class="num" style="text-align: center;">−0.157<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.023<sup class="stars">***</sup></td>
+<td style="text-align: left;">19:00</td>
+<td class="num" style="text-align: center;">−0.181<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.030<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.028)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.031)</td>
+<td class="num" style="text-align: center;">(0.004)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">07:30</td>
+<td class="num" style="text-align: center;">−0.180<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.035<sup class="stars">***</sup></td>
+<td style="text-align: left;">19:30</td>
+<td class="num" style="text-align: center;">−0.149<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.014<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.026)</td>
+<td class="num" style="text-align: center;">(0.004)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.030)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+</tr>
+<tr>
+<td style="text-align: left;">08:00</td>
+<td class="num" style="text-align: center;">−0.190<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.053<sup class="stars">***</sup></td>
+<td style="text-align: left;">20:00</td>
+<td class="num" style="text-align: center;">−0.145<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.004<sup class="stars">*</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.025)</td>
+<td class="num" style="text-align: center;">(0.006)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.030)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.558]</td>
+</tr>
+<tr>
+<td style="text-align: left;">08:30</td>
+<td class="num" style="text-align: center;">−0.187<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.074<sup class="stars">***</sup></td>
+<td style="text-align: left;">20:30</td>
+<td class="num" style="text-align: center;">−0.130<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.004</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.024)</td>
+<td class="num" style="text-align: center;">(0.007)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.030)</td>
+<td class="num" style="text-align: center;">(0.003)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.890]</td>
+</tr>
+<tr>
+<td style="text-align: left;">09:00</td>
+<td class="num" style="text-align: center;">−0.195<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.107<sup class="stars">***</sup></td>
+<td style="text-align: left;">21:00</td>
+<td class="num" style="text-align: center;">−0.134<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.005</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.025)</td>
+<td class="num" style="text-align: center;">(0.009)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.030)</td>
+<td class="num" style="text-align: center;">(0.004)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.798]</td>
+</tr>
+<tr>
+<td style="text-align: left;">09:30</td>
+<td class="num" style="text-align: center;">−0.202<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.139<sup class="stars">***</sup></td>
+<td style="text-align: left;">21:30</td>
+<td class="num" style="text-align: center;">−0.106<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.002</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.024)</td>
+<td class="num" style="text-align: center;">(0.011)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.030)</td>
+<td class="num" style="text-align: center;">(0.004)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.003]</td>
+<td class="num" style="text-align: center;">[0.952]</td>
+</tr>
+<tr>
+<td style="text-align: left;">10:00</td>
+<td class="num" style="text-align: center;">−0.215<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.183<sup class="stars">***</sup></td>
+<td style="text-align: left;">22:00</td>
+<td class="num" style="text-align: center;">−0.100<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.003</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.025)</td>
+<td class="num" style="text-align: center;">(0.013)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.032)</td>
+<td class="num" style="text-align: center;">(0.004)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.011]</td>
+<td class="num" style="text-align: center;">[0.917]</td>
+</tr>
+<tr>
+<td style="text-align: left;">10:30</td>
+<td class="num" style="text-align: center;">−0.220<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.219<sup class="stars">***</sup></td>
+<td style="text-align: left;">22:30</td>
+<td class="num" style="text-align: center;">−0.097<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.004</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.024)</td>
+<td class="num" style="text-align: center;">(0.015)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.033)</td>
+<td class="num" style="text-align: center;">(0.004)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.017]</td>
+<td class="num" style="text-align: center;">[0.909]</td>
+</tr>
+<tr>
+<td style="text-align: left;">11:00</td>
+<td class="num" style="text-align: center;">−0.211<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.255<sup class="stars">***</sup></td>
+<td style="text-align: left;">23:00</td>
+<td class="num" style="text-align: center;">−0.102<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.006</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.024)</td>
+<td class="num" style="text-align: center;">(0.017)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.033)</td>
+<td class="num" style="text-align: center;">(0.006)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.012]</td>
+<td class="num" style="text-align: center;">[0.890]</td>
+</tr>
+<tr>
+<td style="text-align: left;">11:30</td>
+<td class="num" style="text-align: center;">−0.208<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.285<sup class="stars">***</sup></td>
+<td style="text-align: left;">23:30</td>
+<td class="num" style="text-align: center;">−0.013</td>
+<td class="num" style="text-align: center;">0.011</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.024)</td>
+<td class="num" style="text-align: center;">(0.018)</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.053)</td>
+<td class="num" style="text-align: center;">(0.007)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td class="num" style="text-align: center;">[0.001]</td>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.990]</td>
+<td class="num" style="text-align: center;">[0.658]</td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: left;">Household fixed effects</td>
+<td style="text-align: center;">Yes</td>
+<td colspan="2" style="text-align: left;">Week fixed effects</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+</tbody>
+</table></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="minipage">
+<p>Each coefficient is the instrumented effect of installation for one half-hour, graphed in <a class="xref-float" data-reference="fig:intraday" data-reference-type="ref+Label" href="#fig:intraday">Figure 4</a>. Household-clustered standard errors are in parentheses. Romano–Wolf adjusted p-values for the joint family of the 96 coefficients are in square brackets. <span class="math inline">\(^{*}p&lt;0.10\)</span>, <span class="math inline">\(^{**}p&lt;0.05\)</span>, and <span class="math inline">\(^{***}p&lt;0.01\)</span> refer to source-model p-values.</p>
+</div></div></details></figure></details>
+<p>We further decomposed the intraday treatment effects by estimating month-specific hourly profiles. Specifically, we interacted installation status with hour-of-day indicators and estimated separate regressions for each month of the year. This approach allowed the treatment effect to vary flexibly both within the day and across seasons. We also examined exports by hour of day and month. Because export meter readings exist only once a household has solar and an export product, we constructed a balanced household-week-half-hour panel from the baseline-smart-meter roster and imputed zero exports for all unobserved cells, which allowed us to estimate exports with the same encouragement-design estimation used for imports.</p>
+<p>Intraday import profiles showed a consistent pattern across all months: overnight imports rose sharply while daytime imports fell substantially (<a class="appx-ref" data-reference="fig:monthly_hour_import_export" data-reference-type="ref+Label" data-target="fig:monthly_hour_import_export--inline" href="#fig:monthly_hour_import_export--inline">Figure A6</a>). Notably, this pattern persisted even in winter months when exports were near zero, indicating that the battery alone contributed to load shifting, even with substantially less solar generation. In these months, customers appeared to charge their batteries from the grid during overnight off-peak periods and discharge them to meet daytime demand, reducing grid imports throughout the day. This is consistent with the view that the value of storage derives from intraday price spreads rather than from solar output per se <span class="citation" data-cites="andres2026storage">(<a class="cite" data-ref="ref-andres2026storage" href="references.html#ref-andres2026storage" role="doc-biblioref">Andrés-Cerezo and Fabra 2026</a>)</span>.</p><details class="appx-float" id="fig:monthly_hour_import_export--inline"><summary><span class="appx-tag">Figure A6</span><span class="appx-title">Intraday treatment effects, by month</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A6</span><span class="float-title">Intraday treatment effects, by month</span></figcaption><div class="float-body"><p><img alt="" loading="lazy" src="figures/iv_hourly_imports_exports_by_month.png"/> <span data-label="fig:monthly_hour_import_export"></span></p></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>Each panel reports IV estimates of the effect of installation on half-hourly electricity imports (kWh, blue) from a regression interacting installation status with half-hour-of-day indicators, estimated separately for each calendar month. The export series (purple) plots mean half-hourly exports for installed customers; exports are not instrumented since, absent installation, exports are mechanically zero. The sample is restricted to customers with smart meters at baseline. Shaded ribbons denote 95% confidence intervals. Errors are clustered at the customer level.</p></div></details></figure></details>
+</section>
+<section class="level2" data-number="3.4" id="ssec:tariff_switching">
+<h2 data-number="3.4"><span class="header-section-number">3.4</span> Significant shifting to solar-specific tariffs, though many stay on flat</h2>
+<p>The intraday load-shifting documented above required not just battery storage, but price incentives to charge overnight and discharge during peak periods. The retailer offered a large range of tariffs, some of which were tailored to customers with solar and battery; we describe these solar-specific tariffs in <a class="xref-float" data-reference="fig:tariff_explainer" data-reference-type="ref+Label" href="#fig:tariff_explainer">Figure 5</a>. We examined whether installation induced customers to switch toward import tariffs that provided such incentives and found that installation triggered significant tariff switching, helping to explain the intraday patterns. Note that to be on the solar-specific TOU or managed charging tariff, customers needed to have a battery.</p>
+<figure class="float float-figure" id="fig:tariff_explainer"><figcaption class="float-head"><span class="float-label">Figure 5</span><span class="float-title">Tariff options for customers with solar and battery</span></figcaption><div class="float-body"><p><img alt="image" loading="lazy" src="figures/tariff_explainer_simple.png" style="width:75%"/> <span data-label="fig:tariff_explainer"></span></p></div></figure>
+<p><a class="appx-ref" data-reference="tab:tariff_lct" data-reference-type="ref+Label" data-target="tab:tariff_lct--inline" href="#tab:tariff_lct--inline">Table A15</a> shows that installation caused customers to move away from non-technology-specific tariffs toward solar-specific tariffs. The probability of being on a non-technology-specific tariff fell by 0.31 (from a control mean of 0.94), while the probability of being on a solar tariff rose by 0.29; roughly three tenths of installed customers switched onto a solar-specific tariff following installation.</p><details class="appx-float" id="tab:tariff_lct--inline"><summary><span class="appx-tag">Table A15</span><span class="appx-title">Tariff Switching - technology-specific</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A15</span><span class="float-title">Tariff Switching - technology-specific</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">No LCT Tariff</td>
+<td style="text-align: center;">Heat Pump Tariff</td>
+<td style="text-align: center;">EV Tariff</td>
+<td style="text-align: center;">Solar Tariff</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model:</td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+<td class="num" style="text-align: center;">(4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Variables</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Received Install</td>
+<td class="num" style="text-align: center;">-0.30<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-0.01</td>
+<td class="num" style="text-align: center;">0.02</td>
+<td class="num" style="text-align: center;">0.28<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.04)</td>
+<td class="num" style="text-align: center;">(0.01)</td>
+<td class="num" style="text-align: center;">(0.03)</td>
+<td class="num" style="text-align: center;">(0.02)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fixed-effects</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Household</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Week</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fit statistics</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Control Mean</td>
+<td class="num" style="text-align: center;">0.94</td>
+<td class="num" style="text-align: center;">0.00</td>
+<td class="num" style="text-align: center;">0.06</td>
+<td class="num" style="text-align: center;">0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">3,557,615</td>
+<td class="num" style="text-align: center;">3,557,615</td>
+<td class="num" style="text-align: center;">3,557,615</td>
+<td class="num" style="text-align: center;">3,557,615</td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: left;"><em>Clustered (Household) standard-errors in parentheses</em></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: left;"><em>Signif. Codes: ***: 0.01, **: 0.05, *: 0.1</em></td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>Each column reports IV estimates of the effect of installation on a binary indicator for low-carbon technology (LCT) tariff type, using encouragement assignment as an instrument. Tariff categories are: (1) no LCT tariff, (2) heat-pump tariff, (3) electric-vehicle tariff, and (4) solar tariff. All specifications include household and week fixed effects. Standard errors are clustered at the household level.</p>
+</div></div></details></figure></details>
+<p>Solar tariff adoption typically occurred soon after installation (<a class="appx-ref" data-reference="fig:tariff_switch_relative" data-reference-type="ref+Label" data-target="fig:tariff_switch_month--inline" href="#fig:tariff_switch_month--inline">Figure A7a</a>). Approximately 81% of switchers adopted within two months of installation, with 52% adopting in the first month alone. This concentration of switching in the immediate post-installation period suggests that tariff switching was driven mostly by the installation event itself, rather than gradual learning or delayed awareness. Adoption also clustered around the two program-year rollouts in calendar time (<a class="appx-ref" data-reference="fig:tariff_switch_month" data-reference-type="ref+Label" data-target="fig:tariff_switch_month--inline" href="#fig:tariff_switch_month--inline">Figure A7</a>). The largest monthly counts occurred in March 2025 and February 2026. This timing may have reflected the distribution of installation dates as well as seasonal incentives to adopt a solar tariff; we could not separately identify these channels.</p><details class="appx-float" id="fig:tariff_switch_month--inline"><summary><span class="appx-tag">Figure A7</span><span class="appx-title">When do customers adopt a solar import tariff</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A7</span><span class="float-title">When do customers adopt a solar import tariff</span></figcaption><div class="float-body"><div class="panel-row"><figure data-row="0" data-w="48" id="fig:tariff_switch_relative--inline" style="width:48%">
+<img alt="" loading="lazy" src="figures/tariff_switch_relative.png"/>
+<figcaption>Months since installation</figcaption>
+</figure><figure data-row="0" data-w="48" style="width:48%">
+<img alt="" loading="lazy" src="figures/tariff_switch_month.png"/>
+<figcaption>Calendar month of adoption</figcaption>
+</figure></div></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>Panel (a) plots the distribution of months elapsed between installation and first observed solar-tariff adoption among the 359 installed customers who adopt one on or after installation. Approximately 52% adopt within the first month and 81% within two months. Panel (b) plots the fraction of first adoptions occurring in each calendar month for the same sample; the largest monthly counts occur in March 2025 and February 2026.</p></div></details></figure></details>
+<p><a class="appx-ref" data-reference="tab:tariff_tou" data-reference-type="ref+Label" data-target="tab:tariff_tou--inline" href="#tab:tariff_tou--inline">Table A16</a> reveals that these tariff switches were toward price schedules that incentivized intraday consumption shifting. Installation reduced the probability of being on a fixed tariff by 0.30 (from a control mean of 0.82), with offsetting increases in new ToU tariffs (+0.24) and managed ToU tariffs (+0.08).</p><details class="appx-float" id="tab:tariff_tou--inline"><summary><span class="appx-tag">Table A16</span><span class="appx-title">Tariff Switching - ToU</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A16</span><span class="float-title">Tariff Switching - ToU</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Fixed</td>
+<td style="text-align: center;">Classic TOU</td>
+<td style="text-align: center;">New TOU</td>
+<td style="text-align: center;">Managed TOU</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model:</td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+<td class="num" style="text-align: center;">(4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Variables</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Received Install</td>
+<td class="num" style="text-align: center;">-0.30<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-0.02</td>
+<td class="num" style="text-align: center;">0.24<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">0.07<sup class="stars">**</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.04)</td>
+<td class="num" style="text-align: center;">(0.02)</td>
+<td class="num" style="text-align: center;">(0.03)</td>
+<td class="num" style="text-align: center;">(0.03)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fixed-effects</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Household</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Week</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fit statistics</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Control Mean</td>
+<td class="num" style="text-align: center;">0.83</td>
+<td class="num" style="text-align: center;">0.11</td>
+<td class="num" style="text-align: center;">0.01</td>
+<td class="num" style="text-align: center;">0.05</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">3,557,615</td>
+<td class="num" style="text-align: center;">3,557,615</td>
+<td class="num" style="text-align: center;">3,557,615</td>
+<td class="num" style="text-align: center;">3,557,615</td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: left;"><em>Clustered (Household) standard-errors in parentheses</em></td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: left;"><em>Signif. Codes: ***: 0.01, **: 0.05, *: 0.1</em></td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>Each column reports IV estimates of the effect of installation on a binary indicator for tariff type, using encouragement assignment as an instrument. Tariff categories are mutually exclusive and defined as: (1) fixed tariff, (2) classic time-of-use tariffs (Economy 7 and Economy 10), which offer a fixed number of overnight off-peak hours at a reduced rate, (3) new time-of-use tariffs, with clearly defined peak and off-peak pricing windows, and (4) managed time-of-use tariffs, under which the retailer controls charging and discharging. All specifications include household and week fixed effects. Standard errors are clustered at the household level.</p>
+</div></div></details></figure></details>
+<p>While installation induced substantial tariff switching, the estimates implied that approximately 52% of installed customers remained on fixed tariffs, suggesting inertia or switching costs in tariff choice. These customers may therefore not have fully captured the potential gains from their solar and battery systems. We could not test this directly, however, because tariff choice was endogenous to installation. Any comparison of bill savings between switchers and non-switchers would have conflated the causal effect of the tariff with selection into switching.</p>
+<p>A similar pattern was evident in export tariff choice: across post-installation household-months, 52.3% had a fixed export tariff, 19.6% a new ToU tariff, 8.5% a managed ToU tariff, and 19.6% had no observed export tariff. In <a data-reference="ssec:tariff_mechanism" data-reference-type="ref+Label" href="value-of-battery-in-addition-to-solar.html#ssec:tariff_mechanism">Section 4.4</a>, we describe how the effects of installation differed by tariff type among solar-plus-battery households; because tariff choice is endogenous, those comparisons are descriptive.</p>
+</section>
+<section class="level2" data-number="3.5" id="ssec:rebound">
+<h2 data-number="3.5"><span class="header-section-number">3.5</span> Change in total consumption and rebound effects</h2>
+<p>Prior studies found that households increased electricity use following solar adoption, partially offsetting the technology’s engineering savings <span class="citation" data-cites="beppler_electricity_2021 oliver_microeconomics_2025 aydin_rebound_2023">(<a class="cite" data-ref="ref-beppler_electricity_2021" href="references.html#ref-beppler_electricity_2021" role="doc-biblioref">Beppler, Oliver, and Matisoff 2021</a>; <a class="cite" data-ref="ref-oliver_microeconomics_2025" href="references.html#ref-oliver_microeconomics_2025" role="doc-biblioref">Oliver, Moreno-Cruz, and Gillingham 2025</a>; <a class="cite" data-ref="ref-aydin_rebound_2023" href="references.html#ref-aydin_rebound_2023" role="doc-biblioref">Aydın, Brounen, and Ergün 2023</a>)</span>. Reductions in grid imports therefore do not, on their own, identify the change in gross electricity consumption, which is needed for welfare interpretations. Generation from the installed systems in our sample was not directly observed; we therefore constructed a household-level engineering estimate. For each installation, we combined panel capacity and location with half-hourly satellite irradiance and local weather in the <a href="https://pvwatts.nrel.gov/">PVWatts model</a>, developed by the U.S. National Renewable Energy Laboratory (NREL) and widely used in research and industry. We used datasets external to our households to estimate and calibrate the solar generation model. <a data-reference="app:solar_generation_rebound" data-reference-type="ref+Label" href="solar-generation-model-and-rebound-accounting.html#app:solar_generation_rebound">Appendix C</a> describes the data, model, and validation in detail.</p>
+<p>Using this methodology, we calculated an average annual generation of 3,495.56 kWh per household. For the subset of households on the managed tariff, Intelligent Flux – under which the retailer controlled the charging and discharging of the battery – we had access to generation telemetry, which allowed us to validate the calibrated model directly. Because these telemetry outcomes were not used to estimate the model corrections described above, they provided an out-of-sample check. Across 782 complete account-months from 81 households, the aggregate prediction bias was -1.48%.</p>
+<p>With solar generation in hand, we calculated the change in consumption after installing solar and battery hardware using the following strategy: <span class="math display">\[\begin{aligned}
+    \Delta Consumption &amp;= SolarGeneration + \Delta(Imports - Exports) - BatteryLosses
+\end{aligned}\]</span> We used average annual generation of 3,495.56 kWh per household from the model described above and the change in net imports, -3,130.48 kWh, from <a class="xref-float" data-reference="tab:iv_main" data-reference-type="ref+Label" href="#tab:iv_main">Table 1</a>. This gave a 365.08 kWh increase in electricity consumption before accounting for battery losses.</p>
+<p>Because we did not directly observe how much electricity flowed through each battery, we constructed two scenarios that bracketed the likely range of storage losses. The <em>lower-loss scenario</em> assumed that losses arose only from solar generation routed through the battery. We estimated the size of this flow from the telemetry data, which recorded both how much solar each household generated and how much of it was sent to storage: on average, 17.44% of solar generation passed through the battery at households with a recorded battery.<span class="sn"><label class="sn-ref" for="sn-fn15"><sup>14</sup></label><input class="sn-toggle" id="sn-fn15" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">14</span><span class="sn-p">We deliberately did not use the telemetry figure for the total throughput of the battery. Some of these households had large volumes of retailer-controlled import and export flowing through storage, but they made up only a small share of all households; applying their throughput to the whole population would have badly overestimated losses.</span></span></span> This scenario yielded annual losses of 85.30 kWh. The <em>higher-loss scenario</em> retained the solar-only assumption for households on flat tariffs, since these households had no incentive to charge from the grid. For households on solar (time-of-use) tariffs, however, we assumed one full usable-capacity cycle, reflecting the incentive such tariffs created to charge and discharge the battery deliberately. This scenario yielded annual losses of 181.51 kWh. Households without a recorded battery incurred no storage losses.</p>
+<p>The resulting consumption increase was 183.56–279.78 kWh per year, or 4.31%–6.57% of baseline consumption. We then estimated a solar rebound effect of 5.25%–8.00%, measured as the increase in household consumption relative to predicted solar generation. Valued at the mean standard variable rate over April 2025–June 2026 (24.98 p/kWh), this additional consumption had a retail-price equivalent of £45.85–£69.88 per household per year. Our estimated rebound effect was smaller than most estimates in the existing literature.<span class="sn"><label class="sn-ref" for="sn-fn16"><sup>15</sup></label><input class="sn-toggle" id="sn-fn16" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">15</span><span class="sn-p">For example, <span class="citation" data-cites="qiu_quantifying_2019">Qiu, Kahn, and Xing (<a class="cite" data-ref="ref-qiu_quantifying_2019" href="references.html#ref-qiu_quantifying_2019" role="doc-biblioref">2019</a>)</span> estimated an 18.3% rebound and <span class="citation" data-cites="beppler_electricity_2021">Beppler, Oliver, and Matisoff (<a class="cite" data-ref="ref-beppler_electricity_2021" href="references.html#ref-beppler_electricity_2021" role="doc-biblioref">2021</a>)</span> estimated a rebound of 28.5% following solar adoption. More recently, <span class="citation" data-cites="bigler_magnitude_2025">Bigler (<a class="cite" data-ref="ref-bigler_magnitude_2025" href="references.html#ref-bigler_magnitude_2025" role="doc-biblioref">2025</a>)</span> reported estimates of approximately 8–11% among Swiss households, and <span class="citation" data-cites="aydin_rebound_2023">Aydın, Brounen, and Ergün (<a class="cite" data-ref="ref-aydin_rebound_2023" href="references.html#ref-aydin_rebound_2023" role="doc-biblioref">2023</a>)</span> estimated a cumulative rebound of 7.7% once intertemporal reallocation was taken into account. Our estimate of 5.25%–8.00% lay well below the earlier estimates but more in line with the recent estimates.</span></span></span> Several differences in design, technology, and study population may help explain why our estimate was lower than earlier estimates.</p>
+<p>First, regressions based on contemporaneous generation and consumption can conflate an increase in total consumption with intertemporal reallocation of existing demand. A household may, for example, run an appliance on a sunny day rather than on the following day without increasing its total electricity use. <span class="citation" data-cites="aydin_rebound_2023">Aydın, Brounen, and Ergün (<a class="cite" data-ref="ref-aydin_rebound_2023" href="references.html#ref-aydin_rebound_2023" role="doc-biblioref">2023</a>)</span> showed that this distinction was important: electricity consumption rose strongly on the day of higher solar generation but fell over the following two days, reducing their cumulative rebound estimate to 7.7%. Because we constructed an annual estimate, shifts in demand across days within the year netted out and did not contribute to the rebound estimate.</p>
+<p>Second, most existing estimates were for solar installations without storage. Under net billing, consuming surplus solar forgoes the export payment. A battery raises this opportunity cost by allowing that generation to displace higher-priced future imports, reducing incentives to increase contemporaneous consumption. Consistent with this mechanism, <span class="citation" data-cites="bigler_magnitude_2025">Bigler (<a class="cite" data-ref="ref-bigler_magnitude_2025" href="references.html#ref-bigler_magnitude_2025" role="doc-biblioref">2025</a>)</span> found smaller consumption responses among households that co-adopted storage, although the relevant subgroup was small and the difference was imprecisely estimated. We provide descriptive evidence of this when we look at impacts by solar only versus solar plus battery installations in <a data-reference="ssec:battery_results" data-reference-type="ref+Label" href="value-of-battery-in-addition-to-solar.html#ssec:battery_results">Section 4.2</a>.</p>
+<p>Finally, our rebound calculation relied on modeled rather than directly metered solar generation and on assumptions about battery conversion losses. These inputs introduced additional uncertainty into the level of additional consumption and the rebound rate. Nevertheless, the estimated rebound remained below prior estimates across our loss scenarios. We therefore concluded that the solar-plus-battery intervention produced a modest but positive increase in total household electricity consumption in our sample.<span class="sn"><label class="sn-ref" for="sn-fn17"><sup>16</sup></label><input class="sn-toggle" id="sn-fn17" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">16</span><span class="sn-p">Also, most prior studies examined households that voluntarily purchased solar and may therefore have been able to afford consumption-increasing investments. Fuel-poor households in our sample were likely less able to finance complementary purchases such as electric vehicles, heat pumps, or new appliances, attenuating this extensive-margin electrification channel. This interpretation is speculative, however, since the opposite is also plausible: households previously constrained by cost may use solar savings to satisfy unmet demand for heating and other energy services, amplifying rebound rather than dampening it.</span></span></span></p>
+</section>
+<section class="level2" data-number="3.6" id="heterogeneity">
+<h2 data-number="3.6"><span class="header-section-number">3.6</span> Heterogeneity</h2>
+<p>The average effects mask potentially important differences in how households use and benefit from the technology. We examined heterogeneity along four baseline dimensions: baseline electricity consumption, property value, credit risk, and baseline energy bill debt.<span class="sn"><label class="sn-ref" for="sn-fn18"><sup>17</sup></label><input class="sn-toggle" id="sn-fn18" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">17</span><span class="sn-p">Baseline consumption groups were quintiles of total imported electricity over March–April 2024. Property-value groups used quintile cutoffs from the national property-value distribution rather than quintiles of the experimental sample. Property value data came from WhenFresh, a provider that aggregated daily listings from Zoopla, a major UK property portal. For credit score, customers were categorized into standard TransUnion bands based on their score on 30 April 2024: Subprime (1–539), Near prime (540–659), Prime (660–779), Prime plus (780–899), and Super prime (900–999). Baseline electricity bill debt indicates whether the household had any overdue bill debt on its energy account on 30 April 2024, as shown by administrative billing data from our retail partner.</span></span></span> Importantly, these characteristics also predict selection into installation (<a class="appx-ref" data-reference="tab:installation_selection_levels" data-reference-type="ref+Label" data-target="tab:installation_selection_levels--inline" href="research-design.html#tab:installation_selection_levels--inline">Table A2</a>). Selection on levels does not bias our causal estimates, which exploit random encouragement. The randomized encouragement design identifies effects for compliers, and their heterogeneity along the margins that drive selection can tell us whether the benefits reach the households least inclined to take up the technology. The subgroup regressions use the same March-2024 start and cohort-specific rollout exclusions as the main IV specification. Several subgroup models have minimum month-specific first-stage Wald statistics below 10, so conventional confidence intervals and comparisons across these groups require caution.</p>
+<p>The largest bill-reduction point estimates occurred in the highest baseline-consumption (<a class="appx-ref" data-reference="fig:iv_heterogeneity_baseline_consumption" data-reference-type="ref+label" data-target="fig:iv_heterogeneity_baseline_consumption--inline" href="#fig:iv_heterogeneity_baseline_consumption--inline">Figure A8</a>) and property-value quintiles (<a class="appx-ref" data-reference="fig:iv_heterogeneity_property_value" data-reference-type="ref+label" data-target="fig:iv_heterogeneity_property_value--inline" href="#fig:iv_heterogeneity_property_value--inline">Figure A9</a>), although the estimates were not monotone across consumption quintiles. Part of this heterogeneity may operate mechanically. System sizing follows annual consumption, with installers matching panel capacity to a household’s kWh use, so higher-baseline households receive more panels.</p><details class="appx-float" id="fig:iv_heterogeneity_baseline_consumption--inline"><summary><span class="appx-tag">Figure A8</span><span class="appx-title">Heterogeneity by baseline consumption</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A8</span><span class="float-title">Heterogeneity by baseline consumption</span></figcaption><div class="float-body"><p><img alt="" loading="lazy" src="figures/iv_heterogeneity_baseline_consumption.png"/> <span data-label="fig:iv_heterogeneity_baseline_consumption"></span></p></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><div class="minipage">
+<p>This figure reports annualized IV estimates separately by quintile of total imported electricity in March and April 2024. The quintile boundaries are 336, 490, 671, and 957 kWh. Bars show point estimates and gray lines show 95% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix.</p>
+</div></div></details></figure></details><details class="appx-float" id="fig:iv_heterogeneity_property_value--inline"><summary><span class="appx-tag">Figure A9</span><span class="appx-title">Heterogeneity by property value quintile</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A9</span><span class="float-title">Heterogeneity by property value quintile</span></figcaption><div class="float-body"><p><img alt="" loading="lazy" src="figures/iv_heterogeneity_property_value.png"/> <span data-label="fig:iv_heterogeneity_property_value"></span></p></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><div class="minipage">
+<p>This figure reports annualized IV estimates using fixed quintile boundaries from the national WhenFresh property-value distribution. The boundaries are £152,008, £220,287, £297,492, and £422,509. Bars show point estimates and gray lines show 95% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic ranges from 0.62 to 4.56 across quintiles. These weak first stages limit the interpretation of conventional confidence intervals and subgroup rankings.</p>
+</div></div></details></figure></details>
+<p>We found no clear ordering of bill effects by baseline credit score (<a class="appx-ref" data-reference="fig:iv_heterogeneity_credit_score" data-reference-type="ref+Label" data-target="fig:iv_heterogeneity_credit_score--inline" href="#fig:iv_heterogeneity_credit_score--inline">Figure A10</a>). The annual bill-reduction point estimate was £947 among households with overdue energy debt at baseline and £627 among those without it (<a class="appx-ref" data-reference="fig:iv_heterogeneity_bad_debt" data-reference-type="ref+Label" data-target="fig:iv_heterogeneity_bad_debt--inline" href="#fig:iv_heterogeneity_bad_debt--inline">Figure A11</a>); these estimates do not establish a difference between the groups. Households without bad debt were more likely to select into treatment, while the bill-reduction point estimate was larger for households with bad debt. This pattern is consistent with the program’s targeting rationale, but the uncertainty limits what we can conclude about which households benefit most.<span class="sn"><label class="sn-ref" for="sn-fn19"><sup>18</sup></label><input class="sn-toggle" id="sn-fn19" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">18</span><span class="sn-p">We did not find statistically distinguishable effects of installation on measured debt or credit scores. It could be that households use their bill savings for consumption, saving, or other expenditures that are not observed in our data.</span></span></span></p><details class="appx-float" id="fig:iv_heterogeneity_credit_score--inline"><summary><span class="appx-tag">Figure A10</span><span class="appx-title">Heterogeneity by credit score tier</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A10</span><span class="float-title">Heterogeneity by credit score tier</span></figcaption><div class="float-body"><p><img alt="" loading="lazy" src="figures/iv_heterogeneity_credit_score.png"/> <span data-label="fig:iv_heterogeneity_credit_score"></span></p></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><div class="minipage">
+<p>This figure reports annualized IV estimates by the TransUnion credit tier observed on April 30, 2024. Bars show point estimates and gray lines show 95% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix.</p>
+</div></div></details></figure></details><details class="appx-float" id="fig:iv_heterogeneity_bad_debt--inline"><summary><span class="appx-tag">Figure A11</span><span class="appx-title">Heterogeneity by baseline bad-debt status</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A11</span><span class="float-title">Heterogeneity by baseline bad-debt status</span></figcaption><div class="float-body"><p><img alt="" loading="lazy" src="figures/iv_heterogeneity_bad_debt.png"/> <span data-label="fig:iv_heterogeneity_bad_debt"></span></p></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><div class="minipage">
+<p>This figure reports annualized IV estimates separately for households with and without positive total bad debt on April 30, 2024. The estimation samples contain 9,575 and 29,202 households, respectively. Bars show point estimates and gray lines show 95% confidence intervals. All specifications include household and calendar-month fixed effects, exclude cohort-specific rollout periods, and cluster standard errors by household. Annual estimates sum twelve month-of-year coefficients and use their full covariance matrix. The minimum month-specific first-stage Wald statistic is 2.87 for households with bad debt and 13.35 for households without bad debt.</p>
+</div></div></details></figure></details>
+<p>Irradiance is also an important determinant of the effect size, because it determines how much electricity the panels generate. Appendix <a data-reference="app:irradiance" data-reference-type="ref" href="installation-effects-by-daily-irradiance.html#app:irradiance">B</a> estimates how the installation effect varies with daily irradiation. Great Britain receives little sunlight by international standards, so we use these estimates to illustrate how the effect might differ in sunnier places (Figure <a class="appx-ref" data-reference="fig:irradiance_boe" data-reference-type="ref" data-target="fig:irradiance_boe--inline" href="#fig:irradiance_boe--inline">A20</a>). Madrid, for example, receives 45% more irradiation over a year than Birmingham. Applying our estimates to Madrid’s irradiation implies an annual import reduction of 1,636 kWh, 32% larger than the 1,242 kWh implied for Birmingham. Note that this calculation changes only irradiance. Effects elsewhere would also depend on baseline consumption, system size and how households use electricity after installation.</p><details class="appx-float" id="fig:irradiance_boe--inline"><summary><span class="appx-tag">Figure A20</span><span class="appx-title">Illustrative annual installation effects at 2025 irradiance in other locations</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A20</span><span class="float-title">Illustrative annual installation effects at 2025 irradiance in other locations</span></figcaption><div class="float-body"><div class="panel-row"><figure data-row="0" data-w="48" style="width:48%">
+<img alt="" loading="lazy" src="figures/irradiance_boe_imports_kwh_annual.png"/>
+<figcaption>Imports</figcaption>
+</figure><figure data-row="0" data-w="48" style="width:48%">
+<img alt="" loading="lazy" src="figures/irradiance_boe_net_kwh_annual.png"/>
+<figcaption>Net imports</figcaption>
+</figure></div></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>Each bar sums, over the 365 days of 2025, the predicted installation effect <span class="math inline">\(\hat a + \hat b S_d\)</span> from <a data-reference="eq:irradiance_linear" data-reference-type="ref+Label" href="installation-effects-by-daily-irradiance.html#eq:irradiance_linear">Equation 7</a>, where <span class="math inline">\(S_d\)</span> is the daily all-sky irradiation from NASA POWER at one point per location. Temperature is held at 15–21<sup></sup>C. The estimates use the household and date fixed-effects specification on the sample of <a class="xref-float" data-reference="fig:irradiance_bins" data-reference-type="ref+Label" href="installation-effects-by-daily-irradiance.html#fig:irradiance_bins">Figure A19</a>. The predictions vary only irradiance; they do not reflect local consumption, system design or tariffs.</p></div></details></figure></details>
+</section>
+<div class="cite-data" hidden=""><div class="cite-entry" data-key="ref-romano_exact_2005">
+Romano, Joseph P., and Michael Wolf. 2005a. <span>“Exact and <span>Approximate</span> <span>Stepdown</span> <span>Methods</span> for <span>Multiple</span> <span>Hypothesis</span> <span>Testing</span>.”</span> <em>Journal of the American Statistical Association</em> 100 (469): 94–108. <a href="https://www.jstor.org/stable/27590521">https://www.jstor.org/stable/27590521</a>.
+</div><div class="cite-entry" data-key="ref-romano_stepwise_2005">
+Romano, Joseph P., and Michael Wolf. 2005b. <span>“Stepwise <span>Multiple</span> <span>Testing</span> as <span>Formalized</span> <span>Data</span> <span>Snooping</span>.”</span> <em>Econometrica</em> 73 (4): 1237–82. <a href="https://www.jstor.org/stable/3598821">https://www.jstor.org/stable/3598821</a>.
+</div><div class="cite-entry" data-key="ref-romano_efficient_2016">
+Romano, Joseph P., and Michael Wolf. 2016. <span>“Efficient Computation of Adjusted p -Values for Resampling-Based Stepdown Multiple Testing.”</span> <em>Statistics &amp; Probability Letters</em> 113 (June): 38–40. <a href="https://doi.org/10.1016/j.spl.2016.02.012">https://doi.org/10.1016/j.spl.2016.02.012</a>.
+</div><div class="cite-entry" data-key="ref-department_for_energy_security_and_net_zero_green_2023">
+Department for Energy Security and Net Zero. 2023. <span>“Green <span>Book</span> Supplementary Guidance: Valuation of Energy Use and Greenhouse Gas Emissions for Appraisal.”</span> <a href="https://www.gov.uk/government/publications/valuation-of-energy-use-and-greenhouse-gas-emissions-for-appraisal">https://www.gov.uk/government/publications/valuation-of-energy-use-and-greenhouse-gas-emissions-for-appraisal</a>.
+</div><div class="cite-entry" data-key="ref-andres2026storage">
+Andrés-Cerezo, David, and Natalia Fabra. 2026. <span>“Storage and Renewable Energies: Friends or Foes?”</span> <em>The Economic Journal</em>, ueag048.
+</div><div class="cite-entry" data-key="ref-beppler_electricity_2021">
+Beppler, Ross, Matthew Oliver, and Daniel C. Matisoff. 2021. <span>“Electricity <span>Consumption</span> <span>Changes</span> <span>Following</span> <span>Solar</span> <span>Adoption</span>: <span>Testing</span> for a <span>Solar</span> <span>Rebound</span>.”</span> <em>Economic Inquiry</em>, July. <a href="https://doi.org/10.1111/ecin.13031">https://doi.org/10.1111/ecin.13031</a>.
+</div><div class="cite-entry" data-key="ref-oliver_microeconomics_2025">
+Oliver, Matthew E., Juan Moreno-Cruz, and Kenneth T. Gillingham. 2025. <span>“Microeconomics of the <span>Solar</span> <span>Rebound</span> <span>Under</span> <span>Net</span> <span>Metering</span>.”</span> <em>Journal of the Association of Environmental and Resource Economists</em> 12 (5): 1317–53. <a href="https://doi.org/10.1086/733484">https://doi.org/10.1086/733484</a>.
+</div><div class="cite-entry" data-key="ref-aydin_rebound_2023">
+Aydın, Erdal, Dirk Brounen, and Ahmet Ergün. 2023. <span>“The Rebound Effect of Solar Panel Adoption: <span>Evidence</span> from <span>Dutch</span> Households.”</span> <em>Energy Economics</em> 120 (April): 106645. <a href="https://doi.org/10.1016/j.eneco.2023.106645">https://doi.org/10.1016/j.eneco.2023.106645</a>.
+</div><div class="cite-entry" data-key="ref-qiu_quantifying_2019">
+Qiu, Yueming, Matthew E. Kahn, and Bo Xing. 2019. <span>“Quantifying the Rebound Effects of Residential Solar Panel Adoption.”</span> <em>Journal of Environmental Economics and Management</em> 96 (July): 310–41. <a href="https://doi.org/10.1016/j.jeem.2019.06.003">https://doi.org/10.1016/j.jeem.2019.06.003</a>.
+</div><div class="cite-entry" data-key="ref-bigler_magnitude_2025">
+Bigler, Patrick. 2025. <span>“Magnitude and Decomposition of the Solar Rebound: <span>Evidence</span> from <span>Swiss</span> Households.”</span> <em>Journal of Environmental Economics and Management</em> 133 (September): 103194. <a href="https://doi.org/10.1016/j.jeem.2025.103194">https://doi.org/10.1016/j.jeem.2025.103194</a>.
+</div></div></section></article><nav class="pager"><a class="prev" href="research-design.html"><small>Previous</small>Research design</a><a class="next" href="value-of-battery-in-addition-to-solar.html"><small>Next</small>Value of battery in addition to solar</a></nav></main>
+</body></html>

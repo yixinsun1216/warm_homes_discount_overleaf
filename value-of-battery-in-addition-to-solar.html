@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value of battery in addition to solar — The Impact of Residential Solar and Battery on Energy Demand and the Grid</title>
+<meta name="description" content="Rooftop solar and home batteries are widely proposed as a way to cut household energy bills and decarbonize the power sector, yet we lack causal evidence on their benefits to households, the grid, and society. We conducted a natural field experiment, randomly contacting low-income households from an">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.MathJax={tex:{tags:'ams'},chtml:{scale:0.95}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="assets/site.js"></script>
+</head><body>
+<header class="mobilebar"><button class="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open contents">☰</button>
+<a href="index.html">The Impact of Residential Solar and Battery on Energy Demand and the Grid</a></header>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="index.html">The Impact of Residential Solar and Battery on Energy Demand and the Grid</a>
+  
+  <p class="nav-label">Contents</p>
+  <ol class="nav"><li><a href="index.html"><span class="nav-title">Title &amp; abstract</span></a></li><li><a href="introduction.html"><span class="nav-num">1</span><span class="nav-title">Introduction</span></a></li><li><a href="research-design.html"><span class="nav-num">2</span><span class="nav-title">Research design</span></a></li><li><a href="results-value-of-solar-and-battery.html"><span class="nav-num">3</span><span class="nav-title">Results: value of solar and battery</span></a></li><li><a href="value-of-battery-in-addition-to-solar.html" class="active" aria-current="page"><span class="nav-num">4</span><span class="nav-title">Value of battery in addition to solar</span></a><ol class="nav-subs"><li><a href="#ssec:battery_strategy"><span class="nav-num">4.1</span>Empirical strategy</a></li><li><a href="#ssec:battery_results"><span class="nav-num">4.2</span>Results: battery installation showed significant extra value</a></li><li><a href="#ssec:battery_intraday"><span class="nav-num">4.3</span>Results: battery enable load shifting</a></li><li><a href="#ssec:tariff_mechanism"><span class="nav-num">4.4</span>Results: The role of tariff choice in battery-enabled load shifting</a></li></ol></li><li><a href="welfare-analysis.html"><span class="nav-num">5</span><span class="nav-title">Welfare analysis</span></a></li><li><a href="conclusions.html"><span class="nav-num">6</span><span class="nav-title">Conclusions</span></a></li></ol><p class="nav-label">Appendix</p><ol class="nav"><li><a href="figures-and-tables.html"><span class="nav-num">A</span><span class="nav-title">Figures and Tables</span></a></li><li><a href="installation-effects-by-daily-irradiance.html"><span class="nav-num">B</span><span class="nav-title">Installation effects by daily irradiance</span></a></li><li><a href="solar-generation-model-and-rebound-accounting.html"><span class="nav-num">C</span><span class="nav-title">Solar-generation model and rebound accounting</span></a></li><li><a href="levelized-costs-of-solar-electricity-and-battery-storage.html"><span class="nav-num">D</span><span class="nav-title">Levelized costs of solar electricity and battery storage</span></a></li><li><a href="incentive-compatible-willingness-to-pay-elicitation.html"><span class="nav-num">E</span><span class="nav-title">Incentive-compatible willingness-to-pay elicitation</span></a></li><li><a href="deviations-from-the-pre-analysis-plan.html"><span class="nav-num">F</span><span class="nav-title">Deviations from the Pre-Analysis Plan</span></a></li></ol><ol class="nav nav-end"><li><a href="references.html"><span class="nav-title">References</span></a></li></ol></nav>
+<div class="scrim"></div>
+<main class="content"><article class="prose"><section class="level1" data-number="4" id="sec:battery">
+<h1 data-number="4"><span class="header-section-number">4</span> Value of battery in addition to solar</h1>
+<p>A central question for policymakers designing solar subsidies is whether battery storage adds meaningful value beyond solar panels alone. Solar panels reduce grid imports during daylight hours, but without storage, surplus generation is exported immediately, and households remain fully reliant on grid imports overnight and during peak periods. Batteries can, in principle, capture daytime surplus for later use, enabling further reductions in grid dependence and allowing households to exploit time-of-use tariff structures. Yet few studies have been able to separately identify the marginal contribution of battery storage in a setting with credible counterfactuals.</p>
+<p>We exploited variation in who received solar-only versus solar-plus-battery to quantify the additional value of a battery. Every installation in the program was designed to include both technologies. A subset of households received solar panels without a battery because of property-level constraints outside their control (<a data-reference="sec:design" data-reference-type="ref+Label" href="research-design.html#sec:design">Section 2</a>). The battery manufacturer’s guidelines prohibited placement in direct sunlight, which ruled out properties where only a south-facing wall was available, and UK electrical installation regulations imposed placement requirements that some properties could not satisfy. 56 received only solar, without a battery.</p>
+<section class="level2" data-number="4.1" id="ssec:battery_strategy">
+<h2 data-number="4.1"><span class="header-section-number">4.1</span> Empirical strategy</h2>
+<p>A natural approach regresses outcomes on hardware-specific post-installation indicators with household and calendar-month fixed effects. Two features of our setting make this two-way fixed effects (TWFE) estimator unreliable. First, installation is staggered from July 2024 to March 2026, and the effect of installation varies sharply with the calendar month and plausibly with time since installation. In this setting, the TWFE estimator uses already-installed households as controls for later installers, and it averages group-specific effects with weights that need not be positive <span class="citation" data-cites="goodman-bacon_difference--differences_2021 de_chaisemartin_two-way_2020 sun_estimating_2021 callaway_difference--differences_2021 Borusyak2024">(<a class="cite" data-ref="ref-goodman-bacon_difference--differences_2021" href="references.html#ref-goodman-bacon_difference--differences_2021" role="doc-biblioref">Goodman-Bacon 2021</a>; <a class="cite" data-ref="ref-de_chaisemartin_two-way_2020" href="references.html#ref-de_chaisemartin_two-way_2020" role="doc-biblioref">Chaisemartin and D’Haultfœuille 2020</a>; <a class="cite" data-ref="ref-sun_estimating_2021" href="references.html#ref-sun_estimating_2021" role="doc-biblioref">L. Sun and Abraham 2021</a>; <a class="cite" data-ref="ref-callaway_difference--differences_2021" href="references.html#ref-callaway_difference--differences_2021" role="doc-biblioref">B. Callaway and Sant’Anna 2021</a>; <a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">Borusyak, Jaravel, and Spiess 2024</a>)</span>.</p>
+<p>Second, because battery feasibility depends on property characteristics, the two groups differ at baseline (<a class="appx-ref" data-reference="tab:bjs_balance_hardware" data-reference-type="ref+Label" data-target="tab:bjs_balance_hardware--inline" href="#tab:bjs_balance_hardware--inline">Table A17</a>). Solar-only households live in less valuable properties (£279,784 versus £319,857), have lower estimated annual consumption (3,565 versus 4,209 kWh), paid lower monthly bills before installation (£94.27 versus £106.52), and live in less energy-efficient homes. Most importantly, they received fewer panels (8.12 versus 9.25; <a class="appx-ref" data-reference="fig:bjs_hist_panels" data-reference-type="ref+Label" data-target="fig:bjs_hist_panels--inline" href="#fig:bjs_hist_panels--inline">Figure A12</a>).<span class="sn"><label class="sn-ref" for="sn-fn20"><sup>19</sup></label><input class="sn-toggle" id="sn-fn20" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">19</span><span class="sn-p">A joint test rejects equality of the pre-installation characteristics (<span class="math inline">\(p = 0.039\)</span>).</span></span></span></p><details class="appx-float" id="tab:bjs_balance_hardware--inline"><summary><span class="appx-tag">Table A17</span><span class="appx-title">Baseline characteristics of solar-only and solar-plus-battery households</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A17</span><span class="float-title">Baseline characteristics of solar-only and solar-plus-battery households</span></figcaption><div class="float-body"><div>
+<table>
+
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: center;">Solar only</th>
+<th style="text-align: center;">Solar + battery</th>
+<th style="text-align: center;">Difference</th>
+<th style="text-align: center;">N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Installed panels</td>
+<td class="num" style="text-align: center;">8.14</td>
+<td class="num" style="text-align: center;">9.24</td>
+<td class="num" style="text-align: center;">-1.10**</td>
+<td class="num" style="text-align: center;">629</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[3.39]</td>
+<td class="num" style="text-align: center;">[4.06]</td>
+<td class="num" style="text-align: center;">(0.48)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Property value (£)</td>
+<td class="num" style="text-align: center;">278,163.02</td>
+<td class="num" style="text-align: center;">319,080.46</td>
+<td class="num" style="text-align: center;">-40,917.44**</td>
+<td class="num" style="text-align: center;">628</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[112,943.46]</td>
+<td class="num" style="text-align: center;">[163,584.88]</td>
+<td class="num" style="text-align: center;">(16,470.81)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Estimated annual consumption (kWh)</td>
+<td class="num" style="text-align: center;">3,625.83</td>
+<td class="num" style="text-align: center;">4,176.14</td>
+<td class="num" style="text-align: center;">-550.31*</td>
+<td class="num" style="text-align: center;">608</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[2,195.60]</td>
+<td class="num" style="text-align: center;">[2,627.37]</td>
+<td class="num" style="text-align: center;">(324.63)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline imports, Mar–Apr 2024 (kWh)</td>
+<td class="num" style="text-align: center;">672.14</td>
+<td class="num" style="text-align: center;">786.44</td>
+<td class="num" style="text-align: center;">-114.30**</td>
+<td class="num" style="text-align: center;">629</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[372.93]</td>
+<td class="num" style="text-align: center;">[521.71]</td>
+<td class="num" style="text-align: center;">(54.06)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Pre-installation monthly bill (£)</td>
+<td class="num" style="text-align: center;">95.45</td>
+<td class="num" style="text-align: center;">106.04</td>
+<td class="num" style="text-align: center;">-10.59*</td>
+<td class="num" style="text-align: center;">629</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[44.50]</td>
+<td class="num" style="text-align: center;">[50.09]</td>
+<td class="num" style="text-align: center;">(6.26)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Octopus tenure (years)</td>
+<td class="num" style="text-align: center;">4.27</td>
+<td class="num" style="text-align: center;">4.32</td>
+<td class="num" style="text-align: center;">-0.05</td>
+<td class="num" style="text-align: center;">629</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[1.41]</td>
+<td class="num" style="text-align: center;">[1.52]</td>
+<td class="num" style="text-align: center;">(0.20)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Has smart meter</td>
+<td class="num" style="text-align: center;">0.79</td>
+<td class="num" style="text-align: center;">0.77</td>
+<td class="num" style="text-align: center;">0.02</td>
+<td class="num" style="text-align: center;">629</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.41]</td>
+<td class="num" style="text-align: center;">[0.42]</td>
+<td class="num" style="text-align: center;">(0.06)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Energy rating (A = 1, G = 7)</td>
+<td class="num" style="text-align: center;">4.28</td>
+<td class="num" style="text-align: center;">3.82</td>
+<td class="num" style="text-align: center;">0.46***</td>
+<td class="num" style="text-align: center;">441</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.86]</td>
+<td class="num" style="text-align: center;">[0.82]</td>
+<td class="num" style="text-align: center;">(0.14)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Joint test, excluding panels (<span class="math inline">\(p\)</span>-value)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">0.067</td>
+<td class="num" style="text-align: center;">430</td>
+</tr>
+<tr>
+<td style="text-align: left;">Joint test, including panels (<span class="math inline">\(p\)</span>-value)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">0.030</td>
+<td class="num" style="text-align: center;">430</td>
+</tr>
+<tr>
+<td style="text-align: left;">Households</td>
+<td class="num" style="text-align: center;">56</td>
+<td class="num" style="text-align: center;">573</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table compares the installed households with at least one post-installation month outside the rollout windows in the imputation sample. The first two columns report means, with standard deviations in brackets. The Difference column reports the solar-only minus solar-plus-battery difference from a regression of each characteristic on a solar-only indicator, with heteroskedasticity-robust standard errors in parentheses. N is the number of households with nonmissing values. Property value and energy rating are taken from the first nonmissing record for each account. Energy rating codes Energy Performance Certificate bands A to G as 1 to 7. Baseline imports sum imported electricity in March and April 2024. The pre-installation monthly bill averages all observed months before the installation month. The joint tests regress the solar-only indicator on all listed characteristics, with and without panel count, in households with complete data and report the <span class="math inline">\(p\)</span>-value of the robust Wald test.</p>
+</div></div></details></figure></details><details class="appx-float" id="fig:bjs_hist_panels--inline"><summary><span class="appx-tag">Figure A12</span><span class="appx-title">Installed-panel groups by installed hardware</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A12</span><span class="float-title">Installed-panel groups by installed hardware</span></figcaption><div class="float-body"><img alt="" loading="lazy" src="figures/bjs_paper_fig_hist_panels.png" style="width:80%"/></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>This figure shows the distribution of installed-panel groups among the 633 installed households in the imputation sample with a recorded panel count, separately for solar-only and solar-plus-battery installations. Bars report the share of households in each group; labels report the number of households. Panel counts of 0 and 33 are recoded to missing.</p></div></details></figure></details>
+<p>The difference in panel counts is the most consequential for this comparison, because generation mechanically scales with the number of panels. A raw comparison of the two groups would therefore attribute some of the effect of larger systems to the battery. As panel count is a realized characteristic of the installation, it cannot enter the untreated-outcome model as a control or be used for reweighting.</p>
+<section class="level4" id="imputation-estimator.">
+<h4> Imputation estimator.</h4>
+<p>We instead use the imputation estimator of <span class="citation" data-cites="Borusyak2024">Borusyak, Jaravel, and Spiess (<a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">2024</a>)</span> (BJS) to estimate treatment effects separately for solar-only and solar-plus-battery installations, and by panel count within each hardware type. Let <span class="math inline">\(\Omega_0\)</span> denote the untreated household-months: all months of never-installed households and the pre-installation months of installed households. Let <span class="math inline">\(\Omega_1\)</span> denote the installed household-months, including the month of installation. The estimator proceeds in three steps. First, we estimate a model of untreated outcomes using only observations in <span class="math inline">\(\Omega_0\)</span>: <span class="math display" id="eq:bjs_untreated">\[\tag{3}
+    Y_{it} = \alpha_{i,s(t)} + \lambda_t + \varepsilon_{it}, \qquad (i,t)\in\Omega_0,\]</span> where <span class="math inline">\(\alpha_{i,s(t)}\)</span> are household-by-season fixed effects, <span class="math inline">\(s(t)\)</span> indexes the season that month <span class="math inline">\(t\)</span> belongs to (December–February, March–May, June–August, September–November), and <span class="math inline">\(\lambda_t\)</span> are calendar-month fixed effects. Household-by-season effects allow each household’s untreated consumption to follow its own seasonal profile, for example because of electric heating. Second, for each installed observation we impute the untreated outcome and the household-month treatment effect: <span class="math display" id="eq:bjs_tau">\[\tag{4}
+    \hat\tau_{it} = Y_{it} - \hat\alpha_{i,s(t)} - \hat\lambda_t, \qquad (i,t)\in\Omega_1.\]</span> Third, we average the imputed effects. Let <span class="math inline">\(h\in\{S, SB\}\)</span> denote hardware (solar only or solar plus battery), <span class="math inline">\(g\)</span> one of four installed-panel groups (fewer than 6, 6–8, 9–11, and more than 11 panels), and <span class="math inline">\(m(t)\)</span> the calendar month of year. The annual effect for hardware <span class="math inline">\(h\)</span> in panel group <span class="math inline">\(g\)</span> is <span class="math display" id="eq:bjs_annual">\[\tag{5}
+    \hat\tau^{\mathrm{ann}}_{h,g} = \sum_{m=1}^{12}\frac{1}{N_{h,g,m}}\sum_{(i,t)\in\Omega_1:\,h_i=h,\,g_i=g,\,m(t)=m}\hat\tau_{it},\]</span> where <span class="math inline">\(N_{h,g,m}\)</span> is the number of installed observations in the cell. As in <a class="xref-float" data-reference="tab:iv_main" data-reference-type="ref+Label" href="results-value-of-solar-and-battery.html#tab:iv_main">Table 1</a>, summing the twelve month-of-year means gives every calendar month equal weight, whatever the timing of installations.</p>
+</section>
+<section class="level4" id="sample.">
+<h4> Sample.</h4>
+<p>The sample comprises the households that were deemed eligible after completing the initial screening form. Thus consists of two groups: (1) households that received an installation and (2) households were deemed eligible but did not ultimately receive an installation after further screening by the team, who we call ineligible households. Thus, the control group are not-yet-treated and never-treated households. We restrict controls to households that progressed this far in the program so that they resemble installers more closely than the full randomization frame does. Every hardware-by-panel-group cell is observed in all twelve calendar months, so each annual effect in <a data-reference="eq:bjs_annual" data-reference-type="ref+Label" href="#eq:bjs_annual">Equation 5</a> is defined without extrapolation across months.</p>
+</section>
+<section class="level4" id="identifying-assumptions.">
+<h4> Identifying assumptions.</h4>
+<p>The imputation estimator requires two assumptions. The first is parallel trends: absent installation, each household’s outcome equals its household-by-season level plus a calendar-month effect common to all households in the sample. The second is no anticipation: outcomes before installation are unaffected by the coming installation. Installation timing largely reflects random assignment to the first or second program year and installer scheduling, rather than household choice of a particular month. Following <span class="citation" data-cites="Borusyak2024">Borusyak, Jaravel, and Spiess (<a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">2024</a>)</span>, we test both assumptions separately from estimation. We regress untreated outcomes on indicators for each of the six months before installation, with the fixed effects in <a data-reference="eq:bjs_untreated" data-reference-type="ref+Label" href="#eq:bjs_untreated">Equation 3</a>, so the lead coefficients measure deviations relative to earlier untreated months.</p>
+<p>For bills, we do not reject that the six leads are jointly zero for solar-only households (<span class="math inline">\(p = 0.97\)</span>) or for solar-plus-battery households (<span class="math inline">\(p = 0.78\)</span>), nor that the two lead paths are equal (<span class="math inline">\(p = 0.96\)</span>). We do reject that the pre-installation deviation is unrelated to panel count (<span class="math inline">\(p = 0.004\)</span>). Each additional panel is associated with a £0.58 lower monthly bill over the six months before installation, or about £7 per year, which we take to be a very small deviation.<span class="sn"><label class="sn-ref" for="sn-fn21"><sup>20</sup></label><input class="sn-toggle" id="sn-fn21" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">20</span><span class="sn-p">The post-installation gradient is the annual through-origin slope of the imputed effects on panel count, which is £63.56 per panel per year for solar-plus-battery households and £39.27 for solar-only households. For net imports, the pre-installation panel-count deviation is not distinguishable from zero (<span class="math inline">\(p = 0.25\)</span>).</span></span></span></p>
+</section>
+<section class="level4" id="interpretation.">
+<h4> Interpretation.</h4>
+<p>Neither the battery nor the number of panels was randomly assigned. The battery increment therefore measures the difference between the installation effects of solar-plus-battery and solar-only households with the same panel mix. The increment equals the causal effect of a battery only if, holding panel count fixed, the effect of solar alone would have been the same in both groups, so that solar-only households save what solar-plus-battery households would have saved without their battery. The balance table suggests caution, as the solar-only households differ in consumption, property value, and energy efficiency. The incremental value of the battery also includes any behavior the battery enables, such as switching to a time-of-use or export tariff.</p>
+</section>
+</section>
+<section class="level2" data-number="4.2" id="ssec:battery_results">
+<h2 data-number="4.2"><span class="header-section-number">4.2</span> Results: battery installation showed significant extra value</h2>
+<p>After installation, bills, imports, net imports, and procurement costs dropped sharply across all groups (<a class="appx-ref" data-reference="tab:bjs_annual_att_by_group" data-reference-type="ref+Label" data-target="tab:bjs_annual_att_by_group--inline" href="#tab:bjs_annual_att_by_group--inline">Table A18</a>). To account for heterogeneity by seasonality, our annual estimates aggregated month-of-year effects rather than averaging over event time. To estimate the solar-only estimates, we weighted each panel-size estimate by that group’s share in the solar-plus-battery sample. This gives an aggregate estimate that is more comparable to the estimate for the solar-plus-battery group.</p><details class="appx-float" id="tab:bjs_annual_att_by_group--inline"><summary><span class="appx-tag">Table A18</span><span class="appx-title">Annual imputation estimates by installed hardware and installed-panel group</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A18</span><span class="float-title">Annual imputation estimates by installed hardware and installed-panel group</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Imports</td>
+<td style="text-align: center;">Net imports</td>
+<td style="text-align: center;">Bills</td>
+<td style="text-align: center;">Procurement cost</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(kWh/year)</td>
+<td style="text-align: center;">(kWh/year)</td>
+<td style="text-align: center;">(£/year)</td>
+<td style="text-align: center;">(£/year)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+<td class="num" style="text-align: center;">(4)</td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: left;"><em>Panel A. Solar only</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">Fewer than 6</td>
+<td class="num" style="text-align: center;">-1,196.47</td>
+<td class="num" style="text-align: center;">-2,116.23</td>
+<td class="num" style="text-align: center;">-369.55</td>
+<td class="num" style="text-align: center;">-266.14</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(113.36)</td>
+<td class="num" style="text-align: center;">(76.76)</td>
+<td class="num" style="text-align: center;">(31.83)</td>
+<td class="num" style="text-align: center;">(29.49)</td>
+</tr>
+<tr>
+<td style="text-align: left;">–8</td>
+<td class="num" style="text-align: center;">-406.31</td>
+<td class="num" style="text-align: center;">-1,845.88</td>
+<td class="num" style="text-align: center;">-291.23</td>
+<td class="num" style="text-align: center;">-141.34</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(122.76)</td>
+<td class="num" style="text-align: center;">(86.66)</td>
+<td class="num" style="text-align: center;">(23.23)</td>
+<td class="num" style="text-align: center;">(18.37)</td>
+</tr>
+<tr>
+<td style="text-align: left;">–11</td>
+<td class="num" style="text-align: center;">-1,038.68</td>
+<td class="num" style="text-align: center;">-2,197.05</td>
+<td class="num" style="text-align: center;">-455.34</td>
+<td class="num" style="text-align: center;">-252.95</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(267.99)</td>
+<td class="num" style="text-align: center;">(281.44)</td>
+<td class="num" style="text-align: center;">(70.66)</td>
+<td class="num" style="text-align: center;">(56.64)</td>
+</tr>
+<tr>
+<td style="text-align: left;">More than 11</td>
+<td class="num" style="text-align: center;">-662.40</td>
+<td class="num" style="text-align: center;">-2,892.14</td>
+<td class="num" style="text-align: center;">-357.15</td>
+<td class="num" style="text-align: center;">-256.14</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(50.26)</td>
+<td class="num" style="text-align: center;">(50.27)</td>
+<td class="num" style="text-align: center;">(11.18)</td>
+<td class="num" style="text-align: center;">(8.50)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Solar + battery panel mix</td>
+<td class="num" style="text-align: center;">-753.62</td>
+<td class="num" style="text-align: center;">-2,277.38</td>
+<td class="num" style="text-align: center;">-357.76</td>
+<td class="num" style="text-align: center;">-220.70</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(96.34)</td>
+<td class="num" style="text-align: center;">(122.20)</td>
+<td class="num" style="text-align: center;">(26.37)</td>
+<td class="num" style="text-align: center;">(19.28)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Fewer than 6</td>
+<td class="num" style="text-align: center;">-564.24</td>
+<td class="num" style="text-align: center;">-1,198.15</td>
+<td class="num" style="text-align: center;">-310.49</td>
+<td class="num" style="text-align: center;">-96.78</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(193.23)</td>
+<td class="num" style="text-align: center;">(190.16)</td>
+<td class="num" style="text-align: center;">(43.82)</td>
+<td class="num" style="text-align: center;">(49.76)</td>
+</tr>
+<tr>
+<td style="text-align: left;">–8</td>
+<td class="num" style="text-align: center;">-940.53</td>
+<td class="num" style="text-align: center;">-2,205.82</td>
+<td class="num" style="text-align: center;">-483.95</td>
+<td class="num" style="text-align: center;">-266.46</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(121.41)</td>
+<td class="num" style="text-align: center;">(119.02)</td>
+<td class="num" style="text-align: center;">(24.71)</td>
+<td class="num" style="text-align: center;">(25.47)</td>
+</tr>
+<tr>
+<td style="text-align: left;">–11</td>
+<td class="num" style="text-align: center;">-1,477.79</td>
+<td class="num" style="text-align: center;">-3,003.12</td>
+<td class="num" style="text-align: center;">-688.52</td>
+<td class="num" style="text-align: center;">-479.70</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(194.30)</td>
+<td class="num" style="text-align: center;">(214.82)</td>
+<td class="num" style="text-align: center;">(51.83)</td>
+<td class="num" style="text-align: center;">(49.16)</td>
+</tr>
+<tr>
+<td style="text-align: left;">More than 11</td>
+<td class="num" style="text-align: center;">-1,810.82</td>
+<td class="num" style="text-align: center;">-4,286.43</td>
+<td class="num" style="text-align: center;">-906.70</td>
+<td class="num" style="text-align: center;">-597.75</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(196.81)</td>
+<td class="num" style="text-align: center;">(213.61)</td>
+<td class="num" style="text-align: center;">(38.02)</td>
+<td class="num" style="text-align: center;">(78.64)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Solar + battery panel mix</td>
+<td class="num" style="text-align: center;">-1,236.59</td>
+<td class="num" style="text-align: center;">-2,797.56</td>
+<td class="num" style="text-align: center;">-618.37</td>
+<td class="num" style="text-align: center;">-375.99</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(99.14)</td>
+<td class="num" style="text-align: center;">(116.14)</td>
+<td class="num" style="text-align: center;">(24.31)</td>
+<td class="num" style="text-align: center;">(31.32)</td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports annual imputation estimates <span class="citation" data-cites="Borusyak2024">(<a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">Borusyak, Jaravel, and Spiess 2024</a>)</span> of the effect of installation, by installed hardware and installed-panel group (<a data-reference="eq:bjs_annual" data-reference-type="ref+Label" href="#eq:bjs_annual">Equation 5</a>). The untreated-outcome model includes household-by-season and calendar-month fixed effects and is estimated on never-installed and not-yet-installed household-months of ineligible households. Each annual effect sums the twelve month-of-year means of the imputed household-month effects. The “Solar + battery panel mix” rows weight the four panel-group effects by the share of solar-plus-battery households in each group (18.5, 31.9, 19.7, and 29.8 percent). Procurement cost is the retailer’s unit-rate and standing-cost procurement measure. Standard errors, in parentheses, use the conservative imputation variance estimator of <span class="citation" data-cites="Borusyak2024">Borusyak, Jaravel, and Spiess (<a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">2024</a>)</span>, clustered by household.</p>
+</div></div></details></figure></details>
+<p>We find that solar-only installations reduce annual bills by £357.76, while solar-plus-battery installations reduce them by £618.37 (<a class="appx-ref" data-reference="tab:bjs_aggregate" data-reference-type="ref+label" data-target="tab:bjs_aggregate--inline" href="#tab:bjs_aggregate--inline">Table A19</a>). The implied battery increment is therefore £260.61, equivalent to 21.8% of the annual bill of never-installed households (<a class="appx-ref" data-reference="tab:bjs_aggregate" data-reference-type="ref+Label" data-target="tab:bjs_aggregate--inline" href="#tab:bjs_aggregate--inline">Table A19</a>, Columns 3–5).<span class="sn"><label class="sn-ref" for="sn-fn22"><sup>21</sup></label><input class="sn-toggle" id="sn-fn22" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">21</span><span class="sn-p">We also report the TWFE estimates in <a class="appx-ref" data-reference="tab:bjs_aggregate" data-reference-type="ref+Label" data-target="tab:bjs_aggregate--inline" href="#tab:bjs_aggregate--inline">Table A19</a>. The difference between the solar-plus-battery and inverse-propensity-weighted solar-only estimates is £203.79, which is smaller than the corresponding BJS estimate.</span></span></span> The battery increment is 483 kWh for annual imports, 520 kWh for net imports, and £155.30 for procurement costs. We also report TWFE estimates and estimates that reweight solar-only households to match solar-plus-battery households on baseline property value, estimated annual consumption, and panel count. Both approaches yield magnitudes similar to those of the BJS estimates. (<a class="appx-ref" data-reference="tab:bjs_aggregate" data-reference-type="ref+label" data-target="tab:bjs_aggregate--inline" href="#tab:bjs_aggregate--inline">Table A19</a>, Columns 6-8).</p><details class="appx-float" id="tab:bjs_aggregate--inline"><summary><span class="appx-tag">Table A19</span><span class="appx-title">Aggregate annual effects of solar-only and solar-plus-battery installation: imputation and TWFE estimates</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A19</span><span class="float-title">Aggregate annual effects of solar-only and solar-plus-battery installation: imputation and TWFE estimates</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td colspan="4" style="text-align: center;">BJS imputation</td>
+<td colspan="3" style="text-align: center;">TWFE</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Control mean</td>
+<td style="text-align: center;">Solar only</td>
+<td style="text-align: center;">Solar only, S+B mix</td>
+<td style="text-align: center;">Solar + battery</td>
+<td style="text-align: center;">Battery increment</td>
+<td style="text-align: center;">Solar only</td>
+<td style="text-align: center;">Solar only, IPW</td>
+<td style="text-align: center;">Solar + battery</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+<td class="num" style="text-align: center;">(4)</td>
+<td class="num" style="text-align: center;">(5)</td>
+<td class="num" style="text-align: center;">(6)</td>
+<td class="num" style="text-align: center;">(7)</td>
+<td class="num" style="text-align: center;">(8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bills (£/year)</td>
+<td class="num" style="text-align: center;">1,195.60</td>
+<td class="num" style="text-align: center;">-367.74</td>
+<td class="num" style="text-align: center;">-357.76</td>
+<td class="num" style="text-align: center;">-618.37</td>
+<td class="num" style="text-align: center;">-260.61</td>
+<td class="num" style="text-align: center;">-364.51</td>
+<td class="num" style="text-align: center;">-388.03</td>
+<td class="num" style="text-align: center;">-591.82</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">(30.73)</td>
+<td class="num" style="text-align: center;">(26.37)</td>
+<td class="num" style="text-align: center;">(24.31)</td>
+<td class="num" style="text-align: center;">(36.21)</td>
+<td class="num" style="text-align: center;">(44.50)</td>
+<td class="num" style="text-align: center;">(54.71)</td>
+<td class="num" style="text-align: center;">(23.15)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Net imports (kWh/year)</td>
+<td class="num" style="text-align: center;">4,218.60</td>
+<td class="num" style="text-align: center;">-2,175.22</td>
+<td class="num" style="text-align: center;">-2,277.38</td>
+<td class="num" style="text-align: center;">-2,797.56</td>
+<td class="num" style="text-align: center;">-520.18</td>
+<td class="num" style="text-align: center;">-2,115.15</td>
+<td class="num" style="text-align: center;">-2,233.20</td>
+<td class="num" style="text-align: center;">-2,665.61</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">(134.30)</td>
+<td class="num" style="text-align: center;">(122.20)</td>
+<td class="num" style="text-align: center;">(116.14)</td>
+<td class="num" style="text-align: center;">(167.91)</td>
+<td class="num" style="text-align: center;">(228.29)</td>
+<td class="num" style="text-align: center;">(257.30)</td>
+<td class="num" style="text-align: center;">(111.81)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Imports (kWh/year)</td>
+<td class="num" style="text-align: center;">4,219.23</td>
+<td class="num" style="text-align: center;">-862.15</td>
+<td class="num" style="text-align: center;">-753.62</td>
+<td class="num" style="text-align: center;">-1,236.59</td>
+<td class="num" style="text-align: center;">-482.97</td>
+<td class="num" style="text-align: center;">-855.45</td>
+<td class="num" style="text-align: center;">-935.85</td>
+<td class="num" style="text-align: center;">-1,194.90</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">(108.71)</td>
+<td class="num" style="text-align: center;">(96.34)</td>
+<td class="num" style="text-align: center;">(99.14)</td>
+<td class="num" style="text-align: center;">(136.24)</td>
+<td class="num" style="text-align: center;">(153.06)</td>
+<td class="num" style="text-align: center;">(170.86)</td>
+<td class="num" style="text-align: center;">(93.99)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Procurement cost (£/year)</td>
+<td class="num" style="text-align: center;">1,046.18</td>
+<td class="num" style="text-align: center;">-227.66</td>
+<td class="num" style="text-align: center;">-220.70</td>
+<td class="num" style="text-align: center;">-375.99</td>
+<td class="num" style="text-align: center;">-155.30</td>
+<td class="num" style="text-align: center;">-229.61</td>
+<td class="num" style="text-align: center;">-236.45</td>
+<td class="num" style="text-align: center;">-353.25</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">(23.45)</td>
+<td class="num" style="text-align: center;">(19.28)</td>
+<td class="num" style="text-align: center;">(31.32)</td>
+<td class="num" style="text-align: center;">(36.94)</td>
+<td class="num" style="text-align: center;">(34.80)</td>
+<td class="num" style="text-align: center;">(39.63)</td>
+<td class="num" style="text-align: center;">(29.28)</td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports annual effects of installation by installed hardware. Column (1) reports the annual mean outcome among never-installed ineligible households, formed by averaging outcomes within each calendar month of year and summing the twelve means, as the annual effects are. Columns (2)–(5) report imputation estimates <span class="citation" data-cites="Borusyak2024">(<a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">Borusyak, Jaravel, and Spiess 2024</a>)</span> with household-by-season and calendar-month fixed effects in the untreated-outcome model, using never-installed and not-yet-installed household-months as controls. Column (2) averages over all solar-only households. Column (3) weights solar-only panel-group effects by the solar-plus-battery panel-group shares, and Column (4) applies the same shares to solar-plus-battery panel-group effects. Column (5) equals Column (4) minus Column (3). Columns (6)–(8) report TWFE estimates from a regression of each outcome on hardware-specific post-installation indicators interacted with month-of-year indicators, with household and calendar-month fixed effects. Column (7) weights solar-only households by the density ratio from a logit of solar-plus-battery status on property value, baseline estimated annual consumption, and panel count; means of these covariates are reported in <a class="appx-ref" data-reference="tab:balance_solar" data-reference-type="ref" data-target="tab:balance_solar--inline" href="#tab:balance_solar--inline">A20</a>. Annual TWFE effects sum the twelve month-of-year coefficients. Standard errors, in parentheses, are clustered by household; for the imputation estimates they use the conservative variance estimator of <span class="citation" data-cites="Borusyak2024">Borusyak, Jaravel, and Spiess (<a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">2024</a>)</span>, and for TWFE they account for the covariance among the twelve monthly coefficients.</p>
+</div></div></details></figure></details><details class="appx-float" id="tab:balance_solar--inline"><summary><span class="appx-tag">Table A20</span><span class="appx-title">Covariate balance between solar-only and solar-plus-battery installations</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A20</span><span class="float-title">Covariate balance between solar-only and solar-plus-battery installations</span></figcaption><div class="float-body"><div>
+<table>
+
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: right;">Solar</th>
+<th style="text-align: right;">Solar+Battery</th>
+<th style="text-align: right;">Difference</th>
+<th style="text-align: right;">Weighted Solar</th>
+<th style="text-align: right;">Weighted Solar+Battery</th>
+<th style="text-align: right;">Weighted Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Property value (£)</td>
+<td class="num" style="text-align: right;">274898.84</td>
+<td class="num" style="text-align: right;">317518.70</td>
+<td class="num" style="text-align: right;">42619.86</td>
+<td class="num" style="text-align: right;">300952.96</td>
+<td class="num" style="text-align: right;">317518.70</td>
+<td class="num" style="text-align: right;">16565.74</td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline EAC (kWh)</td>
+<td class="num" style="text-align: right;">3609.01</td>
+<td class="num" style="text-align: right;">4174.71</td>
+<td class="num" style="text-align: right;">565.70</td>
+<td class="num" style="text-align: right;">3958.72</td>
+<td class="num" style="text-align: right;">4174.71</td>
+<td class="num" style="text-align: right;">215.99</td>
+</tr>
+<tr>
+<td style="text-align: left;">Number of panels</td>
+<td class="num" style="text-align: right;">7.94</td>
+<td class="num" style="text-align: right;">9.33</td>
+<td class="num" style="text-align: right;">1.39</td>
+<td class="num" style="text-align: right;">8.88</td>
+<td class="num" style="text-align: right;">9.33</td>
+<td class="num" style="text-align: right;">0.45</td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table compares the three covariates used in the inverse-propensity-score weighting model used in estimating <a class="appx-ref" data-reference="tab:bjs_aggregate" data-reference-type="ref+Label" data-target="tab:bjs_aggregate--inline" href="#tab:bjs_aggregate--inline">Table A19</a>. The unweighted columns report group means and the solar-plus-battery-minus-Solar difference. The weighted columns apply the Solar-to-solar-plus-battery density-ratio weights to Solar households and weight solar-plus-battery households by one. Missing property value and baseline consumption are replaced with installed-sample medians, and missing panel counts with the installed-sample mean.</p>
+</div></div></details></figure></details>
+<p>The BJS estimates differ from the LATEs in <a class="xref-float" data-reference="tab:iv_main" data-reference-type="ref+Label" href="results-value-of-solar-and-battery.html#tab:iv_main">Table 1</a> in both target and assumptions. They average over all installers rather than compliers, and they rely on parallel trends across installation dates rather than on randomized encouragement. We therefore continue to treat the LATEs as our estimates of the overall effect of installation, and we use the imputation estimator only to compare hardware types.</p>
+<section class="level4" id="rebound">
+<h4> Rebound:</h4>
+<p>Having a battery is also associated with less rebound. Using the methodology described in <a data-reference="ssec:rebound" data-reference-type="ref+Label" href="results-value-of-solar-and-battery.html#ssec:rebound">Section 3.5</a>, we computed the consumption increase as modeled solar generation plus the change in net imports, minus battery losses, and defined rebound as this increase divided by generation. Weighted to the distribution of solar-plus-battery panel sizes, solar-only households increased consumption by 809 kWh per year, a rebound of 24.5%. Solar-plus-battery households increased consumption by 347–453 kWh, a rebound of 10.0%–13.1%, across the two battery-loss scenarios.<span class="sn"><label class="sn-ref" for="sn-fn23"><sup>22</sup></label><input class="sn-toggle" id="sn-fn23" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">22</span><span class="sn-p">Note that these exceed the pooled IV estimate in <a data-reference="ssec:rebound" data-reference-type="ref+Label" href="results-value-of-solar-and-battery.html#ssec:rebound">Section 3.5</a> because the BJS net-import reductions are smaller than the IV estimate for compliers. We keep the IV analysis as our main estimate.</span></span></span> Because hardware was not randomly assigned, we treat this difference as suggestive.</p>
+</section>
+</section>
+<section class="level2" data-number="4.3" id="ssec:battery_intraday">
+<h2 data-number="4.3"><span class="header-section-number">4.3</span> Results: battery enable load shifting</h2>
+<p>Beyond total demand, we next examine how batteries affect consumption throughout the day, which is central to their potential to support the grid. We use half-hourly smart-meter data to examine how batteries reshape within-day consumption and export profiles. Specifically, we estimate separate BJS effects for each half-hour of the day among customers who had smart meters at baseline and therefore had half-hourly data throughout the study period. For exports, we balance the panel by assigning zero to unobserved household–half-hour cells.</p>
+<p><a class="xref-float" data-reference="fig:bjs_intraday_hardware" data-reference-type="ref+Label" href="#fig:bjs_intraday_hardware">Figure 6</a> presents the results, weighting the solar-only BJS estimates by the panel-size distribution of the solar-plus-battery group to make the two estimates more comparable. Panel (a) shows that imports fell during daylight hours for both groups, with larger reductions for solar-plus-battery customers. Solar-plus-battery customers showed increased overnight imports, consistent with battery charging during off-peak periods, and larger reductions during the evening peak, consistent with battery discharge substituting for grid imports when prices were highest.</p>
+<p>Importantly, solar-plus-battery groups showed a much larger decrease in peak hour imports. The estimated peak-import reduction was 0.115 kW for solar only and 0.385 kW for solar plus battery, more than three times as large. The battery increment was 0.269 kW (<a class="appx-ref" data-reference="tab:bjs_intraday_peak" data-reference-type="ref+Label" data-target="tab:bjs_intraday_peak--inline" href="#tab:bjs_intraday_peak--inline">Table A21</a>, <a class="xref-float" data-reference="fig:bjs_intraday_hardware" data-reference-type="ref+Label" href="#fig:bjs_intraday_hardware">Figure 6</a>).</p><details class="appx-float" id="tab:bjs_intraday_peak--inline"><summary><span class="appx-tag">Table A21</span><span class="appx-title">Solar-only and solar-plus-battery effects during the 16:00–20:00 peak</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A21</span><span class="float-title">Solar-only and solar-plus-battery effects during the 16:00–20:00 peak</span></figcaption><div class="float-body"><table>
+
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td colspan="4" style="text-align: center;">BJS imputation</td>
+<td colspan="3" style="text-align: center;">TWFE</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Control mean</td>
+<td style="text-align: center;">Solar only</td>
+<td style="text-align: center;">Solar only, S+B mix</td>
+<td style="text-align: center;">Solar + battery</td>
+<td style="text-align: center;">Battery increment</td>
+<td style="text-align: center;">Solar only</td>
+<td style="text-align: center;">Solar only, IPW</td>
+<td style="text-align: center;">Solar + battery</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+<td class="num" style="text-align: center;">(4)</td>
+<td class="num" style="text-align: center;">(5)</td>
+<td class="num" style="text-align: center;">(6)</td>
+<td class="num" style="text-align: center;">(7)</td>
+<td class="num" style="text-align: center;">(8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Imports (kW)</td>
+<td class="num" style="text-align: center;">0.708</td>
+<td class="num" style="text-align: center;">-0.107</td>
+<td class="num" style="text-align: center;">-0.115</td>
+<td class="num" style="text-align: center;">-0.385</td>
+<td class="num" style="text-align: center;">-0.269</td>
+<td class="num" style="text-align: center;">-0.098</td>
+<td class="num" style="text-align: center;">-0.109</td>
+<td class="num" style="text-align: center;">-0.379</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">(0.030)</td>
+<td class="num" style="text-align: center;">(0.035)</td>
+<td class="num" style="text-align: center;">(0.017)</td>
+<td class="num" style="text-align: center;">(0.038)</td>
+<td class="num" style="text-align: center;">(0.029)</td>
+<td class="num" style="text-align: center;">(0.043)</td>
+<td class="num" style="text-align: center;">(0.015)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Exports (kW)</td>
+<td class="num" style="text-align: center;">0.001</td>
+<td class="num" style="text-align: center;">0.102</td>
+<td class="num" style="text-align: center;">0.130</td>
+<td class="num" style="text-align: center;">0.250</td>
+<td class="num" style="text-align: center;">0.120</td>
+<td class="num" style="text-align: center;">0.081</td>
+<td class="num" style="text-align: center;">0.114</td>
+<td class="num" style="text-align: center;">0.205</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">(0.016)</td>
+<td class="num" style="text-align: center;">(0.025)</td>
+<td class="num" style="text-align: center;">(0.016)</td>
+<td class="num" style="text-align: center;">(0.029)</td>
+<td class="num" style="text-align: center;">(0.019)</td>
+<td class="num" style="text-align: center;">(0.028)</td>
+<td class="num" style="text-align: center;">(0.015)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Net imports (kW)</td>
+<td class="num" style="text-align: center;">0.708</td>
+<td class="num" style="text-align: center;">-0.208</td>
+<td class="num" style="text-align: center;">-0.245</td>
+<td class="num" style="text-align: center;">-0.634</td>
+<td class="num" style="text-align: center;">-0.389</td>
+<td class="num" style="text-align: center;">-0.179</td>
+<td class="num" style="text-align: center;">-0.224</td>
+<td class="num" style="text-align: center;">-0.584</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">(0.035)</td>
+<td class="num" style="text-align: center;">(0.046)</td>
+<td class="num" style="text-align: center;">(0.023)</td>
+<td class="num" style="text-align: center;">(0.051)</td>
+<td class="num" style="text-align: center;">(0.037)</td>
+<td class="num" style="text-align: center;">(0.054)</td>
+<td class="num" style="text-align: center;">(0.022)</td>
+</tr>
+</tbody>
+</table></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="minipage">
+<p>Outcomes are mean power (kW) over the eight half-hours beginning at 16:00 through 19:30. BJS uses household-by-season and calendar-week fixed effects, never-installed and not-yet-installed controls, and equally weighted month-of-year effects. The sample is restricted to baseline-smart-meter households satisfying the March–April 2024 billing-baseline requirement and complete weekly import profiles. The solar-only common-mix estimate targets the solar-plus-battery panel distribution in this smart-meter sample; these shares are treated as fixed. Parentheses report household-clustered standard errors, including estimation error in imputed untreated outcomes and covariance across peak hours. Weekly cohort-by-horizon recentering cells are sparse, so displayed BJS standard errors recenter within hardware-by-panel group; the weekly alternative is saved separately. The hardware comparison requires additional assumptions for a causal interpretation. TWFE columns are included as estimator comparisons. The ratio of peak-import point estimates is not a ratio of total system benefits.</p>
+</div></div></details></figure></details>
+<p>Panel (b) shows that both groups increased exports during daylight hours. Solar-only exports rose earlier and peaked around midday, whereas solar-plus-battery exports were shifted later into the afternoon and early evening. The corresponding net-import reductions were 0.245 and 0.634 kW (<a class="appx-ref" data-reference="tab:bjs_intraday_peak" data-reference-type="ref+Label" data-target="tab:bjs_intraday_peak--inline" href="#tab:bjs_intraday_peak--inline">Table A21</a>, <a class="xref-float" data-reference="fig:bjs_intraday_hardware" data-reference-type="ref+Label" href="#fig:bjs_intraday_hardware">Figure 6</a>). Together with the import profile, this pattern is consistent with batteries changing the timing of grid exchange: solar-plus-battery households imported more overnight, imported less during the day and evening peak, and exported later in the day.</p>
+<figure class="float float-figure" id="fig:bjs_intraday_hardware"><figcaption class="float-head"><span class="float-label">Figure 6</span><span class="float-title">Intraday effects of installation, by hardware</span></figcaption><div class="float-body"><div class="panel-row"><figure data-row="0" data-w="49" style="width:49%">
+<img alt="" loading="lazy" src="figures/bjs_intraday_hardware_import.png"/>
+<figcaption>Imports</figcaption>
+</figure><figure data-row="0" data-w="49" style="width:49%">
+<img alt="" loading="lazy" src="figures/bjs_intraday_hardware_export.png"/>
+<figcaption>Exports</figcaption>
+</figure></div></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>The figure reports BJS estimates of installation effects on mean electricity imports and exports in kWh per half-hour. Solar-only effects are standardized to the panel-count distribution of solar-plus-battery installers. The baseline-smart-meter, ineligible sample includes never-installed and not-yet-installed controls and requires complete weekly import profiles. The untreated-outcome model includes household-by-season and calendar-week fixed effects. Shaded ribbons are pointwise 95% intervals, clustered by household and recentered by hardware and panel group. The gray band highlights the 16:00–20:00 peak and extends from 15:45 to 20:15 for display. Hardware and panel count were not randomized; a causal interpretation of the hardware comparison requires the additional assumptions described in the text.</p></div></details></figure>
+</section>
+<section class="level2" data-number="4.4" id="ssec:tariff_mechanism">
+<h2 data-number="4.4"><span class="header-section-number">4.4</span> Results: The role of tariff choice in battery-enabled load shifting</h2>
+<p>As discussed in <a data-reference="ssec:tariff_switching" data-reference-type="ref+label" href="results-value-of-solar-and-battery.html#ssec:tariff_switching">Section 3.4</a>, the retailer offered, in addition to flat tariffs, a time-of-use tariff and a managed charging tariff (<a class="xref-float" data-reference="fig:tariff_explainer" data-reference-type="ref+label" href="results-value-of-solar-and-battery.html#fig:tariff_explainer">Figure 5</a>). Importantly, the time-of-use tariff and managed charging were only available to customers with a battery in addition to solar. A battery thus lets a household respond to time-varying prices, and <a data-reference="ssec:tariff_switching" data-reference-type="ref+Label" href="results-value-of-solar-and-battery.html#ssec:tariff_switching">Section 3.4</a> showed that installation induced many customers to switch onto ToU and managed-control tariffs. We next examined how much of the observed reduction was associated with the hardware itself and how much was associated with moving onto tariffs that rewarded intraday load shifting.</p>
+<p>We continue to use the imputation estimator of <span class="citation" data-cites="Borusyak2024">Borusyak, Jaravel, and Spiess (<a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">2024</a>)</span> (BJS), described in <a data-reference="ssec:battery_strategy" data-reference-type="ref+Label" href="#ssec:battery_strategy">Section 4.1</a>. We averaged the imputed household-month effects by hardware and, for solar-plus-battery households, by the import tariff the household was on in that month: non-solar, ToU, or managed control. Households that switched tariff contribute to each group in the months they were on it. <a class="appx-ref" data-reference="tab:tariff_mechanism_did" data-reference-type="ref+Label" data-target="tab:tariff_mechanism_did--inline" href="#tab:tariff_mechanism_did--inline">Table A22</a> reports the effect of installation for each of the four groups. As in <a class="appx-ref" data-reference="tab:bjs_aggregate" data-reference-type="ref+Label" data-target="tab:bjs_aggregate--inline" href="#tab:bjs_aggregate--inline">Table A19</a>, the solar-only effect is standardized to the panel mix of solar-plus-battery households.</p><details class="appx-float" id="tab:tariff_mechanism_did--inline"><summary><span class="appx-tag">Table A22</span><span class="appx-title">Tariff-specific changes after solar and battery installation</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A22</span><span class="float-title">Tariff-specific changes after solar and battery installation</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td colspan="4" style="text-align: center;">Monthly estimates</td>
+<td colspan="4" style="text-align: center;">Annual estimates</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dependent Variable</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net import kWh</td>
+<td style="text-align: center;">Bill (£)</td>
+<td style="text-align: center;">Procurement cost (£)</td>
+<td style="text-align: center;">Import kWh</td>
+<td style="text-align: center;">Net import kWh</td>
+<td style="text-align: center;">Bill (£)</td>
+<td style="text-align: center;">Procurement cost (£)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model:</td>
+<td class="num" style="text-align: center;">(1)</td>
+<td class="num" style="text-align: center;">(2)</td>
+<td class="num" style="text-align: center;">(3)</td>
+<td class="num" style="text-align: center;">(4)</td>
+<td class="num" style="text-align: center;">(5)</td>
+<td class="num" style="text-align: center;">(6)</td>
+<td class="num" style="text-align: center;">(7)</td>
+<td class="num" style="text-align: center;">(8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Solar only (S+B panel mix)</td>
+<td class="num" style="text-align: center;">-67.65<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-210.58<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-32.81<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-20.32<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-753.62<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-2,277.38<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-357.76<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-220.70<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(7.84)</td>
+<td class="num" style="text-align: center;">(11.62)</td>
+<td class="num" style="text-align: center;">(2.23)</td>
+<td class="num" style="text-align: center;">(1.50)</td>
+<td class="num" style="text-align: center;">(96.34)</td>
+<td class="num" style="text-align: center;">(122.20)</td>
+<td class="num" style="text-align: center;">(26.37)</td>
+<td class="num" style="text-align: center;">(19.28)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Solar + battery, non-solar tariff</td>
+<td class="num" style="text-align: center;">-118.72<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-241.72<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-51.32<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-32.18<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-1,291.79<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-2,548.34<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-562.48<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-349.28<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(9.57)</td>
+<td class="num" style="text-align: center;">(11.72)</td>
+<td class="num" style="text-align: center;">(2.35)</td>
+<td class="num" style="text-align: center;">(2.11)</td>
+<td class="num" style="text-align: center;">(120.48)</td>
+<td class="num" style="text-align: center;">(139.08)</td>
+<td class="num" style="text-align: center;">(28.50)</td>
+<td class="num" style="text-align: center;">(26.41)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Solar + battery, ToU</td>
+<td class="num" style="text-align: center;">-119.16<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-319.12<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-61.95<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-32.46<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-1,180.69<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-3,132.21<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-620.25<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-324.40<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(12.50)</td>
+<td class="num" style="text-align: center;">(19.54)</td>
+<td class="num" style="text-align: center;">(3.77)</td>
+<td class="num" style="text-align: center;">(3.32)</td>
+<td class="num" style="text-align: center;">(156.35)</td>
+<td class="num" style="text-align: center;">(217.07)</td>
+<td class="num" style="text-align: center;">(44.34)</td>
+<td class="num" style="text-align: center;">(42.53)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Solar + battery, managed control</td>
+<td class="num" style="text-align: center;">-37.67<sup class="stars">*</sup></td>
+<td class="num" style="text-align: center;">-293.17<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-78.94<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-32.25<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-372.86</td>
+<td class="num" style="text-align: center;">-3,212.26<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-880.43<sup class="stars">***</sup></td>
+<td class="num" style="text-align: center;">-352.80<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(20.58)</td>
+<td class="num" style="text-align: center;">(25.91)</td>
+<td class="num" style="text-align: center;">(5.68)</td>
+<td class="num" style="text-align: center;">(3.33)</td>
+<td class="num" style="text-align: center;">(249.89)</td>
+<td class="num" style="text-align: center;">(295.69)</td>
+<td class="num" style="text-align: center;">(64.98)</td>
+<td class="num" style="text-align: center;">(39.08)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Never-installed mean</td>
+<td class="num" style="text-align: center;">349.98</td>
+<td class="num" style="text-align: center;">349.92</td>
+<td class="num" style="text-align: center;">99.34</td>
+<td class="num" style="text-align: center;">86.98</td>
+<td class="num" style="text-align: center;">4,219.23</td>
+<td class="num" style="text-align: center;">4,218.60</td>
+<td class="num" style="text-align: center;">1,195.60</td>
+<td class="num" style="text-align: center;">1,046.18</td>
+</tr>
+<tr>
+<td style="text-align: left;">Household-months</td>
+<td class="num" style="text-align: center;">5,474</td>
+<td class="num" style="text-align: center;">5,474</td>
+<td class="num" style="text-align: center;">5,474</td>
+<td class="num" style="text-align: center;">5,474</td>
+<td class="num" style="text-align: center;">5,474</td>
+<td class="num" style="text-align: center;">5,474</td>
+<td class="num" style="text-align: center;">5,474</td>
+<td class="num" style="text-align: center;">5,474</td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><p>The table reports imputation estimates <span class="citation" data-cites="Borusyak2024">(<a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">Borusyak, Jaravel, and Spiess 2024</a>)</span> of the effect of solar-plus-battery installation, separately by the household’s import tariff in each month (<a data-reference="eq:tariff_mechanism" data-reference-type="ref+Label" href="#eq:tariff_mechanism">Equation ??</a>). The sample is the one used in <a class="appx-ref" data-reference="tab:bjs_aggregate" data-reference-type="ref+Label" data-target="tab:bjs_aggregate--inline" href="#tab:bjs_aggregate--inline">Table A19</a>: all installed households and never-installed ineligible households. The untreated-outcome model includes household-by-season and calendar-month fixed effects and is estimated on never-installed and not-yet-installed household-months. Columns (1)–(4) average the imputed effects over all household-months in a tariff group. Columns (5)–(8) sum the twelve month-of-year means. The first row reports the effect after a solar only installation. The next row reports effects after a solar plus battery installation during months on a non-solar import tariff. The next two rows report the effect during months on a ToU tariff and a managed-control tariff. The never-installed mean is the monthly mean, or the sum of the twelve month-of-year means, among never-installed households. Tariff is chosen after installation, so differences across rows are descriptive. Standard errors, in parentheses, use the conservative variance estimator of <span class="citation" data-cites="Borusyak2024">Borusyak, Jaravel, and Spiess (<a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">2024</a>)</span>, clustered by household.</p></div></details></figure></details>
+<p>Because tariff choice was not randomly assigned, we treat these analyses as descriptive. We tested for pre-trends as in <a data-reference="ssec:battery_strategy" data-reference-type="ref+Label" href="#ssec:battery_strategy">Section 4.1</a>, grouping each solar-plus-battery household by the tariff it was on for most of its post-installation months. In the untreated-outcome model, we cannot reject that the six monthly leads before installation are jointly zero for bills in any tariff group (non-solar <span class="math inline">\(p = 0.83\)</span>, ToU <span class="math inline">\(p = 0.68\)</span>, managed control <span class="math inline">\(p = 0.49\)</span>), nor that the three lead paths are equal (<span class="math inline">\(p = 0.81\)</span>); the corresponding tests for imports, net imports and procurement cost give <span class="math inline">\(p\)</span>-values between 0.21 and 0.86 (<a class="appx-ref" data-reference="fig:bjs_tariff_event_study" data-reference-type="ref+Label" data-target="fig:bjs_tariff_event_study--inline" href="#fig:bjs_tariff_event_study--inline">Figure A13</a>).These tests do not establish the absence of selection in levels or on unobservables, which our difference-in-differences strategy cannot rule out.</p><details class="appx-float" id="fig:bjs_tariff_event_study--inline"><summary><span class="appx-tag">Figure A13</span><span class="appx-title">BJS event study, installation by tariff type</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A13</span><span class="float-title">BJS event study, installation by tariff type</span></figcaption><div class="float-body"><div class="panel-row fill"><figure data-fill="1" data-row="0" data-w="48" style="width:48%">
+<img alt="" loading="lazy" src="figures/bjs_tariff_event_study_consumption_import.png"/>
+<figcaption>Import</figcaption>
+</figure><figure data-fill="1" data-row="0" data-w="48" style="width:48%">
+<img alt="" loading="lazy" src="figures/bjs_tariff_event_study_consumption_net.png"/>
+<figcaption>Net</figcaption>
+</figure></div><div class="panel-row fill"><figure data-fill="1" data-row="1" data-w="48" style="width:48%">
+<img alt="" loading="lazy" src="figures/bjs_tariff_event_study_bill.png"/>
+<figcaption>Bills</figcaption>
+</figure><figure data-fill="1" data-row="1" data-w="48" style="width:48%">
+<img alt="" loading="lazy" src="figures/bjs_tariff_event_study_total_cost.png"/>
+<figcaption>Procurement cost</figcaption>
+</figure></div></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>This figure reports imputation event-study estimates <span class="citation" data-cites="Borusyak2024">(<a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">Borusyak, Jaravel, and Spiess 2024</a>)</span> for installed solar-plus-battery households, by tariff group, on the sample of <a class="appx-ref" data-reference="tab:tariff_mechanism_did" data-reference-type="ref+Label" data-target="tab:tariff_mechanism_did--inline" href="#tab:tariff_mechanism_did--inline">Table A22</a>. Each household is assigned the import tariff it was on for most of its post-installation months. The solar-only line covers the 53 solar-only households whose modal post-installation tariff is non-solar; its leads and post-installation means are estimated by installed-panel group and weighted by the share of solar-plus-battery households in each group, as in <a class="appx-ref" data-reference="tab:bjs_aggregate" data-reference-type="ref+Label" data-target="tab:bjs_aggregate--inline" href="#tab:bjs_aggregate--inline">Table A19</a>. Points before installation are coefficients on six monthly leads, estimated by group in the untreated-outcome model of <a data-reference="eq:bjs_untreated" data-reference-type="ref+Label" href="#eq:bjs_untreated">Equation 3</a> and measured relative to months more than six before installation and to never-installed households. Points after installation are mean imputed household-month effects at each month since installation. The two use different reference periods and are drawn as separate segments. Installed months within each cohort’s rollout window are excluded, which leaves fewer than five managed-control households in months 0 and 1; those two points are not shown. Shaded bands are pointwise 95% confidence intervals clustered by household; after installation they omit estimation error in the imputed untreated outcomes.</p></div></details></figure></details>
+<p>Solar-specific tariffs made batteries much more effective at reducing households’ reliance on the grid. Solar panels alone cut annual net imports by 2,277 kWh, or 54% of the never-installed mean (<a class="appx-ref" data-reference="tab:tariff_mechanism_did" data-reference-type="ref+Label" data-target="tab:tariff_mechanism_did--inline" href="#tab:tariff_mechanism_did--inline">Table A22</a>, column 6). Adding a battery on a non-solar tariff increased this effect slightly, to 2,548 kWh (60%). Pairing the battery with a ToU or managed-control tariff significantly increased the effect, to 3,132 kWh (74%) and 3,212 kWh (76%). Imports alone are less informative. Under managed control, the retailer charged and discharged batteries throughout the day in response to grid conditions, so these households both imported and exported more electricity than households on other tariffs.</p>
+<p>Bills followed a similar pattern the same order (<a class="appx-ref" data-reference="tab:tariff_mechanism_did" data-reference-type="ref+Label" data-target="tab:tariff_mechanism_did--inline" href="#tab:tariff_mechanism_did--inline">Table A22</a>, column 7). They fell by £358 for solar-only households, £562 for solar-plus-battery households on a non-solar tariff, £620 on ToU, and £880 on managed control. Bill effects, however, reflect the import and export rates the retailer set for each tariff, so they show how much of the saving reached customers rather than how much the load shifting was worth. Procurement cost, the retailer’s cost of serving the household, measures that value more directly, but our estimates were very noisy (column 8). Procurement cost fell by £221 for solar-only households and by about £349 for solar-plus-battery households, £324 on ToU, and £353 on managed control (column 8). The differences for solar-plus-battery households on different tariffs were statistically imprecise. Note that procurement cost omits managed batteries’ revenue from ancillary markets, which we do not observe.</p>
+<p>Estimates by half-hour of the day show the grid value of these tariffs (<a class="appx-ref" data-reference="fig:tariff_mechanism_intraday" data-reference-type="ref+Label" data-target="fig:tariff_mechanism_intraday--inline" href="#fig:tariff_mechanism_intraday--inline">Figure A14</a>). During the 16:00–20:00 peak, net imports fell by 0.236 kW for solar-only households on a non-solar tariff, or 33% of baseline peak consumption. It fell by 0.529 kW (75%) for solar-plus-battery households on a non-solar tariff, 0.722 kW (102%) on ToU, and 1.189 kW (168%) on managed control. The ToU and managed-control reductions were 0.194 kW and 0.660 kW larger than the non-solar-tariff reduction.</p><details class="appx-float" id="fig:tariff_mechanism_intraday--inline"><summary><span class="appx-tag">Figure A14</span><span class="appx-title">Impact on half-hourly imports and exports by tariff type</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A14</span><span class="float-title">Impact on half-hourly imports and exports by tariff type</span></figcaption><div class="float-body"><div class="panel-row"><figure data-row="0" data-w="80" style="width:80%">
+<img alt="" loading="lazy" src="figures/bjs_tariff_mechanism_intraday_import.png"/>
+<figcaption>Imports</figcaption>
+</figure></div><div class="panel-row"><figure data-row="1" data-w="80" style="width:80%">
+<img alt="" loading="lazy" src="figures/bjs_tariff_mechanism_intraday_export.png"/>
+<figcaption>Exports</figcaption>
+</figure></div></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>This figure reports imputation estimates <span class="citation" data-cites="Borusyak2024">(<a class="cite" data-ref="ref-Borusyak2024" href="references.html#ref-Borusyak2024" role="doc-biblioref">Borusyak, Jaravel, and Spiess 2024</a>)</span> for each half-hour of the day of the change in electricity use after installation, separately by the customer’s import tariff. The solar-only line covers solar-only weeks on a non-solar tariff, with each installed-panel group weighted by its share of solar-plus-battery households. Panel (a) reports effects on mean half-hourly imports and panel (b) reports effects on mean half-hourly exports. Shaded ribbons denote pointwise 95% confidence intervals clustered by household, and the gray band marks the actual 16:00–19:00 tariff-price peak. Effect summaries in the text instead use the 16:00–20:00 system evening peak. ToU are customers on “Octopus Flux Import", a tariff with three pricing periods. Managed control are customers on “Intelligent Octopus Flux", a smart time-of-use tariff where the retailer takes control of the customer’s battery, automatically scheduling charging when prices are lowest and exporting during the peak period between 16:00–19:00. Customers on all other tariffs, which include flat and other time-of-use tariffs, are categorized as on a “non-solar tariff”.</p></div></details></figure></details>
+<p>Notably, in winter months when solar generation was minimal, exports came almost exclusively from customers on time-of-use or managed tariffs. A flat tariff provided no intraday price spread and thus no price incentive to arbitrage the battery, and no way for those customers to profit from shifting when they draw from or feed into the grid. This is shown in the descriptive consumption profiles shown in <a class="appx-ref" data-reference="fig:tariff_imports_bymonth" data-reference-type="ref+Label" data-target="fig:tariff_imports_bymonth--inline" href="#fig:tariff_imports_bymonth--inline">Figure A15</a> and <a class="appx-ref" data-reference="fig:tariff_exports_bymonth" data-reference-type="ref+Label" data-target="fig:tariff_exports_bymonth--inline" href="#fig:tariff_exports_bymonth--inline">Figure A16</a>, as there was not sufficient variation to estimate DiD effects for each month of the year by tariff type. Because these profiles compared customers who selected different tariffs, however, they remained descriptive and should not be interpreted as the causal effect of managed control.</p><details class="appx-float" id="fig:tariff_imports_bymonth--inline"><summary><span class="appx-tag">Figure A15</span><span class="appx-title">Descriptive statistics, half-hourly average imports by tariff type and month</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A15</span><span class="float-title">Descriptive statistics, half-hourly average imports by tariff type and month</span></figcaption><div class="float-body"><p><img alt="" loading="lazy" src="figures/tariff_mechanism_hourly_import_by_month.png"/> <span data-label="fig:tariff_imports_bymonth"></span></p></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>The figures plot the average half-hourly import consumption in post-installation weeks of encouraged customers with a smart meter who received an installation, split by the customer’s import tariff in that week and month of the year. Solar-only customers (62 households) appear in the non-solar import group, apart from one solar-only household on ToU for 43 weeks. Shaded bands are 95% confidence intervals clustered by household. ToU are customers on "Octopus Flux Import" a tariff with three pricing periods, with peak rates between 16:00–19:00 and cheapest rates between 02:00–05:00, which customers manage manually. Managed control are customers on “Intelligent Octopus Flux", a smart time-of-use tariff where the retailer takes control of the customer’s battery, automatically scheduling charging when prices are lowest and exporting during the peak period between 16:00–19:00. Customers on all other tariffs are categorized as “Non-solar import".</p></div></details></figure></details><details class="appx-float" id="fig:tariff_exports_bymonth--inline"><summary><span class="appx-tag">Figure A16</span><span class="appx-title">Half-hourly average exports by tariff type and month</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A16</span><span class="float-title">Half-hourly average exports by tariff type and month</span></figcaption><div class="float-body"><p><img alt="" loading="lazy" src="figures/tariff_mechanism_hourly_export_by_month.png"/> <span data-label="fig:tariff_exports_bymonth"></span></p></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>The figures plot the average half-hourly export consumption in post-installation weeks of encouraged customers with a smart meter who received an installation, split by the customer’s import tariff in that week and month of the year. The sample and groups are those of <a class="appx-ref" data-reference="fig:tariff_imports_bymonth" data-reference-type="ref+Label" data-target="fig:tariff_imports_bymonth--inline" href="#fig:tariff_imports_bymonth--inline">Figure A15</a>; a half-hour with no export reading counts as zero export. Shaded bands are 95% confidence intervals clustered by household. ToU customers are on "Octopus Flux Export", an export tariff with three pricing periods, with peak rates between 16:00–19:00 and cheapest rates between 02:00–05:00, which customers manage manually. Customers on managed control use “Intelligent Octopus Flux Export", a smart time-of-use tariff where the retailer takes control of the customer’s battery, automatically scheduling charging when prices are lowest and exporting during the peak period between 16:00–19:00.</p></div></details></figure></details>
+</section>
+<div class="cite-data" hidden=""><div class="cite-entry" data-key="ref-goodman-bacon_difference--differences_2021">
+Goodman-Bacon, Andrew. 2021. <span>“Difference-in-Differences with Variation in Treatment Timing.”</span> <em>Journal of Econometrics</em> 225 (2): 254–77. <a href="https://doi.org/10.1016/j.jeconom.2021.03.014">https://doi.org/10.1016/j.jeconom.2021.03.014</a>.
+</div><div class="cite-entry" data-key="ref-de_chaisemartin_two-way_2020">
+Chaisemartin, Clément de, and Xavier D’Haultfœuille. 2020. <span>“Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects.”</span> <em>American Economic Review</em> 110 (9): 2964–96. <a href="https://doi.org/10.1257/aer.20181169">https://doi.org/10.1257/aer.20181169</a>.
+</div><div class="cite-entry" data-key="ref-sun_estimating_2021">
+Sun, Liyang, and Sarah Abraham. 2021. <span>“Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects.”</span> <em>Journal of Econometrics</em> 225 (2): 175–99. <a href="https://doi.org/10.1016/j.jeconom.2020.09.006">https://doi.org/10.1016/j.jeconom.2020.09.006</a>.
+</div><div class="cite-entry" data-key="ref-callaway_difference--differences_2021">
+Callaway, Brantly, and Pedro H. C. Sant’Anna. 2021. <span>“Difference-in-<span>Differences</span> with <span>Multiple</span> <span>Time</span> <span>Periods</span>.”</span> <em>Journal of Econometrics</em> 225 (2): 200–230. <a href="https://doi.org/10.1016/j.jeconom.2020.12.001">https://doi.org/10.1016/j.jeconom.2020.12.001</a>.
+</div><div class="cite-entry" data-key="ref-Borusyak2024">
+Borusyak, Kirill, Xavier Jaravel, and Jann Spiess. 2024. <span>“Revisiting Event-Study Designs: Robust and Efficient Estimation.”</span> <em>Review of Economic Studies</em> 91 (6): 3253–85. <a href="https://doi.org/10.1093/restud/rdae007">https://doi.org/10.1093/restud/rdae007</a>.
+</div></div></section></article><nav class="pager"><a class="prev" href="results-value-of-solar-and-battery.html"><small>Previous</small>Results: value of solar and battery</a><a class="next" href="welfare-analysis.html"><small>Next</small>Welfare analysis</a></nav></main>
+</body></html>

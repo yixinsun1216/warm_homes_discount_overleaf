@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incentive-compatible willingness-to-pay elicitation — The Impact of Residential Solar and Battery on Energy Demand and the Grid</title>
+<meta name="description" content="Rooftop solar and home batteries are widely proposed as a way to cut household energy bills and decarbonize the power sector, yet we lack causal evidence on their benefits to households, the grid, and society. We conducted a natural field experiment, randomly contacting low-income households from an">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.MathJax={tex:{tags:'ams'},chtml:{scale:0.95}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="assets/site.js"></script>
+</head><body>
+<header class="mobilebar"><button class="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open contents">☰</button>
+<a href="index.html">The Impact of Residential Solar and Battery on Energy Demand and the Grid</a></header>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="index.html">The Impact of Residential Solar and Battery on Energy Demand and the Grid</a>
+  
+  <p class="nav-label">Contents</p>
+  <ol class="nav"><li><a href="index.html"><span class="nav-title">Title &amp; abstract</span></a></li><li><a href="introduction.html"><span class="nav-num">1</span><span class="nav-title">Introduction</span></a></li><li><a href="research-design.html"><span class="nav-num">2</span><span class="nav-title">Research design</span></a></li><li><a href="results-value-of-solar-and-battery.html"><span class="nav-num">3</span><span class="nav-title">Results: value of solar and battery</span></a></li><li><a href="value-of-battery-in-addition-to-solar.html"><span class="nav-num">4</span><span class="nav-title">Value of battery in addition to solar</span></a></li><li><a href="welfare-analysis.html"><span class="nav-num">5</span><span class="nav-title">Welfare analysis</span></a></li><li><a href="conclusions.html"><span class="nav-num">6</span><span class="nav-title">Conclusions</span></a></li></ol><p class="nav-label">Appendix</p><ol class="nav"><li><a href="figures-and-tables.html"><span class="nav-num">A</span><span class="nav-title">Figures and Tables</span></a></li><li><a href="installation-effects-by-daily-irradiance.html"><span class="nav-num">B</span><span class="nav-title">Installation effects by daily irradiance</span></a></li><li><a href="solar-generation-model-and-rebound-accounting.html"><span class="nav-num">C</span><span class="nav-title">Solar-generation model and rebound accounting</span></a></li><li><a href="levelized-costs-of-solar-electricity-and-battery-storage.html"><span class="nav-num">D</span><span class="nav-title">Levelized costs of solar electricity and battery storage</span></a></li><li><a href="incentive-compatible-willingness-to-pay-elicitation.html" class="active" aria-current="page"><span class="nav-num">E</span><span class="nav-title">Incentive-compatible willingness-to-pay elicitation</span></a><ol class="nav-subs"><li><a href="#wtp-elicitation"><span class="nav-num">E.1</span>WTP elicitation</a></li><li><a href="#why-truthful-reporting-is-optimal"><span class="nav-num">E.2</span>Why truthful reporting is optimal</a></li><li><a href="#construction-and-interpretation-of-the-wtp-measure"><span class="nav-num">E.3</span>Construction and interpretation of the WTP measure</a></li></ol></li><li><a href="deviations-from-the-pre-analysis-plan.html"><span class="nav-num">F</span><span class="nav-title">Deviations from the Pre-Analysis Plan</span></a></li></ol><ol class="nav nav-end"><li><a href="references.html"><span class="nav-title">References</span></a></li></ol></nav>
+<div class="scrim"></div>
+<main class="content"><article class="prose"><section class="level1" data-number="E" id="app:wtp_survey">
+<h1 data-number="E"><span class="header-section-number">E</span> Incentive-compatible willingness-to-pay elicitation</h1>
+<p>To estimate willingness to pay for solar and battery, we embedded a Becker–DeGroot–Marschak (BDM) mechanism <span class="citation" data-cites="becker_measuring_1964">(<a class="cite" data-ref="ref-becker_measuring_1964" href="references.html#ref-becker_measuring_1964" role="doc-biblioref">Becker, Degroot, and Marschak 1964</a>)</span> in a survey sent to households. The survey is available on this <a href="https://public-octopus-energy-survey-solar-battery.replit.app/">website</a>.</p>
+<p>We sent the survey via email to 40,000 customers, comprising customers from each of the three groups below:</p>
+<ul>
+<li><p>4,000 WHD-eligible customers who were never contacted about the installation offer,</p></li>
+<li><p>4,000 WHD-eligible customers who were contacted but did not respond</p></li>
+<li><p>32,000 General population of Octopus Energy customers who were not eligible for WHD</p></li>
+</ul>
+<p>Within each group, we drew a geographically representative sample by allocating target sample sizes proportionally to the distribution of households across local authority districts in Great Britain, based on census data. Customers were then randomly sampled within each district to meet these targets, with adjustments where necessary to account for limited availability in some areas. The final sample was designed to be broadly representative of the geographic distribution of households in Great Britain within each group.</p>
+<section class="level2" data-number="E.1" id="wtp-elicitation">
+<h2 data-number="E.1"><span class="header-section-number">E.1</span> WTP elicitation</h2>
+<p>At the start of the survey, participants were informed that completing the WTP section entered them into a £10,000 prize draw. Respondents were routed to a WTP elicitation for three hardware scenarios: (1) solar-only, (2) battery only, or (3) solar-plus-battery.</p>
+<p>The welfare analysis used the respondents who faced the combined solar-and-battery game, so we focused on that version below. The offered product was a ten-panel solar installation together with a home battery. Before choosing, respondents were told that this package typically cost approximately £11,000 and could save around £650 per year on electricity bills.</p>
+<p>Each respondent was asked how much of a £10,000 cash prize they would be willing to give up in exchange for the solar-and-battery installation. They selected a maximum allocation using a slider from £0 to £10,000 in £100 increments, and the application asked them to confirm this limit before revealing any price. Once confirmed, an animated wheel generated an independent random price between £0 and £10,000. If the random price was at or below the respondent’s stated limit, they received the installation plus the remainder of the £10,000 in cash after subtracting the price. If the random price exceeded their limit, they received the full £10,000 in cash and no installation.</p>
+<p>For example, a respondent who set a £6,000 limit and drew a £4,000 price would receive the installation and £6,000 in cash if selected as the winner. If the random price were £8,000, the same respondent would receive the full £10,000 cash prize and no installation.</p>
+<p>After the survey closed, we drew one respondent at random. In this case, the winner’s stated limit was below the randomly generated price, so they received the full £10,000 in cash and no installation.</p>
+</section>
+<section class="level2" data-number="E.2" id="why-truthful-reporting-is-optimal">
+<h2 data-number="E.2"><span class="header-section-number">E.2</span> Why truthful reporting is optimal</h2>
+<p>Let <span class="math inline">\(v_i\)</span> be respondent <span class="math inline">\(i\)</span>’s cash-equivalent value of the installation and let <span class="math inline">\(W=\text{£}10{,}000\)</span> denote the cash endowment. For any realized random price <span class="math inline">\(P_i\)</span>, the value of the selected winner’s prize is <span class="math display" id="eq:wtp_bdm_payoff">\[U_i(b_i,P_i;v_i)=
+\begin{cases}
+W-P_i+v_i, &amp; \text{if } P_i\leq b_i,\\
+W, &amp; \text{if } P_i&gt;b_i.
+\end{cases}
+\tag{9}\]</span> Receiving the installation is therefore preferable exactly when <span class="math inline">\(v_i\geq P_i\)</span>. Reporting <span class="math inline">\(b_i=v_i\)</span> implements that preferred choice at every possible price. Reporting a limit below true willingness to pay can cause the respondent to forgo the installation when <span class="math inline">\(b_i&lt;P_i\leq v_i\)</span>, even though acquiring it would produce positive surplus. Reporting above true willingness to pay can force the respondent to exchange cash for the installation when <span class="math inline">\(v_i&lt;P_i\leq b_i\)</span>, producing negative surplus. Neither deviation can improve the prize for any price realization, while each is strictly worse for some prices. Truthful reporting is therefore a weakly dominant strategy under the standard BDM assumptions.</p>
+<p>Because the slider and the random price are both supported on <span class="math inline">\([0,W]\)</span>, the feasible strategy set is <span class="math inline">\([0,W]\)</span> and truthful reporting is available only to respondents with <span class="math inline">\(v_i\leq W\)</span>. For <span class="math inline">\(v_i&gt;W\)</span>, bidding <span class="math inline">\(b_i=W\)</span> secures the installation at every realizable price, each of which lies below <span class="math inline">\(v_i\)</span>, and is therefore the constrained optimum. The mechanism is incentive compatible for the censored valuation <span class="math inline">\(\min(v_i,W)\)</span>.</p>
+</section>
+<section class="level2" data-number="E.3" id="construction-and-interpretation-of-the-wtp-measure">
+<h2 data-number="E.3"><span class="header-section-number">E.3</span> Construction and interpretation of the WTP measure</h2>
+<p>The recorded allocation was our raw willingness-to-pay measure. Values at £10,000 were top-coded: respondents with willingness to pay above the maximum could not state a higher amount. This upper censoring was especially relevant when estimating the local demand elasticity near the £11,455.44 system price.</p>
+<p>In total, we collected WTP estimates from 1,644 respondents for the solar-plus-battery survey. Respondents who already had both solar and a battery, or were in the process of installing both, did not participate in the WTP elicitation; for these existing adopters, we imputed willingness to pay using the £11,455.44 cost proxy for the lottery package. This combines the £10,934.77 mean recorded cost among completed ten-panel solar-plus-battery installations with £520.67 of installer labor.</p>
+<p><a class="xref-float" data-reference="tab:survey_wtp_sample" data-reference-type="ref+Label" href="#tab:survey_wtp_sample">Table A28</a> reports response rates and the resulting willingness-to-pay distribution separately for each of the three invitation groups, for the solar-and-battery arm that the welfare analysis uses. Response rates were similar across groups: 12.8% among the general population, 14.0% among WHD-eligible customers who were never contacted, and 13.0% among WHD-eligible customers who were contacted but did not respond. Pooling across all three hardware arms gives 12.7%, 13.8% and 12.9% respectively, and the difference between the general population and the two WHD groups combined is not significant at conventional levels (<span class="math inline">\(p=0.09\)</span>).</p>
+<p>The main elasticity pools the three invitation groups and gives equal weight to each of the 1,644 observed or imputed valuations. Of these respondents, 234 (14.2%) were WHD-eligible. The 1,328 elicited bidders comprise 1,164 general-population and 164 WHD respondents. Using the pooled demand shape for a WHD-targeted policy assumes that the shape transports to WHD households.</p>
+<figure class="float float-table" id="tab:survey_wtp_sample"><figcaption class="float-head"><span class="float-label">Table A28</span><span class="float-title">Survey response and willingness to pay by invitation group</span></figcaption><div class="float-body"><div>
+<table>
+
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Genpop</th>
+<th style="text-align: center;">WHD: no contact</th>
+<th style="text-align: center;">WHD: no response</th>
+<th style="text-align: center;">All (pooled)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="5" style="text-align: left;"><em>Panel A. Invitations and response, solar-and-battery arm</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">Invitations</td>
+<td class="num" style="text-align: center;">17,180</td>
+<td class="num" style="text-align: center;">1,495</td>
+<td class="num" style="text-align: center;">1,180</td>
+<td class="num" style="text-align: center;">19,855</td>
+</tr>
+<tr>
+<td style="text-align: left;">Survey responses</td>
+<td class="num" style="text-align: center;">2,196</td>
+<td class="num" style="text-align: center;">210</td>
+<td class="num" style="text-align: center;">153</td>
+<td class="num" style="text-align: center;">2,559</td>
+</tr>
+<tr>
+<td style="text-align: left;">Response rate</td>
+<td class="num" style="text-align: center;">12.8%</td>
+<td class="num" style="text-align: center;">14.0%</td>
+<td class="num" style="text-align: center;">13.0%</td>
+<td class="num" style="text-align: center;">12.9%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reached the WTP elicitation</td>
+<td class="num" style="text-align: center;">1,422</td>
+<td class="num" style="text-align: center;">129</td>
+<td class="num" style="text-align: center;">109</td>
+<td class="num" style="text-align: center;">1,660</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observed or imputed WTP</td>
+<td class="num" style="text-align: center;">1,410</td>
+<td class="num" style="text-align: center;">128</td>
+<td class="num" style="text-align: center;">106</td>
+<td class="num" style="text-align: center;">1,644</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mean WTP</td>
+<td class="num" style="text-align: center;">£5,633</td>
+<td class="num" style="text-align: center;">£6,487</td>
+<td class="num" style="text-align: center;">£6,899</td>
+<td class="num" style="text-align: center;">£5,781</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(101)</td>
+<td class="num" style="text-align: center;">(358)</td>
+<td class="num" style="text-align: center;">(376)</td>
+<td class="num" style="text-align: center;">(94)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mean WTP, elicited bids only</td>
+<td class="num" style="text-align: center;">£4,403</td>
+<td class="num" style="text-align: center;">£4,389</td>
+<td class="num" style="text-align: center;">£4,928</td>
+<td class="num" style="text-align: center;">£4,431</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(86)</td>
+<td class="num" style="text-align: center;">(306)</td>
+<td class="num" style="text-align: center;">(339)</td>
+<td class="num" style="text-align: center;">(81)</td>
+</tr>
+<tr>
+<td style="text-align: left;">25th percentile</td>
+<td class="num" style="text-align: center;">£2,525</td>
+<td class="num" style="text-align: center;">£3,875</td>
+<td class="num" style="text-align: center;">£4,000</td>
+<td class="num" style="text-align: center;">£2,900</td>
+</tr>
+<tr>
+<td style="text-align: left;">Median</td>
+<td class="num" style="text-align: center;">£5,000</td>
+<td class="num" style="text-align: center;">£6,000</td>
+<td class="num" style="text-align: center;">£6,000</td>
+<td class="num" style="text-align: center;">£5,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">75th percentile</td>
+<td class="num" style="text-align: center;">£9,150</td>
+<td class="num" style="text-align: center;">£11,455</td>
+<td class="num" style="text-align: center;">£11,455</td>
+<td class="num" style="text-align: center;">£10,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Share bidding £0</td>
+<td class="num" style="text-align: center;">8.2%</td>
+<td class="num" style="text-align: center;">8.6%</td>
+<td class="num" style="text-align: center;">2.8%</td>
+<td class="num" style="text-align: center;">7.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Share at the £10,000 ceiling</td>
+<td class="num" style="text-align: center;">7.1%</td>
+<td class="num" style="text-align: center;">5.5%</td>
+<td class="num" style="text-align: center;">9.4%</td>
+<td class="num" style="text-align: center;">7.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Share imputed at £11,455.44</td>
+<td class="num" style="text-align: center;">17.4%</td>
+<td class="num" style="text-align: center;">29.7%</td>
+<td class="num" style="text-align: center;">30.2%</td>
+<td class="num" style="text-align: center;">19.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Respondents</td>
+<td class="num" style="text-align: center;">1,410</td>
+<td class="num" style="text-align: center;">128</td>
+<td class="num" style="text-align: center;">106</td>
+<td class="num" style="text-align: center;">1,644</td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>Columns are the three groups in the invitation list; the final column pools them. The welfare elasticity includes both the elicited bids and imputed valuations. Panel A restricts to the solar-and-battery arm. Invitations are the randomized email list, responses are deduplicated survey submissions, and “Reached the WTP elicitation” counts respondents routed to the combined solar-and-battery valuation, whether or not they recorded a bid. Panel B covers the 1,644 respondents with an observed or imputed valuation. “Mean WTP” includes existing adopters at the £11,455.44 cost proxy, while “Mean WTP, elicited bids only” restricts to the 1,328 respondents who played the BDM game. Standard errors are in parentheses. The £10,000 ceiling is the maximum the elicitation slider allowed, so respondents at that value are censored from above.</p>
+</div></div></details></figure>
+
+<p><a class="xref-float" data-reference="fig:wtp_empirical_demand" data-reference-type="ref+Label" href="#fig:wtp_empirical_demand">Figure A21a</a> plots the elasticity-implied relative demand index used in the welfare calculations, normalized at £100. The normalization is not an adoption rate. The schedule includes the imputed owner valuations. The survey slider is top-coded at £10,000, so the shape above that price is an extrapolation.</p>
+<p>For the MVPF calculations, we estimated a local log–log slope of demand at each price using a Gaussian local-linear regression with log-price bandwidth 0.5. <a class="xref-float" data-reference="fig:wtp_local_elasticity" data-reference-type="ref+Label" href="#fig:wtp_local_elasticity">Figure A21b</a> displays the resulting elasticity schedule. This schedule determines installations induced by the UK subsidy and therefore the initial quantity impulse in the LBD calculation; the subsequent global learning dynamics use the fixed structural elasticity <span class="math inline">\(-1.138091\)</span>. Because the system cost exceeded the survey’s £10,000 maximum bid, we held the £10,000 boundary elasticity constant between that ceiling and the £11,455.44 unsubsidized price rather than extrapolating the curvature of the fitted schedule.</p>
+<figure class="float float-figure" id="fig:wtp_demand_elasticity"><figcaption class="float-head"><span class="float-label">Figure A21</span><span class="float-title">Elasticity-implied relative demand and local demand elasticity for solar and battery</span></figcaption><div class="float-body"><figure id="fig:wtp_empirical_demand">
+<img alt="" loading="lazy" src="figures/mvpf_solar_battery_empirical_demand.png" style="width:90%"/>
+<figcaption>Relative demand</figcaption>
+</figure><figure id="fig:wtp_local_elasticity">
+<img alt="" loading="lazy" src="figures/mvpf_solar_battery_local_elasticity.png" style="width:70%"/>
+<figcaption>Local elasticity</figcaption>
+</figure></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>Panel (a): the relative index is normalized to one at £100 and is not an adoption probability. Panel (b): the lines are Gaussian kernel-weighted local-linear slopes of log survey demand with respect to log household price, with and without the imputed owner valuations; the log-price bandwidth is 0.5. In both panels the dashed line marks the £10,000 survey ceiling. Above it, and up to the £11,455.44 unsubsidized system price, elasticity is held at its £10,000 boundary value.</p></div></details></figure>
+</section>
+<div class="cite-data" hidden=""><div class="cite-entry" data-key="ref-becker_measuring_1964">
+Becker, Gordon M., Morris H. Degroot, and Jacob Marschak. 1964. <span>“Measuring Utility by a Single-Response Sequential Method.”</span> <em>Behavioral Science</em> 9 (3): 226–32. <a href="https://doi.org/10.1002/bs.3830090304">https://doi.org/10.1002/bs.3830090304</a>.
+</div></div></section></article><nav class="pager"><a class="prev" href="levelized-costs-of-solar-electricity-and-battery-storage.html"><small>Previous</small>Levelized costs of solar electricity and battery storage</a><a class="next" href="deviations-from-the-pre-analysis-plan.html"><small>Next</small>Deviations from the Pre-Analysis Plan</a></nav></main>
+</body></html>

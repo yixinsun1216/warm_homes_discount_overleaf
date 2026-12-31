@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research design — The Impact of Residential Solar and Battery on Energy Demand and the Grid</title>
+<meta name="description" content="Rooftop solar and home batteries are widely proposed as a way to cut household energy bills and decarbonize the power sector, yet we lack causal evidence on their benefits to households, the grid, and society. We conducted a natural field experiment, randomly contacting low-income households from an">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.MathJax={tex:{tags:'ams'},chtml:{scale:0.95}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="assets/site.js"></script>
+</head><body>
+<header class="mobilebar"><button class="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open contents">☰</button>
+<a href="index.html">The Impact of Residential Solar and Battery on Energy Demand and the Grid</a></header>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="index.html">The Impact of Residential Solar and Battery on Energy Demand and the Grid</a>
+  
+  <p class="nav-label">Contents</p>
+  <ol class="nav"><li><a href="index.html"><span class="nav-title">Title &amp; abstract</span></a></li><li><a href="introduction.html"><span class="nav-num">1</span><span class="nav-title">Introduction</span></a></li><li><a href="research-design.html" class="active" aria-current="page"><span class="nav-num">2</span><span class="nav-title">Research design</span></a><ol class="nav-subs"><li><a href="#sampling-frame-eligibility-for-warm-home-discount-industry-initiative"><span class="nav-num">2.1</span>Sampling frame: eligibility for Warm Home Discount Industry Initiative</a></li><li><a href="#randomization"><span class="nav-num">2.2</span>Randomization</a></li><li><a href="#solar-and-battery-installation-details"><span class="nav-num">2.3</span>Solar and battery installation details</a></li><li><a href="#timeline-and-data"><span class="nav-num">2.4</span>Timeline and data</a></li><li><a href="#experimental-integrity"><span class="nav-num">2.5</span>Experimental integrity</a></li></ol></li><li><a href="results-value-of-solar-and-battery.html"><span class="nav-num">3</span><span class="nav-title">Results: value of solar and battery</span></a></li><li><a href="value-of-battery-in-addition-to-solar.html"><span class="nav-num">4</span><span class="nav-title">Value of battery in addition to solar</span></a></li><li><a href="welfare-analysis.html"><span class="nav-num">5</span><span class="nav-title">Welfare analysis</span></a></li><li><a href="conclusions.html"><span class="nav-num">6</span><span class="nav-title">Conclusions</span></a></li></ol><p class="nav-label">Appendix</p><ol class="nav"><li><a href="figures-and-tables.html"><span class="nav-num">A</span><span class="nav-title">Figures and Tables</span></a></li><li><a href="installation-effects-by-daily-irradiance.html"><span class="nav-num">B</span><span class="nav-title">Installation effects by daily irradiance</span></a></li><li><a href="solar-generation-model-and-rebound-accounting.html"><span class="nav-num">C</span><span class="nav-title">Solar-generation model and rebound accounting</span></a></li><li><a href="levelized-costs-of-solar-electricity-and-battery-storage.html"><span class="nav-num">D</span><span class="nav-title">Levelized costs of solar electricity and battery storage</span></a></li><li><a href="incentive-compatible-willingness-to-pay-elicitation.html"><span class="nav-num">E</span><span class="nav-title">Incentive-compatible willingness-to-pay elicitation</span></a></li><li><a href="deviations-from-the-pre-analysis-plan.html"><span class="nav-num">F</span><span class="nav-title">Deviations from the Pre-Analysis Plan</span></a></li></ol><ol class="nav nav-end"><li><a href="references.html"><span class="nav-title">References</span></a></li></ol></nav>
+<div class="scrim"></div>
+<main class="content"><article class="prose"><section class="level1" data-number="2" id="sec:design">
+<h1 data-number="2"><span class="header-section-number">2</span> Research design</h1>
+<p>This section describes the design and implementation of our natural field experiment. We begin by detailing the eligibility criteria that define our sampling frame. We then describe the randomization procedure used to generate exogenous variation in encouragement status. Next, we outline the solar and battery installation process, including the multi-stage screening and the property-level constraints that determined whether customers received solar alone or solar-plus-battery. We conclude by summarizing the timeline of the experiment, the data sources used in the analysis, and checks on experimental integrity.</p>
+<section class="level2" data-number="2.1" id="sampling-frame-eligibility-for-warm-home-discount-industry-initiative">
+<h2 data-number="2.1"><span class="header-section-number">2.1</span> Sampling frame: eligibility for Warm Home Discount Industry Initiative</h2>
+<p>The Warm Home Discount (WHD) is a UK government scheme introduced in 2011 to reduce energy costs for low-income and vulnerable households. It provides an annual £150 rebate on electricity bills during winter, applied directly to eligible customers’ accounts. At the time of our trial, eligibility was primarily determined by receipt of income-based benefits and assessed high energy costs, and 12% of customers received the discount. The program is ultimately financed across suppliers’ customer base.</p>
+<p>In addition to the bill rebate, the WHD program includes an “Industry Initiative" component, which allows energy suppliers to fund broader forms of support for households in or at risk of fuel poverty; examples include energy advice, debt relief, and energy efficiency measures. This support is funded in the same way as the broader obligation, i.e., socialized across all customers’ bills. Under this initiative, Octopus Energy Limited received government approval to provide solar panels and in-home batteries to eligible customers at no cost for the duration of two program years, running April 2024 to March 2026.</p>
+<p>Among the 1.5m households who received the Warm Home Discount in the year prior (2023–2024), the WHD team identified 38,821 customers eligible to receive the free solar and battery installation. The identification process prioritized households who were located in the top 20% most fuel-poor Lower Layer Super Output Areas (LSOAs), were on the Priority Services Register (a register of customers needing additional support), and/or had reached out to the retailer for financial support. The retailer also applied other criteria related to solar and battery installations themselves, including prioritizing outreach to households deemed likely to own homes with suitable roofs. The sampling frame for this study thus consisted of these 38,821 households.</p>
+</section>
+<section class="level2" data-number="2.2" id="randomization">
+<h2 data-number="2.2"><span class="header-section-number">2.2</span> Randomization</h2>
+<p>The WHD team at Octopus Energy operated under a fixed budget approved by the British energy regulator (£12 million over the two Service Years) and was required to minimize both overspending and underspending.<span class="sn"><label class="sn-ref" for="sn-fn5"><sup>4</sup></label><input class="sn-toggle" id="sn-fn5" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">4</span><span class="sn-p">Ofgem (the Office of Gas and Electricity Markets) is the independent energy regulator for Great Britain and oversees supplier compliance with social and environmental policy schemes, including the Warm Home Discount.</span></span></span> Because installation take-up rates and per-installation costs were uncertain ex ante, contacting all eligible customers simultaneously would have created substantial financial risk. We therefore designed the encouragement to accommodate this binding budget constraint, randomizing along two dimensions: (i) whether and when a customer was encouraged to participate, and (ii) the year in which an eligible customer would be installed.</p>
+<section class="level4" id="encouragement-randomization.">
+<h4> Encouragement randomization.</h4>
+<p>To manage the budget while preserving random assignment, we randomly allocated customers to 78 “batches" of approximately 500 customers each. We used stratified randomization to improve balance across observable characteristics. Specifically, customers were stratified by (i) Grid Supply Point (GSP) group (14 geographic electricity network regions) and (ii) Estimated Annual Consumption (EAC), categorized into four groups based on quartiles of the sample distribution. Within each stratum defined by the cross of GSP group and EAC category, customers were randomly assigned to batches.</p>
+<p>Contacted customers received an email inviting them to complete an online screening form to begin the process of obtaining a free solar panel and battery installation; customers in batches that were never reached received no communication and serve as the baseline group. Because batch order was random, whether a customer was ever contacted is exogenous, identifying the intent-to-treat effect of being offered the program and providing our instrument for installation.</p>
+</section>
+<section class="level4" id="installation-year-randomization.">
+<h4> Installation-year randomization.</h4>
+<p>Before any encouragement emails were sent, we independently randomized eligible customers into two installation years. All encouraged customers, regardless of assigned year, were contacted within the same window and moved through the same screening process. Customers completed the intake form, underwent feasibility assessment, and were deemed installation-eligible without knowing their assigned year; only once confirmed eligible were they informed whether they would be installed immediately or placed on a waitlist for the following year. This sequencing ensured that the decision to engage with the program, and the screening outcomes themselves, were uncontaminated by knowledge of waitlist status.</p>
+<figure class="float float-figure" id="fig:randomisation_full"><figcaption class="float-head"><span class="float-label">Figure 1</span><span class="float-title">Full randomization strategy</span></figcaption><div class="float-body"><p><img alt="image" loading="lazy" src="figures/randomisation_sidebyside.png"/> <span data-label="fig:randomisation_full"></span></p></div></figure>
+<p><a class="xref-float" data-reference="fig:randomisation_full" data-reference-type="ref+Label" href="#fig:randomisation_full">Figure 1</a> summarizes the full randomization and intake process. Because installation-year assignment is random and orthogonal to the encouragement randomization within each year, the two sources of variation, encouragement status and installation year, can be exploited jointly. Rather than treating the two years as separate experiments, we pooled the full sample in a single estimation framework, with the staggered installation timing providing additional variation for the encouragement instrument.<span class="sn"><label class="sn-ref" for="sn-fn6"><sup>5</sup></label><input class="sn-toggle" id="sn-fn6" type="checkbox"/><span class="sidenote" role="note"><span class="sn-num">5</span><span class="sn-p">We note two forms of non-compliance in our sample. First, some never-contacted households procured a solar and battery installation independently; we could identify these always-takers because they began exporting electricity to the grid. Second, in the second installation year, our delivery partner extended access to a subset of high-priority control households deemed especially vulnerable, and some of these households took up the installation through that route. Because we continue to use the original randomized encouragement as the instrument, neither source compromises the validity of our estimation strategy.</span></span></span></p>
+</section>
+</section>
+<section class="level2" data-number="2.3" id="solar-and-battery-installation-details">
+<h2 data-number="2.3"><span class="header-section-number">2.3</span> Solar and battery installation details</h2>
+<p>This section documents how the energy supplier enlisted households to the program and installed the technology.</p>
+<p>Potentially eligible households were contacted in batches, and they received an email inviting them to participate in the program. The email encouraged them to complete an online screening form via Typeform to begin the process of obtaining a free solar panel and battery installation. Completing the online form was the first active step in the household’s journey. The form collected information necessary to assess preliminary installation feasibility, including home ownership status, property characteristics (e.g., roof type, insulation, and available space), and other features relevant to installation suitability. Households who did not complete the form took no further part in the installation process (and were not reminded to complete the form).</p>
+<p>Among those households who completed the form, the energy supplier assessed installation feasibility. Installation-eligible households were those who, based on self-reported information and internal review, appeared to own their property and have a property type compatible with the supplier’s standard solar and battery installation program. Households deemed non-eligible exited the installation pathway at this stage.</p>
+<p>Installation-eligible households proceeded to a more detailed screening stage. This included additional data validation steps conducted by the retailer, such as property-level checks using satellite imagery (e.g., Google Earth), assessment of roof orientation and shading, and follow-up phone calls to confirm property suitability and collect any further required technical information. This stage was designed to ensure compliance with Microgeneration Certification Scheme (MCS) requirements and operational constraints.</p>
+<p>Households who passed this more detailed screening were then scheduled for installation. Installations were carried out by certified installation teams and typically involved fitting rooftop solar panels, installing an in-home battery system, and integrating the system with the household’s existing electricity meter. The full funnel, from initial contact to completed installation, typically spanned approximately 16 to 20 weeks, depending on customer responsiveness, property characteristics, and installation scheduling constraints.</p>
+<p>At each stage, participation remained voluntary. Customers could discontinue the process without penalty, and not all customers who began the journey ultimately received an installation due to screening failures, logistical constraints, or non-response during later stages of the process. How many households passed each stage can be found in <a class="xref-float" data-reference="fig:randomisation_full" data-reference-type="ref+Label" href="#fig:randomisation_full">Figure 1</a>.</p>
+<p>The households received standard battery and solar technology. On average, households installed 9.1 solar panels. With a recorded nameplate rating of 450W per panel, the average installation corresponds to approximately 4.1 kWp of solar capacity. Among the 713confirmed encouraged installers, 58.6% received one 5–5.2 kWh battery, 32.2% received two Enphase batteries totaling 10 kWh, 8.8% received no battery, and 0.4% received other battery systems. Although the program was designed to install both technologies jointly, battery installation was subject to additional technical and regulatory constraints. The two main reasons batteries were not installed in some households were: (i) manufacturer guidelines: for example, the regulations at the time of installations meant batteries could not be placed in direct sunlight, which ruled out installation where only a south-facing wall was available; and (ii) UK electrical safety rules (set by the Department for Energy Security and Net Zero) require batteries to be placed a certain distance from doors, windows, smart meters, and other features such that in some homes, there was no space on the property that met these requirements. Thus, 62 households received solar panels without an accompanying battery.</p>
+<p>The average installation cost was £11,303, comprising £7,582 for solar installation, £3,200 for the battery, and a £521 installation-labor allowance.</p>
+</section>
+<section class="level2" data-number="2.4" id="timeline-and-data">
+<h2 data-number="2.4"><span class="header-section-number">2.4</span> Timeline and data</h2>
+<p>The first set of encouragement emails were sent sequentially to randomly assigned batches, beginning in September 2024 and continuing until the budget was projected to be fully allocated. Households who proceeded through screening and eligibility were then installed on a schedule determined by their randomly assigned year: first-year installations occurred between December 2024 and March 2025, and second-year installations between September 2025 and March 2026.</p>
+<p>Our main analysis uses households’ daily electricity consumption data, which we have aggregated to the calendar-month level. We made this decision because empirically, households with traditional meters tend to report their meter readings monthly and 23% of the 713confirmed encouraged installers did not have a smart meter at baseline (<a class="appx-ref" data-reference="fig:traditional_meter_frequency" data-reference-type="ref+Label" data-target="fig:traditional_meter_frequency--inline" href="#fig:traditional_meter_frequency--inline">Figure A1</a>). Calendar-month aggregation therefore aligns the outcome more closely with the dominant measurement cycle, minimizing measurement error. We retain an account-month only when every contributing daily billing observation is based on data from an actual meter reading, rather than one imputed by the supplier for billing purposes. For customers with smart meters, we also have half-hourly consumption data. We combine this consumption data with customer characteristics drawn from supplier records (e.g., baseline consumption, meter type, EPC rating, tariff, and tenure).</p><details class="appx-float" id="fig:traditional_meter_frequency--inline"><summary><span class="appx-tag">Figure A1</span><span class="appx-title">Typical frequency of traditional-meter readings</span><span class="appx-hint">Appendix</span></summary><figure class="float float-figure inline-copy"><figcaption class="float-head"><span class="float-label">Figure A1</span><span class="float-title">Typical frequency of traditional-meter readings</span></figcaption><div class="float-body"><img alt="" loading="lazy" src="figures/traditional_meter_frequency.png" style="width:60%"/></div><details class="float-notes"><summary>Figure notes</summary><div class="float-notes-body"><p>This figure shows the distribution of the median number of days between consecutive valid meter readings for 18,547 account–MPAN pairs with meter type N. The sample includes distinct readings recorded from 2016 onward. Each account–MPAN pair is assigned to a bin according to its median reading interval; the vertical axis reports the share of pairs in each bin.</p></div></details></figure></details>
+</section>
+<section class="level2" data-number="2.5" id="experimental-integrity">
+<h2 data-number="2.5"><span class="header-section-number">2.5</span> Experimental integrity</h2>
+<p><strong>Balance:</strong> <a class="appx-ref" data-reference="tab:balance" data-reference-type="ref+Label" data-target="tab:balance--inline" href="#tab:balance--inline">Table A1</a> reports baseline balance between encouraged and baseline groups. Overall, observable characteristics were extremely well balanced across the baseline group and both encouragement cohorts: coefficients on the Year 1 and Year 2 indicators were small relative to the baseline means, and joint tests of all covariates failed to reject balance for either cohort (Year 1: <span class="math inline">\(p = 0.65\)</span>; Year 2: <span class="math inline">\(p = 0.69\)</span>). These results were consistent with successful randomization. Households that went on to install differed systematically in levels from those that did not: <a class="appx-ref" data-reference="tab:installation_selection_levels" data-reference-type="ref+Label" data-target="tab:installation_selection_levels--inline" href="#tab:installation_selection_levels--inline">Table A2</a> shows that property value, credit score, baseline bad debt, estimated annual consumption, smart-meter status, and energy rating all significantly predicted installation conditional on encouragement. This selection on levels is expected, since take-up was a customer choice rather than a randomized assignment.</p><details class="appx-float" id="tab:balance--inline"><summary><span class="appx-tag">Table A1</span><span class="appx-title">Balance Table</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A1</span><span class="float-title">Balance Table</span></figcaption><div class="float-body"><div>
+<table>
+
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: center;">Control Mean</th>
+<th style="text-align: center;">Encouraged, year 1</th>
+<th style="text-align: center;">Encouraged, year 2</th>
+<th style="text-align: center;">N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Property Value (£)</td>
+<td class="num" style="text-align: center;">291,331.60</td>
+<td class="num" style="text-align: center;">2,735.25</td>
+<td class="num" style="text-align: center;">3,718.95</td>
+<td class="num" style="text-align: center;">38,734</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[171,705.36]</td>
+<td class="num" style="text-align: center;">(2,254.66)</td>
+<td class="num" style="text-align: center;">(2,268.07)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Octopus Tenure (years)</td>
+<td class="num" style="text-align: center;">4.24</td>
+<td class="num" style="text-align: center;">0.01</td>
+<td class="num" style="text-align: center;">0.01</td>
+<td class="num" style="text-align: center;">38,794</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[1.47]</td>
+<td class="num" style="text-align: center;">(0.02)</td>
+<td class="num" style="text-align: center;">(0.02)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Estimated annual consumption (kWh)</td>
+<td class="num" style="text-align: center;">3,746.34</td>
+<td class="num" style="text-align: center;">-8.73</td>
+<td class="num" style="text-align: center;">23.18</td>
+<td class="num" style="text-align: center;">38,310</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[2,575.41]</td>
+<td class="num" style="text-align: center;">(33.24)</td>
+<td class="num" style="text-align: center;">(33.50)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Has Smart Meter</td>
+<td class="num" style="text-align: center;">0.64</td>
+<td class="num" style="text-align: center;">-0.01</td>
+<td class="num" style="text-align: center;">-0.00</td>
+<td class="num" style="text-align: center;">38,804</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.48]</td>
+<td class="num" style="text-align: center;">(0.01)</td>
+<td class="num" style="text-align: center;">(0.01)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Energy rating</td>
+<td class="num" style="text-align: center;">3.95</td>
+<td class="num" style="text-align: center;">0.01</td>
+<td class="num" style="text-align: center;">-0.01</td>
+<td class="num" style="text-align: center;">25,477</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">[0.90]</td>
+<td class="num" style="text-align: center;">(0.01)</td>
+<td class="num" style="text-align: center;">(0.01)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Joint F-Test</td>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">0.65</td>
+<td class="num" style="text-align: center;">0.69</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports baseline balance across the never-contacted baseline group and households encouraged in Year 1 (SY14) and Year 2 (SY15). The <em>Control Mean</em> column reports the mean in the baseline group; standard deviations are in brackets. The <em>Encouraged, year 1</em> and <em>Encouraged, year 2</em> columns report coefficients from an OLS regression of the covariate on a categorical encouragement-cohort indicator, with the not encouraged group as the reference category; standard errors are in parentheses. <em>N</em> is the number of non-missing observations used in each row-specific regression. The <em>Joint F-Test</em> row reports p-values from tests that all listed covariates are jointly unrelated to encouragement status, estimated separately for Year 1 vs. baseline and Year 2 vs. baseline within batch. Estimated Annual Consumption is measured in kWh. Current energy rating is based on the official A–G efficiency scale and is mapped to a numerical value for analysis.</p>
+</div></div></details></figure></details><details class="appx-float" id="tab:installation_selection_levels--inline"><summary><span class="appx-tag">Table A2</span><span class="appx-title">Selection into Solar and Battery Installation</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A2</span><span class="float-title">Selection into Solar and Battery Installation</span></figcaption><div class="float-body"><div>
+<table>
+
+<tbody>
+<tr>
+<td style="text-align: left;">Dependent variable</td>
+<td style="text-align: center;">Received installation</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model:</td>
+<td class="num" style="text-align: center;">(1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Variables</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Property value (£100,000)</td>
+<td class="num" style="text-align: center;">0.041<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.012)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline credit score (100 points)</td>
+<td class="num" style="text-align: center;">0.259<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.023)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline total bad debt (£1,000)</td>
+<td class="num" style="text-align: center;">-0.219<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.058)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Octopus tenure (years)</td>
+<td class="num" style="text-align: center;">-0.039<sup class="stars">**</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.019)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Estimated annual consumption (1,000 kWh)</td>
+<td class="num" style="text-align: center;">0.065<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.008)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Has smart meter</td>
+<td class="num" style="text-align: center;">0.753<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.065)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Energy rating (A=1, G=7)</td>
+<td class="num" style="text-align: center;">-0.012</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.040)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Encouraged</td>
+<td class="num" style="text-align: center;">0.919<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.055)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">38,804</td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: left;"><em>Heteroskedasticity-robust standard-errors in parentheses</em></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: left;"><em>Signif. Codes: ***: 0.01, **: 0.05, *: 0.1</em></td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports coefficients from a household-level logit regression of receiving an installation on randomized encouragement status and baseline customer characteristics. Property value is measured in units of £100,000, baseline credit score in units of 100 points, baseline total bad debt in units of £1,000, and estimated annual consumption in units of 1,000 kWh. Credit score and bad debt are measured in April 2024. Energy rating follows the A–G scale and is coded from 1 (A) to 7 (G). Missing values for each baseline characteristic are imputed with that characteristic’s sample median. Heteroskedasticity-robust standard errors are reported in parentheses. Coefficients on baseline characteristics describe selection associations and are not interpreted causally.</p>
+</div></div></details></figure></details>
+<p><strong>Attrition:</strong> Attrition here is defined as a customer leaving the retailer. Attrition was low (4% in the baseline group) and balanced between never-contacted controls and encouraged customers (<a class="appx-ref" data-reference="tab:attrition" data-reference-type="ref+Label" data-target="tab:attrition--inline" href="#tab:attrition--inline">Table A3</a>, row 1).</p><details class="appx-float" id="tab:attrition--inline"><summary><span class="appx-tag">Table A3</span><span class="appx-title">Attrition</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A3</span><span class="float-title">Attrition</span></figcaption><div class="float-body"><div>
+<table>
+
+<thead>
+<tr>
+<th style="text-align: center;">Variable</th>
+<th style="text-align: center;">Control</th>
+<th style="text-align: center;">Received intervention</th>
+<th style="text-align: center;">Difference</th>
+<th style="text-align: center;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Lost supply, encouraged</td>
+<td class="num" style="text-align: center;">0.04</td>
+<td class="num" style="text-align: center;">0.05</td>
+<td class="num" style="text-align: center;">0.00</td>
+<td class="num" style="text-align: center;">0.26</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">(0.21)</td>
+<td class="num" style="text-align: center;">(0.21)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">Lost supply, treated</td>
+<td class="num" style="text-align: center;">0.05</td>
+<td class="num" style="text-align: center;">0.01</td>
+<td class="num" style="text-align: center;">-0.03</td>
+<td class="num" style="text-align: center;">&lt;0.01***</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td class="num" style="text-align: center;">(0.21)</td>
+<td class="num" style="text-align: center;">(0.12)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports attrition rates, defined as the proportion of customers who left the retailer during the study period. Row 1 compares attrition between the never-contacted baseline group and all encouraged customers; Row 2 compares customers who received an installation with those who did not. The Control and Received Intervention columns report group means, with standard deviations in parentheses. The Difference column reports the raw difference in means, and the p-value column reports the result of a two-sided t-test for equality of means.</p>
+</div></div></details></figure></details>
+<p>Customers who received an installation, however, attrited at lower rates than those who did not (<a class="appx-ref" data-reference="tab:attrition" data-reference-type="ref+Label" data-target="tab:attrition--inline" href="#tab:attrition--inline">Table A3</a>, row 2). This is perhaps unsurprising, given two forces plausibly operating in the same direction: (1) a mechanical effect, whereby customers must remain with the retailer throughout the installation process to receive the technology, and (2) a residual loyalty effect from receipt of a high-value asset at no cost.</p>
+<p>That attrition is balanced across encouragement arms but differs by realized treatment status raises a question about the population to which the local average treatment effect (LATE) applies. Attrition was also systematically associated with baseline characteristics: it is negatively correlated with Octopus tenure and positively correlated with having a smart meter at baseline (<a class="appx-ref" data-reference="tab:attrition_covariates" data-reference-type="ref+Label" data-target="tab:attrition_covariates--inline" href="#tab:attrition_covariates--inline">Table A4</a>). Thus, although the encouragement-level comparison provides no evidence of differential attrition, attrition is not random overall. The LATE is thus identified for compliers, yet it is estimated only on the subsample that remains observed, and installation is mechanically bound up with whether a customer is retained. As a result, our estimates recover a LATE for retained compliers, which need not coincide with the population complier LATE.</p><details class="appx-float" id="tab:attrition_covariates--inline"><summary><span class="appx-tag">Table A4</span><span class="appx-title">Attrition and Customer Covariates</span><span class="appx-hint">Appendix</span></summary><figure class="float float-table inline-copy"><figcaption class="float-head"><span class="float-label">Table A4</span><span class="float-title">Attrition and Customer Covariates</span></figcaption><div class="float-body"><div>
+<table>
+
+<thead>
+<tr>
+<th style="text-align: left;">Model:</th>
+<th class="num" style="text-align: center;">(1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>Variables</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Octopus tenure (years)</td>
+<td class="num" style="text-align: center;">-0.01<sup class="stars">***</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.00)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Estimated annual consumption (kWh)</td>
+<td class="num" style="text-align: center;">0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.00)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Has smart meter</td>
+<td class="num" style="text-align: center;">0.01<sup class="stars">**</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.00)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Energy rating</td>
+<td class="num" style="text-align: center;">0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.00)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Property value (£)</td>
+<td class="num" style="text-align: center;">0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td class="num" style="text-align: center;">(0.00)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Fit statistics</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Sample Mean</td>
+<td class="num" style="text-align: center;">0.05</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td class="num" style="text-align: center;">38,241</td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: left;"><em>IID standard-errors in parentheses</em></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: left;"><em>Signif. Codes: ***: 0.01, **: 0.05, *: 0.1</em></td>
+</tr>
+</tbody>
+</table>
+</div></div><details class="float-notes"><summary>Table notes</summary><div class="float-notes-body"><div class="tablenotes">
+<p>This table reports OLS estimates from a regression of an indicator for attrition (leaving the retailer during the study period) on baseline customer characteristics. The sample is all randomized customers, both encouraged and control, with non-missing values for the covariates other than the baseline EPC rating. A baseline EPC rating is unavailable for 13,130 of these households (34%); for them the rating is set to the sample median (D).</p>
+</div></div></details></figure></details>
+<p><strong>Pre-analysis plan:</strong> This study was pre-registered through the AEA RCT Registry, as AEARCTR-0014148. We describe where our analysis departs from the pre-analysis plan and its June 2025 update in <a data-reference="app:deviations" data-reference-type="ref+Label" href="deviations-from-the-pre-analysis-plan.html#app:deviations">Appendix F</a>.</p>
+</section>
+</section></article><nav class="pager"><a class="prev" href="introduction.html"><small>Previous</small>Introduction</a><a class="next" href="results-value-of-solar-and-battery.html"><small>Next</small>Results: value of solar and battery</a></nav></main>
+</body></html>
