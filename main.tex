@@ -211,7 +211,7 @@ Third, batteries added significant value in addition to the solar panels. Becaus
 
 Fourth, the consumption patterns and grid benefits varied with tariff choice. After installation, consumers could remain on their existing tariff, or move to a time-of-use (ToU) tariff or a managed-control tariff. Installation prompted many customers to switch onto ToU and managed control tariffs that reward off-peak charging and peak discharging, though over half remained on standard flat rate tariffs. We found that in comparison to customers on non-solar-specific tariffs, the reduction in peak net imports was 37\% larger for the ToU customers and 125\% larger for the managed-control customers.
 
-Fifth, we examined the full welfare consequences of installing solar-plus-battery systems and of subsidies to spur their adoption. We did this in three acts. First, we showed that for solar-plus-battery systems, the bill benefits were £7,818 over a 15-year hardware lifespan, and the wider societal benefits were £6,650. For solar alone, these figures were £5,652 and £4,513, respectively. The private and social payback years for the technology were \whdchanged{15 and 13} respectively (averaged across all tariff types). We found that tariff choice is important, especially for supporting the grid; relative to customers who remained on a non-solar tariff, adopting a time-of-use tariff increased grid benefits by 39\% and moving to a managed-control tariff increased them by 113\%.
+Fifth, we examined the full welfare consequences of installing solar-plus-battery systems and of subsidies to spur their adoption. We did this in three acts. First, we showed that for solar-plus-battery systems, the bill benefits were £7,818 over a 15-year hardware lifespan, and the wider societal benefits were £6,650. For solar alone, these figures were £5,652 and £4,513, respectively. The private and social payback years for solar and battery were 15 and 9 respectively. We found that tariff choice is important, especially for supporting the grid; relative to customers who remained on a non-solar tariff, adopting a time-of-use tariff increased grid benefits by 39\% and moving to a managed-control tariff increased them by 113\%.
 
 Second, we examined the cost-effectiveness of the technology and of the subsidy to encourage adoption of the technology to reduce carbon dioxide emissions. To do this, we estimated the resource cost, government cost, and social cost per tonne of CO$_2$ saved. For solar-plus-battery, these were £152, £1,073, and £233 per tonne, respectively. For solar alone, the corresponding figures were £292, £1,370, and £223 per tonne. Many of these cost per tonne estimates are above the current value of the social cost of carbon. However, these estimates are lower than other technologies to reduce carbon dioxide
 that focus on the energy efficiency of the residential building fabric (e.g., weatherization and retrofitting). Moreover, these cost per tonne measures miss the non-CO2 and inframarginal benefits of the policy.
@@ -431,13 +431,13 @@ We further decomposed the intraday treatment effects by estimating month-specifi
 
 Intraday import profiles showed a consistent pattern across all months: overnight imports rose sharply while daytime imports fell substantially (\Cref{fig:monthly_hour_import_export}). Notably, this pattern persisted even in winter months when exports were near zero, indicating that the battery alone contributed to load shifting, even with substantially less solar generation. In these months, customers appeared to charge their batteries from the grid during overnight off-peak periods and discharge them to meet daytime demand, reducing grid imports throughout the day. This is consistent with the view that the value of storage derives from intraday price spreads rather than from solar output per se \citep{andres2026storage}.
 
-\subsection{Significant shifting to solar- tariffs, though many stay on flat}
+\subsection{Significant shifting to solar-specific tariffs, though many stay on flat}
 \label{ssec:tariff_switching}
-The intraday load-shifting documented above required not just battery storage, but price incentives to charge overnight and discharge during peak periods. The retailer offered a large range of tariffs, some of which were tailored to customers with solar and battery; we describe these solar-specific tariffs in \Cref{fig:tariff_explainer}. We examined whether installation induced customers to switch toward import tariffs that provided such incentives and found that installation triggered significant tariff switching, helping to explain the intraday patterns. 
+The intraday load-shifting documented above required not just battery storage, but price incentives to charge overnight and discharge during peak periods. The retailer offered a large range of tariffs, some of which were tailored to customers with solar and battery; we describe these solar-specific tariffs in \Cref{fig:tariff_explainer}. We examined whether installation induced customers to switch toward import tariffs that provided such incentives and found that installation triggered significant tariff switching, helping to explain the intraday patterns. Note that to be on the solar-specific TOU or managed charging tariff, customers needed to have a battery. 
 
 \begin{figure}[!h]
     \centering
-        \caption{Tariff options for customers with solar}
+        \caption{Tariff options for customers with solar and battery}
         \vspace{-.3cm}
 \includegraphics[width=.75\linewidth]{figures/tariff_explainer_simple.png}
     \label{fig:tariff_explainer}
@@ -646,7 +646,7 @@ For these future installations, we allow lower electricity demand to reduce the 
 \subsection{Benefits per installation}
 \label{ssec:benefits_per_installation}
 
-\Cref{fig:benefits_per_installation} compares the private and external benefits associated with solar-plus-battery and solar-only installations. We valued household bill savings using projected rather than current prices. Each year from 2024 to 2038, we multiply the estimated 1,478 kWh annual reduction in imports by the DESNZ central domestic retail electricity price for that year \citep[Table~4, Oct 2026]{desnz_greenbook_2026}, and the estimated 1,525 kWh annual increase in exports by the DESNZ central domestic long-run variable cost of electricity supply \citep[Table 9, Oct 2026]{desnz_greenbook_2026}, which we use because DESNZ does not publish projections of export or wholesale electricity prices. \whdchanged{We take the increase in total household electricity consumption from the lower bound of the hardware-specific rebound estimates in \Cref{ssec:battery_results}: 347 kWh per year for solar-plus-battery and 809 kWh per year for solar-only installations.} Valued at the same projected DESNZ retail price, this additional energy service was worth \whdchanged{£1,187} in present value \whdchanged{(£2,768 for solar only)}.
+\Cref{fig:benefits_per_installation} compares the private and external benefits associated with solar-plus-battery and solar-only installations. We valued household bill savings using projected rather than current prices. Each year from 2024 to 2038, we multiply the estimated 1,478 kWh annual reduction in imports by the DESNZ central domestic retail electricity price for that year \citep[Table~4, Oct 2026]{desnz_greenbook_2026}, and the estimated 1,525 kWh annual increase in exports by the DESNZ central domestic long-run variable cost of electricity supply \citep[Table 9, Oct 2026]{desnz_greenbook_2026}, which we use because DESNZ does not publish projections of export or wholesale electricity prices. We take the increase in total household electricity consumption from the lower bound of the hardware-specific rebound estimates in \Cref{ssec:battery_results}: 347 kWh per year for solar-plus-battery and 809 kWh per year for solar-only installations. Valued at the same projected DESNZ retail price, this additional energy service was worth £1,187 in present value (£2,768 for solar only).
 
 \begin{figure}[!h]
     \centering
@@ -656,8 +656,8 @@ For these future installations, we allow lower electricity demand to reduce the 
 
     \noindent\parbox{0.96\linewidth}{\scriptsize
     \vspace{-.5cm}
-    \textit{Notes:} This figure shows benefits generated by one solar-plus-battery installation or solar-only installation. Bill savings, direct environmental benefits, avoided Capacity Market costs, and avoided grid costs are 15-year present values discounted at 3.5\%. Bill savings value BJS import reductions at the DESNZ central domestic retail price path and export increases at the DESNZ central domestic long-run variable cost path for 2024--2038; the value of increased consumption uses the same retail price path. Direct environmental benefits combine climate and local air-quality benefits, using the separate 9--11-panel BJS estimates for each hardware type. Learning-by-doing combines future price reductions and the environmental benefits of additional adoption. Avoided grid costs are illustrative and are plotted at the midpoint of the modeled scenario range (£1,237--£1,947 for solar-plus-battery and £471--£741 for solar-only); they are shown separately from the empirical components. On the avoided Capacity Market and avoided grid cost categories, the solar-plus-battery bar shows households on non-solar tariffs, and the two pale bands extend to the time-of-use and managed-charging values. All three come from the 9--11-panel BJS peak estimates by tariff in \Cref{tab:bjs_intraday_peak_tariff}, valued at the amount per kW used in the MVPF; the labels report the non-solar, time-of-use and managed-charging values. The other solar-plus-battery bars pool all tariffs. \whdchanged{The value of increased consumption uses the lower-bound hardware-specific rebound estimates, weighted to the solar-plus-battery panel mix (\Cref{ssec:battery_results}).}
-    }
+    \textit{Notes:} This figure shows benefits generated by one solar-plus-battery installation or solar-only installation. Bill savings, direct environmental benefits, avoided Capacity Market costs, and avoided grid costs are 15-year present values discounted at 3.5\%. Bill savings value BJS import reductions at the DESNZ central domestic retail price path and export increases at the DESNZ central domestic long-run variable cost path for 2024--2038; the value of increased consumption uses the same retail price path. Direct environmental benefits combine climate and local air-quality benefits, using the separate 9--11-panel BJS estimates for each hardware type. Learning-by-doing combines future price reductions and the environmental benefits of additional adoption. Avoided grid costs are illustrative and are plotted at the midpoint of the modeled scenario range (£1,237--£1,947 for solar-plus-battery and £471--£741 for solar-only); they are shown separately from the empirical components. On the avoided Capacity Market and avoided grid cost categories, the solar-plus-battery bar shows households on non-solar tariffs, and the two pale bands extend to the time-of-use and managed-charging values. All three come from the 9--11-panel BJS peak estimates by tariff in \Cref{tab:bjs_intraday_peak_tariff}, valued at the amount per kW used in the MVPF; the labels report the non-solar, time-of-use and managed-charging values. The other solar-plus-battery bars pool all tariffs.}
+    
 \end{figure}
 
 
@@ -1434,31 +1434,31 @@ From a policy perspective, solar and battery systems are simultaneously a form o
     \end{minipage}
 \end{table}
 
-% \FloatBarrier
+\FloatBarrier
 
-% \begin{figure}[!h]
-%     \centering
-%     \caption{Average and marginal MVPFs across solar-and-battery subsidy rates}
-%     \begin{subfigure}{0.88\textwidth}
-%         \centering
-%         \caption{Average MVPF of the complete subsidy}
-%         \includegraphics[width=\linewidth]{figures/mvpf_average_subsidy_10pp.pdf}
-%         \label{fig:mvpf_average_by_subsidy}
-%     \end{subfigure}
+\begin{figure}[!h]
+    \centering
+    \caption{Average and marginal MVPFs across solar-and-battery subsidy rates}
+    \begin{subfigure}{0.88\textwidth}
+        \centering
+        \caption{Average MVPF of the complete subsidy}
+        \includegraphics[width=\linewidth]{figures/mvpf_average_subsidy_10pp.pdf}
+        \label{fig:mvpf_average_by_subsidy}
+    \end{subfigure}
 
-%     \vspace{0.35cm}
+    \vspace{0.35cm}
 
-%     \begin{subfigure}{0.88\textwidth}
-%         \centering
-%         \caption{Marginal MVPF of the next subsidy pound}
-%         \includegraphics[width=\linewidth]{figures/mvpf_marginal_subsidy_10pp.pdf}
-%         \label{fig:mvpf_marginal_by_subsidy}
-%     \end{subfigure}
-%     \label{fig:mvpf_by_subsidy}
-%     \noindent\parbox{0.88\textwidth}{\scriptsize \textit{Notes:} Panel (a) evaluates the complete move from no subsidy to each stated subsidy rate. Panel (b) evaluates the next pound; its 100\% value, which uses the £100 price-boundary quantity response for a payment below zero, is not plotted. The dashed line marks an MVPF of one. LBD uses the calibration described in the main text.}
-% \end{figure}
+    \begin{subfigure}{0.88\textwidth}
+        \centering
+        \caption{Marginal MVPF of the next subsidy pound}
+        \includegraphics[width=\linewidth]{figures/mvpf_marginal_subsidy_10pp.pdf}
+        \label{fig:mvpf_marginal_by_subsidy}
+    \end{subfigure}
+    \label{fig:mvpf_by_subsidy}
+    \noindent\parbox{0.88\textwidth}{\scriptsize \textit{Notes:} Panel (a) evaluates the complete move from no subsidy to each stated subsidy rate. Panel (b) evaluates the next pound; its 100\% value, which uses the £100 price-boundary quantity response for a payment below zero, is not plotted. The dashed line marks an MVPF of one. LBD uses the calibration described in the main text.}
+\end{figure}
 
-% \FloatBarrier
+\FloatBarrier
 
 \begin{figure}
     \centering
@@ -1697,8 +1697,6 @@ With $\eta=0.85$, annual losses were
 \end{equation}
 which gave 85.30 kWh under the lower-loss scenario and 181.51 kWh under the higher-loss scenario. Subtracting these losses from $G+\Delta N$ produced consumption increases of 183.56--279.78 kWh. Relative to the 4,257.99 kWh annual import baseline in \Cref{tab:iv_main}, these corresponded to 4.31--6.57\%. Using predicted generation as the conventional rebound denominator gave 5.25--8.00\%. We interpreted these as scenarios rather than a confidence interval or formal identified set: actual cycling among Flux customers may have differed from one full cycle per day, and the routing behavior of flat-tariff battery households was not directly observed.
 
-
-\whdchanged{For the welfare comparison in \Cref{fig:benefits_per_installation}, we use the lower bound of the hardware-specific consumption increases reported in \Cref{ssec:battery_results}. These match predicted generation and the imputed BJS net-import effect by household-month across all panel-size groups, and weight each group to the solar-plus-battery panel mix. Solar-only households increase consumption by 809.26 kWh per year, with no battery conversion losses. For solar-plus-battery, the lower bound subtracts the higher battery-loss scenario (200.65 kWh), giving 347.04 kWh. At the DESNZ central domestic retail price path (37.7p/kWh in 2024, falling to 24.3p/kWh in 2038), these are worth £304.70 and £130.67 in 2024, with 15-year present values of £2,768 and £1,187, respectively. These welfare proxies exceed the pooled IV rebound estimates above because the BJS net-import reductions are smaller than the IV estimate for compliers. The solar-only estimate rests on 37 households, the battery-loss input is a pooled telemetry proxy, and the retail equivalent is not a direct measure of utility.}
 
 \section{Levelized costs of solar electricity and battery storage}
 \label[appendix]{app:levelized_costs}
